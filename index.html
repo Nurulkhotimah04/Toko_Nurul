@@ -4,6 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Toko Nurul — Aplikasi Kasir POS Colorful</title>
+    <style id="dynamicPrintPageStyle">
+      @page {
+        size: 58mm auto;
+        margin: 0mm;
+      }
+    </style>
     <style>
       :root {
         --primary: #7c3aed;
@@ -1174,38 +1180,94 @@
         border-color: #34d399;
       }
 
-      /* MODERN GROCERY RECEIPT STYLING */
+      /* MODERN GROCERY RECEIPT STYLING (FIT 58MM & 80MM ANTI-CLIPPING) */
+      .receipt-size-bar {
+        background: #f5f3ff;
+        border: 1.5px solid #ddd6fe;
+        border-radius: 11px;
+        padding: 8px 10px;
+        margin-bottom: 8px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .receipt-size-hint {
+        font-size: 0.74rem;
+        font-weight: 700;
+        color: #5b21b6;
+        width: 100%;
+      }
+
       .receipt-wrapper {
         display: flex;
         justify-content: center;
         background: linear-gradient(135deg, #f3e8ff, #fce7f3);
-        padding: 16px;
+        padding: 14px 10px;
         border-radius: 14px;
-        margin: 10px 0;
+        margin: 8px 0 10px;
+        overflow-x: auto;
       }
 
       .receipt-paper {
         background: #ffffff;
         color: #0f172a;
         font-family: "Consolas", "Courier New", Courier, monospace;
-        padding: 20px 18px;
-        border-radius: 16px;
+        padding: 18px 16px;
+        border-radius: 14px;
         border: 1.5px solid #e2e8f0;
         box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1);
-        font-size: 13px;
-        line-height: 1.45;
+        font-size: 12.5px;
+        line-height: 1.42;
+        max-width: 100%;
+        box-sizing: border-box;
       }
 
+      /* Ukuran 58mm: disesuaikan agar 100% muat pada area cetak efektif 48mm tanpa terpotong kanan */
       .receipt-paper.w-58mm {
-        width: 268px;
-        padding: 16px 13px;
-        font-size: 11.5px;
+        width: 224px;
+        padding: 12px 9px;
+        font-size: 10.5px;
+        line-height: 1.36;
+        border-radius: 10px;
       }
 
+      .receipt-paper.w-58mm .receipt-store-title {
+        font-size: 1.24em;
+        letter-spacing: 0.6px;
+      }
+
+      .receipt-paper.w-58mm .receipt-store-sub {
+        font-size: 0.85em;
+      }
+
+      .receipt-paper.w-58mm .receipt-divider {
+        margin: 8px 0;
+      }
+
+      .receipt-paper.w-58mm .receipt-item-block {
+        padding-bottom: 6px;
+        margin-bottom: 6px;
+      }
+
+      .receipt-paper.w-58mm .receipt-total-row {
+        font-size: 1.15em;
+      }
+
+      .receipt-paper.w-58mm .receipt-status-box {
+        margin-top: 9px;
+        padding: 7px 6px;
+        border-radius: 9px;
+        font-size: 0.84em;
+      }
+
+      /* Ukuran 80mm: area cetak efektif 72mm */
       .receipt-paper.w-80mm {
-        width: 356px;
-        padding: 22px 20px;
-        font-size: 13px;
+        width: 340px;
+        padding: 20px 18px;
+        font-size: 12.5px;
       }
 
       .receipt-center {
@@ -1214,38 +1276,43 @@
 
       .receipt-store-title {
         font-weight: 800;
-        font-size: 1.45em;
-        letter-spacing: 1.5px;
+        font-size: 1.42em;
+        letter-spacing: 1.3px;
         color: #0f172a;
-        margin-top: 6px;
+        margin-top: 5px;
+        word-break: break-word;
       }
 
       .receipt-store-sub {
         font-size: 0.88em;
         color: #475569;
         margin-top: 2px;
+        word-break: break-word;
       }
 
       .receipt-divider {
         border-top: 1.5px dashed #94a3b8;
-        margin: 11px 0;
+        margin: 10px 0;
       }
 
       .receipt-row {
         display: flex;
         justify-content: space-between;
         align-items: baseline;
-        gap: 8px;
+        gap: 4px;
       }
 
       .receipt-meta-label {
         color: #475569;
+        min-width: 0;
+        word-break: break-word;
       }
 
       .receipt-meta-val {
         font-weight: 700;
         color: #0f172a;
         text-align: right;
+        flex-shrink: 0;
       }
 
       .receipt-item-block {
@@ -1264,20 +1331,25 @@
         font-weight: 700;
         color: #0f172a;
         margin-bottom: 2px;
+        word-break: break-word;
       }
 
       .receipt-item-calc {
         color: #475569;
+        min-width: 0;
+        word-break: break-word;
       }
 
       .receipt-item-sub {
         font-weight: 700;
         color: #0f172a;
+        flex-shrink: 0;
+        text-align: right;
       }
 
       .receipt-total-row {
         font-weight: 800;
-        font-size: 1.25em;
+        font-size: 1.24em;
         color: #0f172a;
         margin-bottom: 6px;
       }
@@ -1295,13 +1367,14 @@
       }
 
       .receipt-status-box {
-        margin-top: 12px;
-        padding: 9px 10px;
-        border-radius: 12px;
+        margin-top: 11px;
+        padding: 8px 9px;
+        border-radius: 11px;
         text-align: center;
         font-weight: 800;
-        font-size: 0.9em;
-        letter-spacing: 0.3px;
+        font-size: 0.88em;
+        letter-spacing: 0.2px;
+        word-break: break-word;
       }
 
       .receipt-status-box.shortage {
@@ -1363,8 +1436,15 @@
         transform: translateY(0);
       }
 
-      /* PRINT STYLES */
+      /* PRINT STYLES - ANTI RIGHT-SIDE CLIPPING FOR 58MM & 80MM */
       @media print {
+        html,
+        body {
+          margin: 0 !important;
+          padding: 0 !important;
+          background: #ffffff !important;
+          width: 100% !important;
+        }
         body * {
           visibility: hidden !important;
         }
@@ -1373,14 +1453,31 @@
           visibility: visible !important;
         }
         #printableReceipt {
-          position: fixed;
-          left: 0;
-          top: 0;
+          position: fixed !important;
+          left: 0 !important;
+          top: 0 !important;
           box-shadow: none !important;
           border: none !important;
+          border-radius: 0 !important;
           margin: 0 !important;
+          box-sizing: border-box !important;
+          overflow: hidden !important;
           -webkit-print-color-adjust: exact;
           print-color-adjust: exact;
+        }
+        #printableReceipt.w-58mm {
+          width: 48mm !important;
+          max-width: 100% !important;
+          padding: 2mm 1.5mm !important;
+          font-size: 8.5pt !important;
+          line-height: 1.32 !important;
+        }
+        #printableReceipt.w-80mm {
+          width: 72mm !important;
+          max-width: 100% !important;
+          padding: 3mm 2.5mm !important;
+          font-size: 10pt !important;
+          line-height: 1.38 !important;
         }
       }
     </style>
@@ -1490,7 +1587,7 @@
         </div>
       </div>
 
-      <!-- SCANNER BAR PALING ATAS SEJAJAR MENU -->
+      <!-- SCANNER BAR PALING ATAS SEJAJAR MENU (KHUSUS TRANSAKSI) -->
       <div class="header-scan-bar">
         <span
           style="
@@ -1503,7 +1600,7 @@
             border-radius: 8px;
           "
         >
-          🔌 Scanner USB Aktif
+          🔌 Scanner Transaksi
         </span>
         <input
           type="text"
@@ -1514,7 +1611,7 @@
         <button
           type="button"
           class="btn btn-accent btn-sm"
-          onclick="openCameraScanner()"
+          onclick="openCameraScanner('pos')"
         >
           📷 Scan Kamera
         </button>
@@ -1524,7 +1621,7 @@
             type="file"
             accept="image/*"
             style="display: none"
-            onchange="scanBarcodeFromFile(event)"
+            onchange="scanBarcodeFromFile(event, 'pos')"
           />
         </label>
         <button
@@ -2169,73 +2266,8 @@
       </section>
     </main>
 
-    <!-- ================= MODAL: BARCODE BELUM TERDAFTAR ================= -->
-    <div
-      id="unregisteredBarcodeModal"
-      class="modal-backdrop"
-      style="z-index: 115"
-    >
-      <div class="modal-box" style="max-width: 420px; text-align: center">
-        <div class="modal-header">
-          <h3 style="font-size: 1.02rem; color: #ea580c">
-            ⚠️ Barcode Belum Terdaftar
-          </h3>
-          <button
-            type="button"
-            class="btn btn-outline btn-sm"
-            onclick="closeUnregisteredBarcodeModal()"
-          >
-            ✕ Tutup
-          </button>
-        </div>
-
-        <p style="font-size: 0.88rem; color: var(--muted); margin-bottom: 10px">
-          Kode barcode berikut belum ada di daftar produk Toko Nurul:
-        </p>
-
-        <div
-          id="unregisteredBarcodeValue"
-          style="
-            font-family: monospace;
-            font-size: 1.25rem;
-            font-weight: 800;
-            color: #6d28d9;
-            background: #f3e8ff;
-            border: 2px dashed #c4b5fd;
-            padding: 10px;
-            border-radius: 10px;
-            margin-bottom: 14px;
-            word-break: break-all;
-          "
-        ></div>
-
-        <p style="font-size: 0.82rem; color: var(--text); margin-bottom: 14px">
-          Ingin menambahkan barang baru dengan kode barcode ini sekarang?
-        </p>
-
-        <div style="display: flex; gap: 8px">
-          <button
-            type="button"
-            class="btn btn-outline"
-            style="flex: 1"
-            onclick="closeUnregisteredBarcodeModal()"
-          >
-            Tutup / Lanjut Scan
-          </button>
-          <button
-            type="button"
-            class="btn btn-primary"
-            style="flex: 1.3"
-            onclick="confirmAddUnregisteredProduct()"
-          >
-            ➕ Tambahkan ke Produk
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- ================= MODAL: TAMBAH / EDIT PRODUK ================= -->
-    <div id="productFormModal" class="modal-backdrop">
+    <!-- ================= MODAL: TAMBAH / EDIT PRODUK (DENGAN SCANNER KHUSUS PRODUK & 2 BARCODE) ================= -->
+    <div id="productFormModal" class="modal-backdrop" style="z-index: 105">
       <div class="modal-box">
         <div class="modal-header">
           <h3 id="productFormTitle" style="font-size: 1.05rem; color: #6d28d9">
@@ -2263,22 +2295,113 @@
             />
           </div>
 
-          <div class="form-group">
-            <label>Kode Barcode</label>
-            <div style="display: flex; gap: 6px">
+          <div
+            class="form-group"
+            style="
+              background: #f5f3ff;
+              border: 1.5px solid #ddd6fe;
+              padding: 10px;
+              border-radius: 10px;
+            "
+          >
+            <label style="color: #5b21b6"
+              >🏷️ Kode Barcode 1 (Eceran / Utama)</label
+            >
+            <div style="display: flex; gap: 6px; flex-wrap: wrap">
               <input
                 type="text"
                 id="prodBarcode"
-                placeholder="Scan atau ketik kode barcode"
+                style="flex: 1; min-width: 140px; background: #fff"
+                placeholder="Scan USB / ketik barcode 1"
+                onkeydown="handleProductBarcodeInputKeydown(event, 'primary')"
+                oninput="checkProductBarcodeDuplicate()"
               />
               <button
                 type="button"
+                class="btn btn-accent btn-sm"
+                onclick="openCameraScanner('product_primary')"
+                title="Scan barcode 1 dengan kamera"
+              >
+                📷 Kamera
+              </button>
+              <label
+                class="btn btn-pink btn-sm"
+                style="margin: 0"
+                title="Scan barcode 1 dari foto"
+              >
+                🖼️ Foto
+                <input
+                  type="file"
+                  accept="image/*"
+                  style="display: none"
+                  onchange="scanBarcodeFromFile(event, 'product_primary')"
+                />
+              </label>
+              <button
+                type="button"
                 class="btn btn-secondary btn-sm"
-                onclick="generateRandomBarcode()"
+                onclick="generateRandomBarcode('primary')"
               >
                 Acak
               </button>
             </div>
+
+            <label style="color: #5b21b6; margin-top: 10px"
+              >📦 Kode Barcode 2 (Dus / Grosir — Opsional)</label
+            >
+            <div style="display: flex; gap: 6px; flex-wrap: wrap">
+              <input
+                type="text"
+                id="prodBarcode2"
+                style="flex: 1; min-width: 140px; background: #fff"
+                placeholder="Scan USB / ketik barcode dus (opsional)"
+                onkeydown="handleProductBarcodeInputKeydown(event, 'secondary')"
+                oninput="checkProductBarcodeDuplicate()"
+              />
+              <button
+                type="button"
+                class="btn btn-accent btn-sm"
+                onclick="openCameraScanner('product_secondary')"
+                title="Scan barcode 2 dengan kamera"
+              >
+                📷 Kamera
+              </button>
+              <label
+                class="btn btn-pink btn-sm"
+                style="margin: 0"
+                title="Scan barcode 2 dari foto"
+              >
+                🖼️ Foto
+                <input
+                  type="file"
+                  accept="image/*"
+                  style="display: none"
+                  onchange="scanBarcodeFromFile(event, 'product_secondary')"
+                />
+              </label>
+              <button
+                type="button"
+                class="btn btn-secondary btn-sm"
+                onclick="generateRandomBarcode('secondary')"
+              >
+                Acak
+              </button>
+            </div>
+
+            <div
+              id="prodBarcodeDuplicateWarn"
+              style="
+                display: none;
+                margin-top: 8px;
+                padding: 7px 10px;
+                border-radius: 8px;
+                background: #fef3c7;
+                border: 1.5px solid #f59e0b;
+                color: #92400e;
+                font-size: 0.78rem;
+                font-weight: 800;
+              "
+            ></div>
           </div>
 
           <div class="form-group">
@@ -2426,31 +2549,33 @@
           </button>
         </div>
 
-        <div
-          style="
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: 8px;
-          "
-        >
-          <div style="display: flex; align-items: center; gap: 6px">
-            <span style="font-size: 0.8rem; font-weight: 800">Ukuran:</span>
+        <div class="receipt-size-bar">
+          <div
+            style="
+              display: flex;
+              align-items: center;
+              gap: 6px;
+              flex-wrap: wrap;
+            "
+          >
+            <span style="font-size: 0.8rem; font-weight: 800; color: #4c1d95"
+              >📏 Ukuran:</span
+            >
             <button
               type="button"
-              class="btn btn-outline btn-sm"
+              id="btnReceiptSize58"
+              class="btn btn-primary btn-sm"
               onclick="changeReceiptWidth('58mm')"
             >
-              58mm
+              ✓ 58mm (Kecil)
             </button>
             <button
               type="button"
+              id="btnReceiptSize80"
               class="btn btn-outline btn-sm"
               onclick="changeReceiptWidth('80mm')"
             >
-              80mm
+              80mm (Besar)
             </button>
           </div>
           <button
@@ -2460,6 +2585,10 @@
           >
             ✏️ Ubah Harga / Pembeli
           </button>
+          <div id="receiptSizeHintText" class="receipt-size-hint">
+            Aktif: 58mm (Area cetak 48mm • Teks disesuaikan agar tidak
+            terpotong)
+          </div>
         </div>
 
         <!-- EDITOR HARGA & NAMA PEMBELI LANGSUNG SEBELUM CETAK STRUK -->
@@ -2518,7 +2647,7 @@
         </div>
 
         <div class="receipt-wrapper">
-          <div id="printableReceipt" class="receipt-paper w-80mm"></div>
+          <div id="printableReceipt" class="receipt-paper w-58mm"></div>
         </div>
 
         <!-- BAGIKAN KE WA & UNDUH FOTO STRUK -->
@@ -2563,9 +2692,9 @@
             type="button"
             class="btn btn-success"
             style="flex: 1"
-            onclick="window.print()"
+            onclick="printReceiptDirectBluetooth()"
           >
-            🖨️ Cetak Struk
+            🖨️ Cetak Struk (Bluetooth)
           </button>
           <button
             type="button"
@@ -2578,11 +2707,11 @@
       </div>
     </div>
 
-    <!-- ================= MODAL: CAMERA BARCODE SCANNER (TETAP AKTIF SAMPAI DITUTUP) ================= -->
-    <div id="cameraModal" class="modal-backdrop">
+    <!-- ================= MODAL: CAMERA BARCODE SCANNER (TRANSAKSI & PRODUK) ================= -->
+    <div id="cameraModal" class="modal-backdrop" style="z-index: 120">
       <div class="modal-box">
         <div class="modal-header">
-          <h3 style="font-size: 1rem; color: #2563eb">
+          <h3 id="cameraModalTitle" style="font-size: 1rem; color: #2563eb">
             📷 Scan Barcode via Kamera
           </h3>
           <button
@@ -2606,11 +2735,11 @@
           "
         ></video>
         <div id="cameraStatusText" class="scan-live-feedback">
-          Arahkan kamera ke barcode produk... Kamera tetap terbuka sampai Anda
-          menekan Selesai / Tutup.
+          Arahkan kamera ke barcode produk...
         </div>
         <button
           type="button"
+          id="cameraDoneBtn"
           class="btn btn-success"
           style="width: 100%; margin-top: 10px"
           onclick="stopCameraScanner()"
@@ -2734,6 +2863,7 @@
         {
           id: "prod_1",
           barcode: "8991001001",
+          barcode2: "",
           name: "Beras Ramos Pulen 5kg",
           categoryId: "cat_sembako",
           svgType: "sembako",
@@ -2744,6 +2874,7 @@
         {
           id: "prod_2",
           barcode: "8991001002",
+          barcode2: "",
           name: "Beras Pandan Wangi",
           categoryId: "cat_sembako",
           svgType: "sembako",
@@ -2754,6 +2885,7 @@
         {
           id: "prod_3",
           barcode: "8991001003",
+          barcode2: "",
           name: "Minyak Goreng Kita",
           categoryId: "cat_sembako",
           svgType: "minyak",
@@ -2764,6 +2896,7 @@
         {
           id: "prod_4",
           barcode: "8991001004",
+          barcode2: "",
           name: "Telur Ayam Negeri",
           categoryId: "cat_sembako",
           svgType: "telur",
@@ -2774,6 +2907,7 @@
         {
           id: "prod_5",
           barcode: "8991001005",
+          barcode2: "",
           name: "Mie Instan Goreng",
           categoryId: "cat_minuman",
           svgType: "minuman",
@@ -2784,6 +2918,7 @@
         {
           id: "prod_6",
           barcode: "8991001006",
+          barcode2: "",
           name: "Paracetamol 500mg",
           categoryId: "cat_obat",
           svgType: "obat",
@@ -2798,7 +2933,7 @@
           storeName: "TOKO NURUL",
           storeSub: "Sembako Lengkap • Harga Grosir & Eceran",
           storeAddr: "",
-          printerWidth: "80mm",
+          printerWidth: "58mm",
           lastBackup: null,
         },
         categories: JSON.parse(JSON.stringify(DEFAULT_CATEGORIES)),
@@ -2815,9 +2950,10 @@
       let cameraStream = null;
       let cameraScanInterval = null;
       let editingCatId = null;
-      let pendingUnregisteredCode = "";
       let lastCameraScannedCode = "";
       let lastCameraScannedTime = 0;
+      let currentScanTarget = "pos"; // 'pos' | 'product_primary' | 'product_secondary'
+      let cachedBtCharacteristic = null;
 
       function loadState() {
         try {
@@ -2837,7 +2973,10 @@
                 appState.categories = parsed.categories;
               }
               if (Array.isArray(parsed.products)) {
-                appState.products = parsed.products;
+                appState.products = parsed.products.map((p) => ({
+                  barcode2: "",
+                  ...p,
+                }));
               }
               if (Array.isArray(parsed.transactions)) {
                 appState.transactions = parsed.transactions;
@@ -3064,7 +3203,7 @@
       }
 
       /* =====================================================================
-4. POS CATALOG (1 TOMBOL KATEGORI) & TOP BARCODE SCANNING
+4. POS CATALOG (1 TOMBOL KATEGORI) & DUAL-MODE BARCODE SCANNING
     ===================================================================== */
       function renderPosCategories() {
         const btn = document.getElementById("catDropdownBtn");
@@ -3120,7 +3259,8 @@
           const matchText =
             !keyword ||
             p.name.toLowerCase().includes(keyword) ||
-            (p.barcode && p.barcode.toLowerCase().includes(keyword));
+            (p.barcode && p.barcode.toLowerCase().includes(keyword)) ||
+            (p.barcode2 && p.barcode2.toLowerCase().includes(keyword));
           return matchCat && matchText;
         });
 
@@ -3159,14 +3299,50 @@
           .join("");
       }
 
-      function processScannedBarcode(code) {
+      function findProductByBarcode(cleanCode) {
+        const target = cleanCode.toLowerCase();
+        return appState.products.find(
+          (p) =>
+            (p.barcode || "").trim().toLowerCase() === target ||
+            (p.barcode2 || "").trim().toLowerCase() === target,
+        );
+      }
+
+      function applyScannedBarcodeToProductForm(cleanCode, targetSlot) {
+        playBeep();
+        const inputId =
+          targetSlot === "product_secondary" ? "prodBarcode2" : "prodBarcode";
+        const inp = document.getElementById(inputId);
+        if (inp) {
+          inp.value = cleanCode;
+        }
+        const duplicateProd = checkProductBarcodeDuplicate();
+        if (duplicateProd) {
+          showToast(
+            `⚠️ Barcode "${cleanCode}" sudah dipakai: ${duplicateProd.name}`,
+          );
+        } else {
+          showToast(
+            `✅ Barcode ${targetSlot === "product_secondary" ? "2 (Dus)" : "1"} terisi: ${cleanCode}`,
+          );
+        }
+      }
+
+      function processScannedBarcode(code, targetMode = "pos") {
         const cleanCode = (code || "").trim();
         if (!cleanCode) return null;
 
-        const found = appState.products.find(
-          (p) =>
-            (p.barcode || "").trim().toLowerCase() === cleanCode.toLowerCase(),
-        );
+        // MODE 2: SCAN UNTUK PENAMBAHAN / EDIT PRODUK
+        if (
+          targetMode === "product_primary" ||
+          targetMode === "product_secondary"
+        ) {
+          applyScannedBarcodeToProductForm(cleanCode, targetMode);
+          return null;
+        }
+
+        // MODE 1: SCAN UNTUK TRANSAKSI (Hanya baca produk yang sudah terdaftar, tanpa popup penghambat)
+        const found = findProductByBarcode(cleanCode);
 
         if (found) {
           playBeep();
@@ -3188,54 +3364,26 @@
           showToast(`✅ Discan: ${found.name}`);
           return found;
         } else {
-          openUnregisteredBarcodeModal(cleanCode);
+          showToast(`⚠️ Barcode belum terdaftar: ${cleanCode}`);
           return null;
         }
-      }
-
-      function openUnregisteredBarcodeModal(code) {
-        pendingUnregisteredCode = code;
-        document.getElementById("unregisteredBarcodeValue").textContent = code;
-        document
-          .getElementById("unregisteredBarcodeModal")
-          .classList.add("open");
-      }
-
-      function closeUnregisteredBarcodeModal() {
-        pendingUnregisteredCode = "";
-        closeModal("unregisteredBarcodeModal");
-      }
-
-      function confirmAddUnregisteredProduct() {
-        const codeToFill = pendingUnregisteredCode;
-        closeUnregisteredBarcodeModal();
-        stopCameraScanner();
-        closeModal("simScanModal");
-        switchTab("products");
-        openNewProductModal(codeToFill);
       }
 
       function handleManualBarcodeEnter(e) {
         if (e.key === "Enter") {
           e.preventDefault();
           const input = document.getElementById("posBarcodeInput");
-          processScannedBarcode(input.value);
+          processScannedBarcode(input.value, "pos");
           input.value = "";
         }
       }
 
-      // Global USB Barcode Scanner Listener (aktif dari mana saja)
+      // Global USB Barcode Scanner Listener
       let usbBuffer = "";
       let usbLastTime = 0;
       document.addEventListener("keydown", (e) => {
         const tag = (e.target && e.target.tagName) || "";
         if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
-        if (
-          document
-            .getElementById("unregisteredBarcodeModal")
-            .classList.contains("open")
-        )
-          return;
 
         const now = Date.now();
         if (now - usbLastTime > 120) {
@@ -3245,18 +3393,39 @@
 
         if (e.key === "Enter" && usbBuffer.length >= 3) {
           e.preventDefault();
-          processScannedBarcode(usbBuffer);
+          const productModalOpen = document
+            .getElementById("productFormModal")
+            .classList.contains("open");
+          if (productModalOpen) {
+            const b1 = document.getElementById("prodBarcode").value.trim();
+            const slot = !b1 ? "product_primary" : "product_secondary";
+            processScannedBarcode(usbBuffer, slot);
+          } else {
+            processScannedBarcode(usbBuffer, "pos");
+          }
           usbBuffer = "";
         } else if (e.key && e.key.length === 1) {
           usbBuffer += e.key;
         }
       });
 
-      // Camera Scanner (tetap terbuka sampai user menutupnya)
-      async function openCameraScanner() {
+      // Camera Scanner (Mendukung mode Transaksi maupun mode Tambah Produk)
+      async function openCameraScanner(targetMode = "pos") {
+        currentScanTarget = targetMode;
+        const isProductMode = targetMode.startsWith("product_");
         const modal = document.getElementById("cameraModal");
         const video = document.getElementById("cameraVideo");
         const status = document.getElementById("cameraStatusText");
+        const titleEl = document.getElementById("cameraModalTitle");
+        const doneBtn = document.getElementById("cameraDoneBtn");
+
+        titleEl.textContent = isProductMode
+          ? `📷 Scan Barcode Produk (${targetMode === "product_secondary" ? "Barcode 2 / Dus" : "Barcode 1"})`
+          : "📷 Scan Barcode Transaksi via Kamera";
+        doneBtn.textContent = isProductMode
+          ? "✅ Selesai & Kembali ke Form Barang"
+          : "✅ Selesai Scan & Kembali ke Kasir";
+
         lastCameraScannedCode = "";
         lastCameraScannedTime = 0;
         status.className = "scan-live-feedback";
@@ -3285,25 +3454,18 @@
                 "upc_a",
               ],
             });
-            status.textContent =
-              "Arahkan barcode ke kotak kamera... Kamera tetap aktif sampai Anda tekan Selesai / Tutup.";
+            status.textContent = isProductMode
+              ? "Arahkan kamera ke barcode barang... Kode otomatis masuk ke kolom form produk."
+              : "Arahkan barcode ke kotak kamera... Kamera tetap aktif sampai Anda tekan Selesai / Tutup.";
+
             cameraScanInterval = setInterval(async () => {
               try {
-                // Jeda deteksi saat popup barcode belum terdaftar sedang tampil
-                if (
-                  document
-                    .getElementById("unregisteredBarcodeModal")
-                    .classList.contains("open")
-                ) {
-                  return;
-                }
                 if (video.readyState === video.HAVE_ENOUGH_DATA) {
                   const barcodes = await detector.detect(video);
                   if (barcodes && barcodes.length > 0) {
                     const code = (barcodes[0].rawValue || "").trim();
                     if (!code) return;
                     const now = Date.now();
-                    // Cegah scan berulang-ulang pada kode yang sama dalam 2 detik
                     if (
                       code === lastCameraScannedCode &&
                       now - lastCameraScannedTime < 2000
@@ -3313,11 +3475,16 @@
                     lastCameraScannedCode = code;
                     lastCameraScannedTime = now;
 
-                    const matchedProd = processScannedBarcode(code);
-                    if (matchedProd) {
-                      const totalQty = cart.reduce((s, i) => s + i.qty, 0);
-                      status.className = "scan-live-feedback success";
-                      status.textContent = `✅ Masuk keranjang: ${matchedProd.name} • Total di keranjang: ${totalQty} item (Silakan scan barang berikutnya)`;
+                    if (isProductMode) {
+                      processScannedBarcode(code, currentScanTarget);
+                      stopCameraScanner();
+                    } else {
+                      const matchedProd = processScannedBarcode(code, "pos");
+                      if (matchedProd) {
+                        const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+                        status.className = "scan-live-feedback success";
+                        status.textContent = `✅ Masuk keranjang: ${matchedProd.name} • Total di keranjang: ${totalQty} item (Silakan scan barang berikutnya)`;
+                      }
                     }
                   }
                 }
@@ -3325,7 +3492,7 @@
             }, 450);
           } else {
             status.textContent =
-              "Kamera aktif, namun browser ini belum mendukung BarcodeDetector otomatis. Gunakan Scan USB / Simulasi.";
+              "Kamera aktif, namun browser ini belum mendukung BarcodeDetector otomatis. Gunakan Scan USB / Foto.";
           }
         } catch (err) {
           status.textContent = "Gagal membuka kamera: " + err.message;
@@ -3344,15 +3511,15 @@
         closeModal("cameraModal");
       }
 
-      // Scan Barcode from Photo File
-      async function scanBarcodeFromFile(e) {
+      // Scan Barcode from Photo File (Transaksi & Produk)
+      async function scanBarcodeFromFile(e, targetMode = "pos") {
         const file = e.target.files && e.target.files[0];
         e.target.value = "";
         if (!file) return;
 
         if (!("BarcodeDetector" in window)) {
           showToast(
-            "Browser ini belum mendukung deteksi barcode dari foto. Gunakan Simulasi atau Input Barcode.",
+            "Browser ini belum mendukung deteksi barcode dari foto. Gunakan Input/Scanner Barcode.",
           );
           return;
         }
@@ -3371,7 +3538,7 @@
           });
           const codes = await detector.detect(bitmap);
           if (codes && codes.length > 0) {
-            processScannedBarcode(codes[0].rawValue);
+            processScannedBarcode(codes[0].rawValue, targetMode);
           } else {
             showToast("Tidak ditemukan barcode pada gambar tersebut.");
           }
@@ -3380,7 +3547,7 @@
         }
       }
 
-      // Simulation Scanner (tetap terbuka sampai user menutupnya)
+      // Simulation Scanner (Transaksi)
       function openSimScanner() {
         const list = document.getElementById("simScanList");
         const statusEl = document.getElementById("simScanStatus");
@@ -3390,27 +3557,20 @@
         const rowsHtml = appState.products
           .map(
             (p) => `
-        <button type="button" class="btn btn-outline" style="justify-content:space-between;" onclick="runSimScanItem('${escapeHtml(p.barcode || p.id)}')">
+        <button type="button" class="btn btn-outline" style="justify-content:space-between;" onclick="runSimScanItem('${escapeHtml(p.barcode || p.barcode2 || p.id)}')">
           <span><strong>${escapeHtml(p.name)}</strong></span>
-          <span style="font-family:monospace;color:#7c3aed;font-weight:800;">${escapeHtml(p.barcode || "TANPA-KODE")}</span>
+          <span style="font-family:monospace;color:#7c3aed;font-weight:800;">${escapeHtml(p.barcode || p.barcode2 || "TANPA-KODE")}</span>
         </button>
       `,
           )
           .join("");
 
-        const demoUnregisteredHtml = `
-        <button type="button" class="btn btn-outline" style="justify-content:space-between;border-color:#fdba74;background:#fffbeb;" onclick="runSimScanItem('8999999888777')">
-          <span><strong>🧪 Tes Barcode Belum Terdaftar</strong></span>
-          <span style="font-family:monospace;color:#ea580c;font-weight:800;">8999999888777</span>
-        </button>
-      `;
-
-        list.innerHTML = rowsHtml + demoUnregisteredHtml;
+        list.innerHTML = rowsHtml;
         document.getElementById("simScanModal").classList.add("open");
       }
 
       function runSimScanItem(code) {
-        const matched = processScannedBarcode(code);
+        const matched = processScannedBarcode(code, "pos");
         const statusEl = document.getElementById("simScanStatus");
         if (matched && statusEl) {
           const totalQty = cart.reduce((s, i) => s + i.qty, 0);
@@ -3848,20 +4008,62 @@
       }
 
       /* =====================================================================
-7. RECEIPT MODAL, PRE-PRINT PRICE/BUYER EDIT, PNG PHOTO EXPORT & WHATSAPP SHARE
+7. RECEIPT MODAL, DIRECT BLUETOOTH RASTER ESC/POS PRINTING (58MM/80MM + LOGO), PNG & WA
     ===================================================================== */
+      function updateDynamicPrintPageCss(w) {
+        const styleEl = document.getElementById("dynamicPrintPageStyle");
+        if (!styleEl) return;
+        const pageSize = w === "80mm" ? "80mm" : "58mm";
+        styleEl.textContent = `@page { size: ${pageSize} auto; margin: 0mm; }`;
+      }
+
+      function syncReceiptSizeButtons() {
+        const is58 = appState.settings.printerWidth !== "80mm";
+        const btn58 = document.getElementById("btnReceiptSize58");
+        const btn80 = document.getElementById("btnReceiptSize80");
+        const hint = document.getElementById("receiptSizeHintText");
+        const settingsSelect = document.getElementById("setPrinterWidth");
+
+        if (btn58) {
+          btn58.className = is58
+            ? "btn btn-primary btn-sm"
+            : "btn btn-outline btn-sm";
+          btn58.textContent = is58 ? "✓ 58mm (Kecil)" : "58mm (Kecil)";
+        }
+        if (btn80) {
+          btn80.className = !is58
+            ? "btn btn-primary btn-sm"
+            : "btn btn-outline btn-sm";
+          btn80.textContent = !is58 ? "✓ 80mm (Besar)" : "80mm (Besar)";
+        }
+        if (hint) {
+          hint.textContent = is58
+            ? "Aktif: 58mm (Area cetak 48mm • Tulisan otomatis muat & tidak terpotong)"
+            : "Aktif: 80mm (Area cetak 72mm • Printer kasir standar / A4)";
+        }
+        if (settingsSelect) {
+          settingsSelect.value = is58 ? "58mm" : "80mm";
+        }
+        updateDynamicPrintPageCss(is58 ? "58mm" : "80mm");
+      }
+
       function openReceiptModal(txId) {
         activeReceiptTxId = txId;
         document.getElementById("receiptPriceEditorBox").style.display = "none";
         document.getElementById("waCustomerPhoneInput").value = "";
+        syncReceiptSizeButtons();
         renderReceiptPreview();
         document.getElementById("receiptModal").classList.add("open");
       }
 
       function changeReceiptWidth(w) {
-        appState.settings.printerWidth = w;
+        appState.settings.printerWidth = w === "80mm" ? "80mm" : "58mm";
         saveState();
+        syncReceiptSizeButtons();
         renderReceiptPreview();
+        showToast(
+          `📏 Ukuran struk diubah ke ${appState.settings.printerWidth}`,
+        );
       }
 
       function toggleReceiptPriceEditor() {
@@ -3921,9 +4123,10 @@
         showToast("✅ Struk berhasil diperbarui!");
       }
 
-      function getReceiptEmblemSvg() {
+      function getReceiptEmblemSvg(is58mm = false) {
+        const size = is58mm ? 54 : 68;
         return `
-        <svg width="68" height="68" viewBox="0 0 80 80" fill="none" style="margin:0 auto;display:block;">
+        <svg width="${size}" height="${size}" viewBox="0 0 80 80" fill="none" style="margin:0 auto;display:block;">
           <circle cx="40" cy="40" r="36" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
           <circle cx="40" cy="40" r="30.5" stroke="#f97316" stroke-width="1.8" stroke-dasharray="4 3"/>
           <!-- Karung Beras -->
@@ -3947,14 +4150,15 @@
         const paper = document.getElementById("printableReceipt");
         if (!tx || !paper) return;
 
-        const widthClass =
-          appState.settings.printerWidth === "58mm" ? "w-58mm" : "w-80mm";
+        const is58mm = appState.settings.printerWidth !== "80mm";
+        const widthClass = is58mm ? "w-58mm" : "w-80mm";
         paper.className = `receipt-paper ${widthClass}`;
+        syncReceiptSizeButtons();
 
         const formattedDateTime = formatReceiptDateTime(tx.dateStr, tx.timeStr);
 
         const buyerRowHtml = tx.buyerName
-          ? `<div class="receipt-row" style="margin-top:4px;">
+          ? `<div class="receipt-row" style="margin-top:3px;">
               <span class="receipt-meta-label">Pembeli:</span>
               <span class="receipt-meta-val">${escapeHtml(tx.buyerName)}</span>
             </div>`
@@ -4029,7 +4233,7 @@
 
         paper.innerHTML = `
         <div class="receipt-center">
-          ${getReceiptEmblemSvg()}
+          ${getReceiptEmblemSvg(is58mm)}
           <div class="receipt-store-title">${storeTitle}</div>
           <div class="receipt-store-sub">${storeSub}</div>
           ${storeAddr}
@@ -4037,7 +4241,7 @@
 
         <div class="receipt-divider"></div>
 
-        <div class="receipt-row" style="margin-bottom:4px;">
+        <div class="receipt-row" style="margin-bottom:3px;">
           <span class="receipt-meta-label">No. Struk:</span>
           <span class="receipt-meta-val">${escapeHtml(tx.invoiceNo)}</span>
         </div>
@@ -4064,20 +4268,314 @@
 
         <div class="receipt-divider"></div>
 
-        <div class="receipt-center" style="line-height:1.55;">
+        <div class="receipt-center" style="line-height:1.45;">
           <div style="font-weight:700;color:#1e293b;">Terima Kasih Telah Berbelanja</div>
           <div style="color:#475569;">di ${storeFooterName}</div>
         </div>
       `;
       }
 
-      // GENERATE HIGH-RESOLUTION PNG CANVAS MATCHING THE MODERN RECEIPT DESIGN
-      function buildReceiptCanvas(tx) {
+      // KONVERSI CANVAS STRUK (TERMASUK LOGO & LAYOUT UTUH) KE RASTER BITMAP ESC/POS (376PX UNTUK 58MM / 560PX UNTUK 80MM)
+      function buildEscPosRasterFromReceipt(tx) {
         const is80mm = appState.settings.printerWidth === "80mm";
-        const logicalW = is80mm ? 440 : 350;
-        const padX = 24;
+        // Lebar dot aman kertas thermal (kelipatan 8): 376 dots (58mm/48mm head) dan 560 dots (80mm/72mm head) agar tidak terpotong tepi kanan
+        const targetWidth = is80mm ? 560 : 376;
+
+        // Render canvas dengan skala crisp untuk printer thermal
+        const srcCanvas = buildReceiptCanvas(tx, 2);
+        const targetHeight = Math.max(
+          1,
+          Math.round((srcCanvas.height / srcCanvas.width) * targetWidth),
+        );
+
+        const printCanvas = document.createElement("canvas");
+        printCanvas.width = targetWidth;
+        printCanvas.height = targetHeight;
+        const pCtx = printCanvas.getContext("2d");
+        pCtx.fillStyle = "#ffffff";
+        pCtx.fillRect(0, 0, targetWidth, targetHeight);
+        pCtx.imageSmoothingEnabled = true;
+        pCtx.imageSmoothingQuality = "high";
+        pCtx.drawImage(srcCanvas, 0, 0, targetWidth, targetHeight);
+
+        const imgData = pCtx.getImageData(0, 0, targetWidth, targetHeight).data;
+        const bytesPerRow = targetWidth / 8;
+
+        // Kirim dalam beberapa strip (maks 240 baris per blok) agar buffer printer thermal tidak meluap
+        const maxStripRows = 240;
+        const chunks = [];
+
+        // ESC @ (Init) + ESC a 0 (Left align agar raster pas dari tepi kiri tanpa terdorong ke kanan)
+        chunks.push(new Uint8Array([0x1b, 0x40, 0x1b, 0x61, 0x00]));
+
+        for (let yStart = 0; yStart < targetHeight; yStart += maxStripRows) {
+          const stripRows = Math.min(maxStripRows, targetHeight - yStart);
+          const xL = bytesPerRow & 0xff;
+          const xH = (bytesPerRow >> 8) & 0xff;
+          const yL = stripRows & 0xff;
+          const yH = (stripRows >> 8) & 0xff;
+
+          // GS v 0 m xL xH yL yH (Raster Bit Image)
+          const header = new Uint8Array([
+            0x1d,
+            0x76,
+            0x30,
+            0x00,
+            xL,
+            xH,
+            yL,
+            yH,
+          ]);
+          const raster = new Uint8Array(bytesPerRow * stripRows);
+
+          for (let row = 0; row < stripRows; row++) {
+            const y = yStart + row;
+            for (let byteIdx = 0; byteIdx < bytesPerRow; byteIdx++) {
+              let b = 0;
+              for (let bit = 0; bit < 8; bit++) {
+                const x = byteIdx * 8 + bit;
+                const pIdx = (y * targetWidth + x) * 4;
+                const r = imgData[pIdx];
+                const g = imgData[pIdx + 1];
+                const bl = imgData[pIdx + 2];
+                const alpha = imgData[pIdx + 3];
+                const lum = 0.299 * r + 0.587 * g + 0.114 * bl;
+                // Threshold tinggi (215) agar warna pastel (kuning/pink/hijau) & logo tercetak tegas di thermal
+                if (alpha > 128 && lum < 215) {
+                  b |= 1 << (7 - bit);
+                }
+              }
+              raster[row * bytesPerRow + byteIdx] = b;
+            }
+          }
+
+          chunks.push(header);
+          chunks.push(raster);
+        }
+
+        // Feed kertas 4 baris setelah struk selesai
+        chunks.push(new Uint8Array([0x1b, 0x64, 0x07]));
+
+        const totalLen = chunks.reduce((s, arr) => s + arr.length, 0);
+        const fullBytes = new Uint8Array(totalLen);
+        let offset = 0;
+        for (const arr of chunks) {
+          fullBytes.set(arr, offset);
+          offset += arr.length;
+        }
+
+        let binary = "";
+        for (let i = 0; i < fullBytes.length; i++) {
+          binary += String.fromCharCode(fullBytes[i]);
+        }
+
+        // Juga siapkan teks terformat akurat (30 kolom aman untuk 58mm, 42 kolom untuk 80mm) sebagai cadangan
+        const cols = is80mm ? 42 : 30;
+        const dash = "-".repeat(cols);
+        const pad = (l, r) => {
+          const left = String(l || "");
+          const right = String(r || "");
+          const sp = cols - left.length - right.length;
+          return sp >= 1
+            ? left + " ".repeat(sp) + right
+            : left.slice(0, Math.max(1, cols - right.length - 1)) + " " + right;
+        };
+        const plainLines = [
+          appState.settings.storeName || "TOKO NURUL",
+          appState.settings.storeSub || "",
+          dash,
+          pad("No. Struk:", tx.invoiceNo),
+          pad("Tanggal:", formatReceiptDateTime(tx.dateStr, tx.timeStr)),
+          ...(tx.buyerName ? [pad("Pembeli:", tx.buyerName)] : []),
+          dash,
+          ...tx.items.flatMap((it) => [
+            it.name,
+            pad(
+              `${it.qty} ${String(it.unit).toUpperCase()} x ${formatRupiah(it.unitPrice)}`,
+              formatRupiah(it.subtotal),
+            ),
+          ]),
+          dash,
+          pad("TOTAL", formatRupiah(tx.grandTotal)),
+          ...(tx.paymentMethod === "Campuran"
+            ? [
+                pad("TUNAI / BAYAR", formatRupiah(tx.cashPaid)),
+                pad("QRIS / BAYAR", formatRupiah(tx.qrisPaid)),
+              ]
+            : [
+                pad(
+                  tx.paymentMethod === "QRIS"
+                    ? "QRIS / BAYAR"
+                    : "TUNAI / BAYAR",
+                  formatRupiah(tx.totalPaid),
+                ),
+              ]),
+          tx.shortageAmount > 0
+            ? pad("KURANG BAYAR", formatRupiah(tx.shortageAmount))
+            : pad("KEMBALIAN", formatRupiah(tx.changeAmount)),
+          dash,
+          "Terima Kasih Telah Berbelanja",
+          "di " + toTitleCaseStore(appState.settings.storeName || "Toko Nurul"),
+          "\n\n",
+        ].join("\n");
+
+        return {
+          bytes: fullBytes,
+          base64: btoa(binary),
+          text: plainLines,
+          pngDataUrl: printCanvas.toDataURL("image/png"),
+        };
+      }
+
+      async function printReceiptDirectBluetooth() {
+        const tx = appState.transactions.find(
+          (t) => t.id === activeReceiptTxId,
+        );
+        if (!tx) return;
+
+        updateDynamicPrintPageCss(appState.settings.printerWidth);
+        const payload = buildEscPosRasterFromReceipt(tx);
+
+        // JALUR 1: Native Android WebView Bridge (mendukung raster ESC/POS berlogo & gambar)
+        try {
+          if (
+            window.AndroidPrinter &&
+            typeof window.AndroidPrinter.printBase64 === "function"
+          ) {
+            window.AndroidPrinter.printBase64(payload.base64);
+            showToast(
+              `🖨️ Mencetak struk (${appState.settings.printerWidth}) via Bluetooth APK...`,
+            );
+            return;
+          }
+          if (
+            window.AndroidPrinter &&
+            typeof window.AndroidPrinter.printImageBase64 === "function"
+          ) {
+            window.AndroidPrinter.printImageBase64(payload.pngDataUrl);
+            showToast(
+              `🖨️ Mencetak gambar struk (${appState.settings.printerWidth}) via Bluetooth APK...`,
+            );
+            return;
+          }
+          if (
+            window.Android &&
+            typeof window.Android.printThermal === "function"
+          ) {
+            window.Android.printThermal(payload.base64);
+            showToast(
+              `🖨️ Mencetak struk (${appState.settings.printerWidth}) via Bluetooth APK...`,
+            );
+            return;
+          }
+          if (
+            window.AndroidPrinter &&
+            typeof window.AndroidPrinter.printText === "function"
+          ) {
+            window.AndroidPrinter.printText(payload.text);
+            showToast(
+              `🖨️ Mencetak struk (${appState.settings.printerWidth}) via Bluetooth APK...`,
+            );
+            return;
+          }
+        } catch (err) {
+          console.warn("Native AndroidPrinter bridge error:", err);
+        }
+
+        // JALUR 2: Web Bluetooth API langsung dari WebView / Browser (mencetak bitmap berlogo & pas lebar kertas)
+        if (navigator.bluetooth) {
+          try {
+            let characteristic = cachedBtCharacteristic;
+            if (
+              !characteristic ||
+              !characteristic.service ||
+              !characteristic.service.device ||
+              !characteristic.service.device.gatt.connected
+            ) {
+              showToast("🔵 Pilih printer thermal Bluetooth Anda...");
+              const knownPrinterServices = [
+                "000018f0-0000-1000-8000-00805f9b34fb",
+                "e7810a71-73ae-499d-8c15-faa9aef0c3f2",
+                "49535343-fe7d-4ae5-8fa9-9fafd205e455",
+                "0000ff00-0000-1000-8000-00805f9b34fb",
+                "0000ffe0-0000-1000-8000-00805f9b34fb",
+              ];
+              const device = await navigator.bluetooth.requestDevice({
+                acceptAllDevices: true,
+                optionalServices: knownPrinterServices,
+              });
+              const server = await device.gatt.connect();
+              const services = await server.getPrimaryServices();
+              for (const svc of services) {
+                const chars = await svc.getCharacteristics();
+                for (const ch of chars) {
+                  if (
+                    ch.properties.write ||
+                    ch.properties.writeWithoutResponse
+                  ) {
+                    characteristic = ch;
+                    break;
+                  }
+                }
+                if (characteristic) break;
+              }
+              if (!characteristic) {
+                throw new Error(
+                  "Karakteristik tulis printer Bluetooth tidak ditemukan.",
+                );
+              }
+              cachedBtCharacteristic = characteristic;
+            }
+
+            showToast(
+              `🖨️ Mengirim struk ${appState.settings.printerWidth} ke printer...`,
+            );
+            const chunkSize = 128;
+            for (let i = 0; i < payload.bytes.length; i += chunkSize) {
+              const chunk = payload.bytes.slice(i, i + chunkSize);
+              if (characteristic.properties.writeWithoutResponse) {
+                await characteristic.writeValueWithoutResponse(chunk);
+              } else {
+                await characteristic.writeValue(chunk);
+              }
+              await new Promise((r) => setTimeout(r, 12));
+            }
+            showToast(
+              `✅ Struk ${appState.settings.printerWidth} berhasil dicetak!`,
+            );
+            return;
+          } catch (btErr) {
+            if (btErr && btErr.name === "NotFoundError") {
+              return;
+            }
+            cachedBtCharacteristic = null;
+            showToast(
+              "⚠️ Gagal terhubung ke Web Bluetooth, membuka dialog cetak...",
+            );
+          }
+        }
+
+        // JALUR 3: Fallback cetak sistem standar (Android Print Service / Browser Print)
+        window.print();
+      }
+
+      // GENERATE HIGH-RESOLUTION PNG CANVAS MATCHING THE MODERN RECEIPT DESIGN (58MM & 80MM FIT)
+      function buildReceiptCanvas(tx, customScale = 2.5) {
+        const is80mm = appState.settings.printerWidth === "80mm";
+        const logicalW = is80mm ? 440 : 320;
+        const padX = is80mm ? 20 : 10;
         const innerW = logicalW - padX * 2;
-        const scale = 2.5;
+        const scale = customScale;
+
+        const fsTitle = is80mm ? 21 : 18;
+        const fsSub = is80mm ? 12.5 : 11;
+        const fsMeta = is80mm ? 13 : 11.5;
+        const fsItemName = is80mm ? 13.5 : 11.8;
+        const fsItemSpec = is80mm ? 13 : 11;
+        const fsTotal = is80mm ? 18 : 15.5;
+        const fsPay = is80mm ? 13.5 : 11.5;
+        const fsStatus = is80mm ? 12.5 : 10.5;
+        const fsFooter = is80mm ? 13 : 11.5;
 
         const tempCanvas = document.createElement("canvas");
         const tCtx = tempCanvas.getContext("2d");
@@ -4180,47 +4678,47 @@
         }
 
         function renderPass(ctx, draw) {
-          let y = 26;
+          let y = is80mm ? 24 : 18;
 
-          const emblemR = 34;
+          const emblemR = is80mm ? 34 : 28;
           if (draw) {
             drawGroceryEmblem(ctx, logicalW / 2, y + emblemR, emblemR);
           }
-          y += emblemR * 2 + 24;
+          y += emblemR * 2 + (is80mm ? 22 : 18);
 
           ctx.textAlign = "center";
           ctx.fillStyle = "#0f172a";
-          ctx.font = 'bold 21px Consolas, "Courier New", monospace';
+          ctx.font = `bold ${fsTitle}px Consolas, "Courier New", monospace`;
           wrapLines(
             ctx,
             appState.settings.storeName || "TOKO NURUL",
             innerW,
           ).forEach((line) => {
             if (draw) ctx.fillText(line, logicalW / 2, y);
-            y += 24;
+            y += is80mm ? 24 : 20;
           });
 
-          ctx.font = '12.5px Consolas, "Courier New", monospace';
+          ctx.font = `${fsSub}px Consolas, "Courier New", monospace`;
           ctx.fillStyle = "#475569";
           const subText =
             appState.settings.storeSub ||
             "Sembako Lengkap • Harga Grosir & Eceran";
           wrapLines(ctx, subText, innerW).forEach((line) => {
             if (draw) ctx.fillText(line, logicalW / 2, y);
-            y += 18;
+            y += is80mm ? 18 : 15;
           });
 
           if (appState.settings.storeAddr) {
             wrapLines(ctx, appState.settings.storeAddr, innerW).forEach(
               (line) => {
                 if (draw) ctx.fillText(line, logicalW / 2, y);
-                y += 18;
+                y += is80mm ? 18 : 15;
               },
             );
           }
 
           function drawDashed() {
-            y += 6;
+            y += 5;
             if (draw) {
               ctx.save();
               ctx.strokeStyle = "#94a3b8";
@@ -4232,7 +4730,7 @@
               ctx.stroke();
               ctx.restore();
             }
-            y += 18;
+            y += is80mm ? 17 : 15;
           }
 
           drawDashed();
@@ -4242,70 +4740,70 @@
             tx.dateStr,
             tx.timeStr,
           );
-          ctx.font = '13px Consolas, "Courier New", monospace';
+          ctx.font = `${fsMeta}px Consolas, "Courier New", monospace`;
           if (draw) {
             ctx.textAlign = "left";
             ctx.fillStyle = "#475569";
             ctx.fillText("No. Struk:", padX, y);
             ctx.textAlign = "right";
-            ctx.font = 'bold 13px Consolas, "Courier New", monospace';
+            ctx.font = `bold ${fsMeta}px Consolas, "Courier New", monospace`;
             ctx.fillStyle = "#0f172a";
             ctx.fillText(tx.invoiceNo, logicalW - padX, y);
           }
-          y += 20;
+          y += is80mm ? 19 : 17;
 
-          ctx.font = '13px Consolas, "Courier New", monospace';
+          ctx.font = `${fsMeta}px Consolas, "Courier New", monospace`;
           if (draw) {
             ctx.textAlign = "left";
             ctx.fillStyle = "#475569";
             ctx.fillText("Tanggal:", padX, y);
             ctx.textAlign = "right";
-            ctx.font = 'bold 13px Consolas, "Courier New", monospace';
+            ctx.font = `bold ${fsMeta}px Consolas, "Courier New", monospace`;
             ctx.fillStyle = "#0f172a";
             ctx.fillText(formattedDateTime, logicalW - padX, y);
           }
-          y += tx.buyerName ? 20 : 12;
+          y += tx.buyerName ? (is80mm ? 19 : 17) : 10;
 
           if (tx.buyerName) {
-            ctx.font = '13px Consolas, "Courier New", monospace';
+            ctx.font = `${fsMeta}px Consolas, "Courier New", monospace`;
             if (draw) {
               ctx.textAlign = "left";
               ctx.fillStyle = "#475569";
               ctx.fillText("Pembeli:", padX, y);
               ctx.textAlign = "right";
-              ctx.font = 'bold 13px Consolas, "Courier New", monospace';
+              ctx.font = `bold ${fsMeta}px Consolas, "Courier New", monospace`;
               ctx.fillStyle = "#0f172a";
               ctx.fillText(tx.buyerName, logicalW - padX, y);
             }
-            y += 12;
+            y += 10;
           }
 
           drawDashed();
 
           // Items List
           tx.items.forEach((it, idx) => {
-            ctx.font = 'bold 13.5px Consolas, "Courier New", monospace';
+            ctx.font = `bold ${fsItemName}px Consolas, "Courier New", monospace`;
             ctx.fillStyle = "#0f172a";
             ctx.textAlign = "left";
             wrapLines(ctx, it.name, innerW).forEach((line) => {
               if (draw) ctx.fillText(line, padX, y);
-              y += 19;
+              y += is80mm ? 18 : 16;
             });
 
             const leftSpec = `${it.qty} ${String(it.unit).toUpperCase()} x ${formatRupiah(it.unitPrice)}`;
             const rightSpec = formatRupiah(it.subtotal);
             if (draw) {
-              ctx.font = '13px Consolas, "Courier New", monospace';
+              ctx.font = `${fsItemSpec}px Consolas, "Courier New", monospace`;
               ctx.fillStyle = "#475569";
               ctx.textAlign = "left";
               ctx.fillText(leftSpec, padX, y);
 
-              ctx.font = 'bold 13.5px Consolas, "Courier New", monospace';
+              ctx.font = `bold ${fsItemSpec}px Consolas, "Courier New", monospace`;
               ctx.fillStyle = "#0f172a";
               ctx.textAlign = "right";
               ctx.fillText(rightSpec, logicalW - padX, y);
             }
-            y += 12;
+            y += 10;
 
             if (idx < tx.items.length - 1) {
               if (draw) {
@@ -4316,14 +4814,14 @@
                 ctx.lineTo(logicalW - padX, y);
                 ctx.stroke();
               }
-              y += 14;
+              y += is80mm ? 13 : 11;
             }
           });
 
           drawDashed();
 
           // TOTAL Row
-          ctx.font = 'bold 18px Consolas, "Courier New", monospace';
+          ctx.font = `bold ${fsTotal}px Consolas, "Courier New", monospace`;
           ctx.fillStyle = "#0f172a";
           if (draw) {
             ctx.textAlign = "left";
@@ -4331,51 +4829,51 @@
             ctx.textAlign = "right";
             ctx.fillText(formatRupiah(tx.grandTotal), logicalW - padX, y);
           }
-          y += 24;
+          y += is80mm ? 22 : 19;
 
           // Payment Breakdown
           if (tx.paymentMethod === "Campuran") {
             if (draw) {
-              ctx.font = '13.5px Consolas, "Courier New", monospace';
+              ctx.font = `${fsPay}px Consolas, "Courier New", monospace`;
               ctx.fillStyle = "#475569";
               ctx.textAlign = "left";
               ctx.fillText("TUNAI / BAYAR", padX, y);
-              ctx.font = 'bold 13.5px Consolas, "Courier New", monospace';
+              ctx.font = `bold ${fsPay}px Consolas, "Courier New", monospace`;
               ctx.fillStyle = "#0f172a";
               ctx.textAlign = "right";
               ctx.fillText(formatRupiah(tx.cashPaid), logicalW - padX, y);
             }
-            y += 20;
+            y += is80mm ? 19 : 17;
             if (draw) {
-              ctx.font = '13.5px Consolas, "Courier New", monospace';
+              ctx.font = `${fsPay}px Consolas, "Courier New", monospace`;
               ctx.fillStyle = "#475569";
               ctx.textAlign = "left";
               ctx.fillText("QRIS / BAYAR", padX, y);
-              ctx.font = 'bold 13.5px Consolas, "Courier New", monospace';
+              ctx.font = `bold ${fsPay}px Consolas, "Courier New", monospace`;
               ctx.fillStyle = "#0f172a";
               ctx.textAlign = "right";
               ctx.fillText(formatRupiah(tx.qrisPaid), logicalW - padX, y);
             }
-            y += 20;
+            y += is80mm ? 19 : 17;
           } else {
             const methodLabel =
               tx.paymentMethod === "QRIS" ? "QRIS / BAYAR" : "TUNAI / BAYAR";
             if (draw) {
-              ctx.font = '13.5px Consolas, "Courier New", monospace';
+              ctx.font = `${fsPay}px Consolas, "Courier New", monospace`;
               ctx.fillStyle = "#475569";
               ctx.textAlign = "left";
               ctx.fillText(methodLabel, padX, y);
-              ctx.font = 'bold 13.5px Consolas, "Courier New", monospace';
+              ctx.font = `bold ${fsPay}px Consolas, "Courier New", monospace`;
               ctx.fillStyle = "#0f172a";
               ctx.textAlign = "right";
               ctx.fillText(formatRupiah(tx.totalPaid), logicalW - padX, y);
             }
-            y += 20;
+            y += is80mm ? 19 : 17;
           }
 
           // Kurang Bayar / Kembalian Row
           const isShortage = tx.shortageAmount > 0;
-          ctx.font = 'bold 14px Consolas, "Courier New", monospace';
+          ctx.font = `bold ${fsPay}px Consolas, "Courier New", monospace`;
           ctx.fillStyle = isShortage ? "#be123c" : "#047857";
           if (draw) {
             ctx.textAlign = "left";
@@ -4387,32 +4885,42 @@
               y,
             );
           }
-          y += 16;
+          y += 14;
 
-          // Rounded Status Pill Box
-          const boxH = 38;
+          // Rounded Status Pill Box (auto-scale font so it never overflows width on 58mm)
+          const boxH = is80mm ? 36 : 32;
           if (draw) {
             ctx.save();
             ctx.fillStyle = isShortage ? "#fff1f2" : "#ecfdf5";
             ctx.strokeStyle = isShortage ? "#e11d48" : "#10b981";
             ctx.lineWidth = 2;
             ctx.beginPath();
-            ctx.roundRect(padX, y, innerW, boxH, 12);
+            ctx.roundRect(padX, y, innerW, boxH, 10);
             ctx.fill();
             ctx.stroke();
 
             ctx.fillStyle = isShortage ? "#be123c" : "#047857";
-            ctx.font = 'bold 12.5px Consolas, "Courier New", monospace';
-            ctx.textAlign = "center";
             const statusMsg = isShortage
-              ? `STATUS: KURANG BAYAR (Kurang ${formatRupiah(tx.shortageAmount)})`
+              ? `STATUS: KURANG BAYAR (${formatRupiah(tx.shortageAmount)})`
               : tx.changeAmount > 0
                 ? `STATUS: LUNAS (Kembali ${formatRupiah(tx.changeAmount)})`
                 : "STATUS: LUNAS";
-            ctx.fillText(statusMsg, logicalW / 2, y + 23);
+
+            let activeStatusFs = fsStatus;
+            ctx.font = `bold ${activeStatusFs}px Consolas, "Courier New", monospace`;
+            while (
+              ctx.measureText(statusMsg).width > innerW - 12 &&
+              activeStatusFs > 8
+            ) {
+              activeStatusFs -= 0.5;
+              ctx.font = `bold ${activeStatusFs}px Consolas, "Courier New", monospace`;
+            }
+
+            ctx.textAlign = "center";
+            ctx.fillText(statusMsg, logicalW / 2, y + boxH / 2 + 4);
             ctx.restore();
           }
-          y += boxH + 10;
+          y += boxH + 8;
 
           drawDashed();
 
@@ -4422,15 +4930,15 @@
           );
           ctx.textAlign = "center";
           if (draw) {
-            ctx.font = 'bold 13px Consolas, "Courier New", monospace';
+            ctx.font = `bold ${fsFooter}px Consolas, "Courier New", monospace`;
             ctx.fillStyle = "#1e293b";
             ctx.fillText("Terima Kasih Telah Berbelanja", logicalW / 2, y);
 
-            ctx.font = '12.5px Consolas, "Courier New", monospace';
+            ctx.font = `${fsFooter - 0.5}px Consolas, "Courier New", monospace`;
             ctx.fillStyle = "#475569";
-            ctx.fillText(`di ${storeFooterName}`, logicalW / 2, y + 20);
+            ctx.fillText(`di ${storeFooterName}`, logicalW / 2, y + 18);
           }
-          y += 38;
+          y += 32;
 
           return y;
         }
@@ -4585,7 +5093,7 @@
       }
 
       /* =====================================================================
-8. PRODUCT MANAGEMENT (DAFTAR BARANG LANGSUNG, MODAL FORM SAAT KLIK TAMBAH/EDIT)
+8. PRODUCT MANAGEMENT (2 BARCODE PER PRODUK & SCANNER KHUSUS PRODUK)
     ===================================================================== */
       function populateProductCategoryDropdown() {
         const select = document.getElementById("prodCategory");
@@ -4628,11 +5136,59 @@
           .join("");
       }
 
+      function checkProductBarcodeDuplicate() {
+        const editId = document.getElementById("editProductId").value;
+        const b1 = (document.getElementById("prodBarcode").value || "")
+          .trim()
+          .toLowerCase();
+        const b2 = (document.getElementById("prodBarcode2").value || "")
+          .trim()
+          .toLowerCase();
+        const warnEl = document.getElementById("prodBarcodeDuplicateWarn");
+
+        const codesToCheck = [b1, b2].filter(Boolean);
+        if (!codesToCheck.length) {
+          warnEl.style.display = "none";
+          return null;
+        }
+
+        const conflict = appState.products.find((p) => {
+          if (editId && p.id === editId) return false;
+          const p1 = (p.barcode || "").trim().toLowerCase();
+          const p2 = (p.barcode2 || "").trim().toLowerCase();
+          return codesToCheck.some((c) => c === p1 || c === p2);
+        });
+
+        if (conflict) {
+          warnEl.style.display = "block";
+          warnEl.textContent = `⚠️ Perhatian: Kode barcode ini sudah terdaftar pada barang "${conflict.name}".`;
+          return conflict;
+        } else {
+          warnEl.style.display = "none";
+          return null;
+        }
+      }
+
+      function handleProductBarcodeInputKeydown(e, slot) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          const duplicate = checkProductBarcodeDuplicate();
+          if (duplicate) {
+            showToast(`⚠️ Barcode sudah terdaftar pada: ${duplicate.name}`);
+          } else {
+            showToast(
+              `✅ Barcode ${slot === "secondary" ? "2" : "1"} siap disimpan.`,
+            );
+          }
+        }
+      }
+
       function openNewProductModal(prefillBarcode = "") {
         resetProductForm();
         populateProductCategoryDropdown();
         if (prefillBarcode) {
           document.getElementById("prodBarcode").value = prefillBarcode;
+          checkProductBarcodeDuplicate();
         }
         document.getElementById("productFormModal").classList.add("open");
         setTimeout(() => {
@@ -4646,9 +5202,11 @@
         closeModal("productFormModal");
       }
 
-      function generateRandomBarcode() {
-        document.getElementById("prodBarcode").value =
-          "899" + Math.floor(1000000 + Math.random() * 9000000);
+      function generateRandomBarcode(slot = "primary") {
+        const rnd = "899" + Math.floor(1000000 + Math.random() * 9000000);
+        const inputId = slot === "secondary" ? "prodBarcode2" : "prodBarcode";
+        document.getElementById(inputId).value = rnd;
+        checkProductBarcodeDuplicate();
       }
 
       function previewProductVisual() {
@@ -4703,6 +5261,7 @@
         const editId = document.getElementById("editProductId").value;
         const name = document.getElementById("prodName").value.trim();
         const barcode = document.getElementById("prodBarcode").value.trim();
+        const barcode2 = document.getElementById("prodBarcode2").value.trim();
         const categoryId = document.getElementById("prodCategory").value;
         const svgType = document.getElementById("prodSvgType").value;
 
@@ -4744,6 +5303,7 @@
               ...appState.products[idx],
               name,
               barcode,
+              barcode2,
               categoryId,
               svgType,
               customImage: tempUploadedImage,
@@ -4757,6 +5317,7 @@
             id: "prod_" + Date.now(),
             name,
             barcode,
+            barcode2,
             categoryId,
             svgType,
             customImage: tempUploadedImage,
@@ -4782,9 +5343,12 @@
         document.getElementById("editProductId").value = p.id;
         document.getElementById("prodName").value = p.name;
         document.getElementById("prodBarcode").value = p.barcode || "";
+        document.getElementById("prodBarcode2").value = p.barcode2 || "";
         document.getElementById("prodCategory").value = p.categoryId;
         document.getElementById("prodSvgType").value = p.svgType || "sembako";
         tempUploadedImage = p.customImage || "";
+        document.getElementById("prodBarcodeDuplicateWarn").style.display =
+          "none";
 
         renderProductUnitPriceInputs(
           p.unitPrices || {},
@@ -4814,6 +5378,8 @@
           "➕ Tambah Barang Baru";
         document.getElementById("productForm").reset();
         document.getElementById("editProductId").value = "";
+        document.getElementById("prodBarcodeDuplicateWarn").style.display =
+          "none";
         tempUploadedImage = "";
       }
 
@@ -4826,7 +5392,8 @@
           (p) =>
             !kw ||
             p.name.toLowerCase().includes(kw) ||
-            (p.barcode && p.barcode.toLowerCase().includes(kw)),
+            (p.barcode && p.barcode.toLowerCase().includes(kw)) ||
+            (p.barcode2 && p.barcode2.toLowerCase().includes(kw)),
         );
 
         tbody.innerHTML = filtered
@@ -4848,10 +5415,15 @@
               ? `≥ ${p.tier.minQty} ${escapeHtml(p.tier.unit)} → ${formatRupiah(p.tier.price)}`
               : "-";
 
+            const barcodeLine1 = escapeHtml(p.barcode || "-");
+            const barcodeLine2 = p.barcode2
+              ? `<br/><small style="color:#7c3aed;font-family:monospace;">Dus: ${escapeHtml(p.barcode2)}</small>`
+              : "";
+
             return `
           <tr>
             <td>${visual}</td>
-            <td><strong>${escapeHtml(p.name)}</strong><br/><small style="color:var(--muted);font-family:monospace;">${escapeHtml(p.barcode || "-")}</small></td>
+            <td><strong>${escapeHtml(p.name)}</strong><br/><small style="color:var(--muted);font-family:monospace;">${barcodeLine1}</small>${barcodeLine2}</td>
             <td><span style="background:${palette.bg};color:${palette.color};padding:3px 9px;border-radius:999px;font-weight:800;font-size:0.76rem;">${escapeHtml(cat.name)}</span></td>
             <td>${pricesStr}</td>
             <td>${tierStr}</td>
@@ -5064,7 +5636,7 @@
         document.getElementById("setStoreAddr").value =
           appState.settings.storeAddr || "";
         document.getElementById("setPrinterWidth").value =
-          appState.settings.printerWidth || "80mm";
+          appState.settings.printerWidth || "58mm";
         updateHeaderAndBackupStatus();
         renderCategoriesManager();
       }
@@ -5082,6 +5654,7 @@
         appState.settings.printerWidth =
           document.getElementById("setPrinterWidth").value;
         saveState();
+        syncReceiptSizeButtons();
         updateHeaderAndBackupStatus();
         showToast("✅ Pengaturan toko tersimpan.");
       }
@@ -5283,7 +5856,10 @@
               parsed.settings || {},
             );
             appState.categories = parsed.categories;
-            appState.products = parsed.products;
+            appState.products = parsed.products.map((p) => ({
+              barcode2: "",
+              ...p,
+            }));
             appState.transactions = Array.isArray(parsed.transactions)
               ? parsed.transactions
               : [];
@@ -5292,6 +5868,7 @@
               : [];
 
             saveState();
+            syncReceiptSizeButtons();
             updateHeaderAndBackupStatus();
             renderSettingsTab();
             renderPosCategories();
@@ -5314,6 +5891,7 @@
         document.getElementById("expFilterDate").value = today;
         document.getElementById("reportDateInput").value = today;
 
+        syncReceiptSizeButtons();
         updateHeaderAndBackupStatus();
         renderPosCategories();
         renderPosProducts();
