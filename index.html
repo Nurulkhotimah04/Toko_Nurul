@@ -711,18 +711,18 @@
         display: flex;
         align-items: center;
         gap: 4px;
-        font-size: 0.78rem;
+        font-size: 0.76rem;
         font-weight: 700;
         color: var(--muted);
       }
 
       .price-edit-wrap input {
-        width: 92px;
+        width: 82px;
         padding: 4px 6px;
         border: 1.5px solid #cbd5e1;
         border-radius: 6px;
         font-weight: 800;
-        font-size: 0.82rem;
+        font-size: 0.8rem;
         color: var(--text);
       }
 
@@ -751,6 +751,32 @@
         flex-direction: column;
         gap: 7px;
         flex-shrink: 0;
+        background: #fff;
+      }
+
+      .cart-disc-summary-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.82rem;
+        font-weight: 800;
+        color: #be123c;
+        background: #fff1f2;
+        border: 1px solid #fecdd3;
+        padding: 5px 10px;
+        border-radius: 8px;
+      }
+
+      .cart-disc-summary-row input {
+        width: 96px;
+        padding: 3px 7px;
+        border: 1.5px solid #fda4af;
+        border-radius: 6px;
+        font-weight: 800;
+        font-size: 0.82rem;
+        text-align: right;
+        color: #be123c;
         background: #fff;
       }
 
@@ -1180,7 +1206,7 @@
         border-color: #34d399;
       }
 
-      /* MODERN GROCERY RECEIPT STYLING (FIT 58MM & 80MM ANTI-CLIPPING) */
+      /* MODERN GROCERY RECEIPT STYLING (TALL CONDENSED THERMAL FONT & LARGE LEGIBLE SIZE) */
       .receipt-size-bar {
         background: #f5f3ff;
         border: 1.5px solid #ddd6fe;
@@ -1213,61 +1239,77 @@
 
       .receipt-paper {
         background: #ffffff;
-        color: #0f172a;
-        font-family: "Consolas", "Courier New", Courier, monospace;
-        padding: 18px 16px;
-        border-radius: 14px;
-        border: 1.5px solid #e2e8f0;
-        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1);
-        font-size: 12.5px;
-        line-height: 1.42;
-        max-width: 100%;
-        box-sizing: border-box;
+        color: #000000;
+        border: 1px solid #cbd5e1;
+        border-radius: 10px;
+        padding: 12px 10px 44px;
+        font-family:
+          "Arial Narrow", "Roboto Condensed", "Bahnschrift Condensed",
+          "sans-serif-condensed", sans-serif;
+        font-size: 15px;
+        font-weight: 700;
+        line-height: 1.38;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        max-width: 310px;
+        margin: 0 auto;
+        letter-spacing: -0.2px;
+      }
+      .receipt-line-tall {
+        display: inline-block;
+        transform: scale(0.72, 1.38);
+        transform-origin: left center;
+        white-space: nowrap;
+      }
+      .receipt-line-tall-right {
+        display: inline-block;
+        transform: scale(0.72, 1.38);
+        transform-origin: right center;
+        white-space: nowrap;
       }
 
-      /* Ukuran 58mm: disesuaikan agar 100% muat pada area cetak efektif 48mm tanpa terpotong kanan */
+      /* Ukuran 58mm: huruf dempet-tinggi besar agar terbaca jelas tanpa turun/mengecil */
       .receipt-paper.w-58mm {
-        width: 224px;
-        padding: 12px 9px;
-        font-size: 10.5px;
-        line-height: 1.36;
+        width: 238px;
+        padding: 12px 8px 46px;
+        font-size: 15.5px;
+        line-height: 1.26;
         border-radius: 10px;
       }
 
       .receipt-paper.w-58mm .receipt-store-title {
-        font-size: 1.24em;
-        letter-spacing: 0.6px;
+        font-size: 1.38em;
+        letter-spacing: 0.1px;
       }
 
       .receipt-paper.w-58mm .receipt-store-sub {
-        font-size: 0.85em;
+        font-size: 0.9em;
       }
 
       .receipt-paper.w-58mm .receipt-divider {
-        margin: 8px 0;
+        margin: 7px 0;
       }
 
       .receipt-paper.w-58mm .receipt-item-block {
-        padding-bottom: 6px;
-        margin-bottom: 6px;
+        padding-bottom: 5px;
+        margin-bottom: 5px;
       }
 
       .receipt-paper.w-58mm .receipt-total-row {
-        font-size: 1.15em;
+        font-size: 1.26em;
       }
 
       .receipt-paper.w-58mm .receipt-status-box {
-        margin-top: 9px;
-        padding: 7px 6px;
+        margin-top: 8px;
+        padding: 6px 5px;
         border-radius: 9px;
-        font-size: 0.84em;
+        font-size: 0.92em;
       }
 
       /* Ukuran 80mm: area cetak efektif 72mm */
       .receipt-paper.w-80mm {
-        width: 340px;
-        padding: 20px 18px;
-        font-size: 12.5px;
+        width: 344px;
+        padding: 20px 14px 52px;
+        font-size: 17.5px;
       }
 
       .receipt-center {
@@ -1276,23 +1318,23 @@
 
       .receipt-store-title {
         font-weight: 800;
-        font-size: 1.42em;
-        letter-spacing: 1.3px;
-        color: #0f172a;
+        font-size: 1.48em;
+        letter-spacing: 0.3px;
+        color: #000000;
         margin-top: 5px;
         word-break: break-word;
       }
 
       .receipt-store-sub {
-        font-size: 0.88em;
-        color: #475569;
+        font-size: 0.92em;
+        color: #1e293b;
         margin-top: 2px;
         word-break: break-word;
       }
 
       .receipt-divider {
-        border-top: 1.5px dashed #94a3b8;
-        margin: 10px 0;
+        border-top: 1.5px dashed #64748b;
+        margin: 9px 0;
       }
 
       .receipt-row {
@@ -1300,25 +1342,28 @@
         justify-content: space-between;
         align-items: baseline;
         gap: 4px;
+        white-space: nowrap;
+        overflow: hidden;
       }
 
       .receipt-meta-label {
-        color: #475569;
+        color: #000000;
         min-width: 0;
-        word-break: break-word;
+        overflow: hidden;
+        text-overflow: clip;
       }
 
       .receipt-meta-val {
-        font-weight: 700;
-        color: #0f172a;
+        font-weight: 800;
+        color: #000000;
         text-align: right;
         flex-shrink: 0;
       }
 
       .receipt-item-block {
-        padding-bottom: 8px;
-        margin-bottom: 8px;
-        border-bottom: 1px solid #e2e8f0;
+        padding-bottom: 7px;
+        margin-bottom: 7px;
+        border-bottom: 1px solid #cbd5e1;
       }
 
       .receipt-item-block:last-child {
@@ -1328,53 +1373,65 @@
       }
 
       .receipt-item-name {
-        font-weight: 700;
-        color: #0f172a;
-        margin-bottom: 2px;
-        word-break: break-word;
+        font-weight: 800;
+        color: #000000;
+        margin-bottom: 1px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: clip;
       }
 
       .receipt-item-calc {
-        color: #475569;
+        color: #000000;
         min-width: 0;
-        word-break: break-word;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: clip;
       }
 
       .receipt-item-sub {
-        font-weight: 700;
-        color: #0f172a;
+        font-weight: 800;
+        color: #000000;
         flex-shrink: 0;
         text-align: right;
+        white-space: nowrap;
+      }
+
+      .receipt-item-disc-row {
+        color: #be123c;
+        font-weight: 800;
+        margin-top: 1px;
       }
 
       .receipt-total-row {
         font-weight: 800;
-        font-size: 1.24em;
-        color: #0f172a;
-        margin-bottom: 6px;
+        font-size: 1.3em;
+        color: #000000;
+        margin-bottom: 5px;
       }
 
       .receipt-shortage-row {
         font-weight: 800;
         color: #be123c;
-        margin-top: 4px;
+        margin-top: 3px;
       }
 
       .receipt-change-row {
         font-weight: 800;
         color: #047857;
-        margin-top: 4px;
+        margin-top: 3px;
       }
 
       .receipt-status-box {
-        margin-top: 11px;
-        padding: 8px 9px;
-        border-radius: 11px;
+        margin-top: 10px;
+        padding: 7px 8px;
+        border-radius: 10px;
         text-align: center;
         font-weight: 800;
-        font-size: 0.88em;
-        letter-spacing: 0.2px;
-        word-break: break-word;
+        font-size: 0.94em;
+        letter-spacing: 0px;
+        white-space: nowrap;
+        overflow: hidden;
       }
 
       .receipt-status-box.shortage {
@@ -1387,6 +1444,11 @@
         background: #ecfdf5;
         border: 2px solid #10b981;
         color: #047857;
+      }
+
+      .receipt-bottom-space {
+        height: 44px;
+        width: 100%;
       }
 
       .receipt-share-panel {
@@ -1436,7 +1498,7 @@
         transform: translateY(0);
       }
 
-      /* PRINT STYLES - ANTI RIGHT-SIDE CLIPPING FOR 58MM & 80MM */
+      /* PRINT STYLES - CONDENSED LEGIBLE FONT & ANTI RIGHT-SIDE CLIPPING */
       @media print {
         html,
         body {
@@ -1456,28 +1518,32 @@
           position: fixed !important;
           left: 0 !important;
           top: 0 !important;
+          font-family:
+            "Arial Narrow", "Roboto Condensed", "Bahnschrift Condensed",
+            "sans-serif-condensed", sans-serif !important;
+          font-stretch: condensed !important;
           box-shadow: none !important;
           border: none !important;
           border-radius: 0 !important;
           margin: 0 !important;
           box-sizing: border-box !important;
-          overflow: hidden !important;
+          overflow: visible !important;
           -webkit-print-color-adjust: exact;
           print-color-adjust: exact;
         }
         #printableReceipt.w-58mm {
           width: 48mm !important;
           max-width: 100% !important;
-          padding: 2mm 1.5mm !important;
-          font-size: 8.5pt !important;
-          line-height: 1.32 !important;
+          padding: 2mm 1.5mm 14mm !important;
+          font-size: 11.5pt !important;
+          line-height: 1.26 !important;
         }
         #printableReceipt.w-80mm {
           width: 72mm !important;
           max-width: 100% !important;
-          padding: 3mm 2.5mm !important;
-          font-size: 10pt !important;
-          line-height: 1.38 !important;
+          padding: 3mm 2.5mm 16mm !important;
+          font-size: 13pt !important;
+          line-height: 1.32 !important;
         }
       }
     </style>
@@ -1733,6 +1799,33 @@
             <div id="cartItemsContainer" class="cart-items"></div>
 
             <div class="cart-footer">
+              <div class="cart-disc-summary-row">
+                <span>🏷️ Diskon Tambahan (Rp)</span>
+                <input
+                  type="number"
+                  id="cartExtraDiscInput"
+                  min="0"
+                  value="0"
+                  oninput="updateGrandTotalAndPayment()"
+                />
+              </div>
+
+              <div
+                id="cartTotalDiscRow"
+                style="
+                  display: none;
+                  justify-content: space-between;
+                  align-items: center;
+                  font-size: 0.82rem;
+                  font-weight: 800;
+                  color: #be123c;
+                  padding: 0 4px;
+                "
+              >
+                <span>Total Disc.</span>
+                <span id="cartTotalDiscValue">-Rp 0</span>
+              </div>
+
               <div class="grand-total-row">
                 <span>Total Belanja</span>
                 <span id="cartGrandTotal">Rp 0</span>
@@ -2051,7 +2144,7 @@
             <div>
               <div class="s-title">Profil Toko & Printer</div>
               <div class="s-desc">
-                Nama toko, subjudul, alamat & ukuran 58/80mm
+                Nama toko, ukuran 58/80mm & batas karakter teks
               </div>
             </div>
           </button>
@@ -2132,6 +2225,66 @@
                 </option>
               </select>
             </div>
+            <div
+              class="form-group"
+              style="
+                background: #f5f3ff;
+                border: 1.5px solid #ddd6fe;
+                padding: 10px;
+                border-radius: 10px;
+              "
+            >
+              <label style="color: #5b21b6; margin-bottom: 6px"
+                >📏 Maksimal Karakter Teks (Agar Muat 1 Baris di Struk)</label
+              >
+              <div
+                style="
+                  display: grid;
+                  grid-template-columns: repeat(3, 1fr);
+                  gap: 8px;
+                "
+              >
+                <div>
+                  <span style="font-size: 0.75rem; font-weight: 800"
+                    >Nama Barang</span
+                  >
+                  <input
+                    type="number"
+                    id="setMaxNameLen"
+                    min="10"
+                    max="30"
+                    value="16"
+                    required
+                  />
+                </div>
+                <div>
+                  <span style="font-size: 0.75rem; font-weight: 800"
+                    >Kategori</span
+                  >
+                  <input
+                    type="number"
+                    id="setMaxCatLen"
+                    min="8"
+                    max="25"
+                    value="15"
+                    required
+                  />
+                </div>
+                <div>
+                  <span style="font-size: 0.75rem; font-weight: 800"
+                    >Satuan</span
+                  >
+                  <input
+                    type="number"
+                    id="setMaxUnitLen"
+                    min="3"
+                    max="12"
+                    value="6"
+                    required
+                  />
+                </div>
+              </div>
+            </div>
             <button type="submit" class="btn btn-primary" style="width: 100%">
               💾 Simpan Pengaturan Toko
             </button>
@@ -2168,7 +2321,8 @@
               id="newCatName"
               class="input-control"
               style="flex: 1"
-              placeholder="Nama kategori baru..."
+              maxlength="15"
+              placeholder="Nama kategori baru (maks 15 karakter)..."
               required
             />
             <button type="submit" class="btn btn-pink">+ Kategori</button>
@@ -2266,7 +2420,7 @@
       </section>
     </main>
 
-    <!-- ================= MODAL: TAMBAH / EDIT PRODUK (DENGAN SCANNER KHUSUS PRODUK & 2 BARCODE) ================= -->
+    <!-- ================= MODAL: TAMBAH / EDIT PRODUK (MULTI BARCODE + TAMBAH BARCODE) ================= -->
     <div id="productFormModal" class="modal-backdrop" style="z-index: 105">
       <div class="modal-box">
         <div class="modal-header">
@@ -2286,12 +2440,13 @@
           <input type="hidden" id="editProductId" />
 
           <div class="form-group">
-            <label>Nama Barang *</label>
+            <label id="prodNameLabel">Nama Barang * (Maks 16 karakter)</label>
             <input
               type="text"
               id="prodName"
+              maxlength="16"
               required
-              placeholder="Contoh: Beras Ramos Pulen 5kg / Paracetamol"
+              placeholder="Contoh: Beras Ramos 5kg"
             />
           </div>
 
@@ -2304,89 +2459,32 @@
               border-radius: 10px;
             "
           >
-            <label style="color: #5b21b6"
-              >🏷️ Kode Barcode 1 (Eceran / Utama)</label
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 6px;
+                margin-bottom: 6px;
+                flex-wrap: wrap;
+              "
             >
-            <div style="display: flex; gap: 6px; flex-wrap: wrap">
-              <input
-                type="text"
-                id="prodBarcode"
-                style="flex: 1; min-width: 140px; background: #fff"
-                placeholder="Scan USB / ketik barcode 1"
-                onkeydown="handleProductBarcodeInputKeydown(event, 'primary')"
-                oninput="checkProductBarcodeDuplicate()"
-              />
+              <label style="color: #5b21b6; margin: 0"
+                >🏷️ Kode Barcode Barang (Bisa Lebih dari Satu)</label
+              >
               <button
                 type="button"
-                class="btn btn-accent btn-sm"
-                onclick="openCameraScanner('product_primary')"
-                title="Scan barcode 1 dengan kamera"
+                class="btn btn-primary btn-sm"
+                onclick="addProductBarcodeRow()"
               >
-                📷 Kamera
-              </button>
-              <label
-                class="btn btn-pink btn-sm"
-                style="margin: 0"
-                title="Scan barcode 1 dari foto"
-              >
-                🖼️ Foto
-                <input
-                  type="file"
-                  accept="image/*"
-                  style="display: none"
-                  onchange="scanBarcodeFromFile(event, 'product_primary')"
-                />
-              </label>
-              <button
-                type="button"
-                class="btn btn-secondary btn-sm"
-                onclick="generateRandomBarcode('primary')"
-              >
-                Acak
+                ➕ Tambah Barcode
               </button>
             </div>
 
-            <label style="color: #5b21b6; margin-top: 10px"
-              >📦 Kode Barcode 2 (Dus / Grosir — Opsional)</label
-            >
-            <div style="display: flex; gap: 6px; flex-wrap: wrap">
-              <input
-                type="text"
-                id="prodBarcode2"
-                style="flex: 1; min-width: 140px; background: #fff"
-                placeholder="Scan USB / ketik barcode dus (opsional)"
-                onkeydown="handleProductBarcodeInputKeydown(event, 'secondary')"
-                oninput="checkProductBarcodeDuplicate()"
-              />
-              <button
-                type="button"
-                class="btn btn-accent btn-sm"
-                onclick="openCameraScanner('product_secondary')"
-                title="Scan barcode 2 dengan kamera"
-              >
-                📷 Kamera
-              </button>
-              <label
-                class="btn btn-pink btn-sm"
-                style="margin: 0"
-                title="Scan barcode 2 dari foto"
-              >
-                🖼️ Foto
-                <input
-                  type="file"
-                  accept="image/*"
-                  style="display: none"
-                  onchange="scanBarcodeFromFile(event, 'product_secondary')"
-                />
-              </label>
-              <button
-                type="button"
-                class="btn btn-secondary btn-sm"
-                onclick="generateRandomBarcode('secondary')"
-              >
-                Acak
-              </button>
-            </div>
+            <div
+              id="prodBarcodesList"
+              style="display: flex; flex-direction: column; gap: 8px"
+            ></div>
 
             <div
               id="prodBarcodeDuplicateWarn"
@@ -2583,15 +2681,14 @@
             class="btn btn-secondary btn-sm"
             onclick="toggleReceiptPriceEditor()"
           >
-            ✏️ Ubah Harga / Pembeli
+            ✏️ Ubah Harga / Disc / Pembeli
           </button>
           <div id="receiptSizeHintText" class="receipt-size-hint">
-            Aktif: 58mm (Area cetak 48mm • Teks disesuaikan agar tidak
-            terpotong)
+            Aktif: 58mm (Font tinggi-ramping jelas • 1 baris per item)
           </div>
         </div>
 
-        <!-- EDITOR HARGA & NAMA PEMBELI LANGSUNG SEBELUM CETAK STRUK -->
+        <!-- EDITOR HARGA, DISKON & NAMA PEMBELI LANGSUNG SEBELUM CETAK STRUK -->
         <div
           id="receiptPriceEditorBox"
           style="
@@ -2630,7 +2727,7 @@
               margin-bottom: 6px;
             "
           >
-            Sesuaikan harga satuan lalu klik Perbarui Struk:
+            Sesuaikan harga satuan & diskon item lalu klik Perbarui Struk:
           </p>
           <div
             id="receiptEditItemsList"
@@ -2864,7 +2961,8 @@
           id: "prod_1",
           barcode: "8991001001",
           barcode2: "",
-          name: "Beras Ramos Pulen 5kg",
+          barcodes: ["8991001001"],
+          name: "Beras Ramos 5kg",
           categoryId: "cat_sembako",
           svgType: "sembako",
           customImage: "",
@@ -2875,7 +2973,8 @@
           id: "prod_2",
           barcode: "8991001002",
           barcode2: "",
-          name: "Beras Pandan Wangi",
+          barcodes: ["8991001002"],
+          name: "Beras Pandan Wng",
           categoryId: "cat_sembako",
           svgType: "sembako",
           customImage: "",
@@ -2886,7 +2985,8 @@
           id: "prod_3",
           barcode: "8991001003",
           barcode2: "",
-          name: "Minyak Goreng Kita",
+          barcodes: ["8991001003"],
+          name: "Minyak Grg Kita",
           categoryId: "cat_sembako",
           svgType: "minyak",
           customImage: "",
@@ -2897,7 +2997,8 @@
           id: "prod_4",
           barcode: "8991001004",
           barcode2: "",
-          name: "Telur Ayam Negeri",
+          barcodes: ["8991001004"],
+          name: "Telur Ayam Ngr",
           categoryId: "cat_sembako",
           svgType: "telur",
           customImage: "",
@@ -2908,7 +3009,8 @@
           id: "prod_5",
           barcode: "8991001005",
           barcode2: "",
-          name: "Mie Instan Goreng",
+          barcodes: ["8991001005"],
+          name: "Mie Instan Grg",
           categoryId: "cat_minuman",
           svgType: "minuman",
           customImage: "",
@@ -2919,7 +3021,8 @@
           id: "prod_6",
           barcode: "8991001006",
           barcode2: "",
-          name: "Paracetamol 500mg",
+          barcodes: ["8991001006"],
+          name: "Paracetamol 500",
           categoryId: "cat_obat",
           svgType: "obat",
           customImage: "",
@@ -2934,6 +3037,9 @@
           storeSub: "Sembako Lengkap • Harga Grosir & Eceran",
           storeAddr: "",
           printerWidth: "58mm",
+          maxNameLen: 16,
+          maxCatLen: 15,
+          maxUnitLen: 6,
           lastBackup: null,
         },
         categories: JSON.parse(JSON.stringify(DEFAULT_CATEGORIES)),
@@ -2952,8 +3058,33 @@
       let editingCatId = null;
       let lastCameraScannedCode = "";
       let lastCameraScannedTime = 0;
-      let currentScanTarget = "pos"; // 'pos' | 'product_primary' | 'product_secondary'
+      let currentScanTarget = "pos"; // 'pos' | 'product_row:<idx>'
       let cachedBtCharacteristic = null;
+
+      function normalizeProductBarcodes(p) {
+        const rawList = Array.isArray(p.barcodes)
+          ? p.barcodes
+          : [p.barcode, p.barcode2];
+        const cleaned = Array.from(
+          new Set(rawList.map((b) => String(b || "").trim()).filter(Boolean)),
+        );
+        return {
+          ...p,
+          barcode: cleaned[0] || "",
+          barcode2: cleaned[1] || "",
+          barcodes: cleaned,
+        };
+      }
+
+      function getProductAllBarcodes(p) {
+        if (!p) return [];
+        if (Array.isArray(p.barcodes) && p.barcodes.length) {
+          return p.barcodes.map((b) => String(b || "").trim()).filter(Boolean);
+        }
+        return [p.barcode, p.barcode2]
+          .map((b) => String(b || "").trim())
+          .filter(Boolean);
+      }
 
       function loadState() {
         try {
@@ -2973,10 +3104,9 @@
                 appState.categories = parsed.categories;
               }
               if (Array.isArray(parsed.products)) {
-                appState.products = parsed.products.map((p) => ({
-                  barcode2: "",
-                  ...p,
-                }));
+                appState.products = parsed.products.map((p) =>
+                  normalizeProductBarcodes(p),
+                );
               }
               if (Array.isArray(parsed.transactions)) {
                 appState.transactions = parsed.transactions;
@@ -3020,6 +3150,60 @@
       function formatRupiah(num) {
         const n = Math.round(Number(num) || 0);
         return "Rp " + n.toLocaleString("id-ID");
+      }
+
+      function getMaxNameLen() {
+        const v = parseInt(appState.settings.maxNameLen, 10);
+        return !isNaN(v) && v >= 10 && v <= 30 ? v : 16;
+      }
+
+      function getMaxCatLen() {
+        const v = parseInt(appState.settings.maxCatLen, 10);
+        return !isNaN(v) && v >= 8 && v <= 25 ? v : 15;
+      }
+
+      function getMaxUnitLen() {
+        const v = parseInt(appState.settings.maxUnitLen, 10);
+        return !isNaN(v) && v >= 3 && v <= 12 ? v : 6;
+      }
+
+      function syncMaxLengthAttributes() {
+        const maxName = getMaxNameLen();
+        const maxCat = getMaxCatLen();
+        const maxUnit = getMaxUnitLen();
+
+        const prodNameInp = document.getElementById("prodName");
+        const prodNameLbl = document.getElementById("prodNameLabel");
+        if (prodNameInp) prodNameInp.maxLength = maxName;
+        if (prodNameLbl) {
+          prodNameLbl.textContent = `Nama Barang * (Maks ${maxName} karakter)`;
+        }
+
+        const newCatInp = document.getElementById("newCatName");
+        if (newCatInp) {
+          newCatInp.maxLength = maxCat;
+          newCatInp.placeholder = `Nama kategori baru (maks ${maxCat} karakter)...`;
+        }
+
+        document
+          .querySelectorAll("input[id^='editCatInput_']")
+          .forEach((el) => {
+            el.maxLength = maxCat;
+          });
+
+        document
+          .querySelectorAll("input[id^='newUnitInput_']")
+          .forEach((el) => {
+            el.maxLength = maxUnit;
+            el.placeholder = `Satuan (maks ${maxUnit})...`;
+          });
+      }
+
+      function clampReceiptText(str, customMax = null) {
+        const text = String(str || "");
+        const maxLen = customMax || getMaxNameLen();
+        if (text.length <= maxLen) return text;
+        return text.slice(0, maxLen).trim();
       }
 
       function getTodayDateStr() {
@@ -3203,7 +3387,7 @@
       }
 
       /* =====================================================================
-4. POS CATALOG (1 TOMBOL KATEGORI) & DUAL-MODE BARCODE SCANNING
+4. POS CATALOG (1 TOMBOL KATEGORI) & MULTI-BARCODE SCANNING
     ===================================================================== */
       function renderPosCategories() {
         const btn = document.getElementById("catDropdownBtn");
@@ -3256,11 +3440,11 @@
           const matchCat =
             selectedPosCategory === "ALL" ||
             p.categoryId === selectedPosCategory;
+          const allCodes = getProductAllBarcodes(p);
           const matchText =
             !keyword ||
             p.name.toLowerCase().includes(keyword) ||
-            (p.barcode && p.barcode.toLowerCase().includes(keyword)) ||
-            (p.barcode2 && p.barcode2.toLowerCase().includes(keyword));
+            allCodes.some((code) => code.toLowerCase().includes(keyword));
           return matchCat && matchText;
         });
 
@@ -3301,20 +3485,25 @@
 
       function findProductByBarcode(cleanCode) {
         const target = cleanCode.toLowerCase();
-        return appState.products.find(
-          (p) =>
-            (p.barcode || "").trim().toLowerCase() === target ||
-            (p.barcode2 || "").trim().toLowerCase() === target,
+        return appState.products.find((p) =>
+          getProductAllBarcodes(p).some((c) => c.toLowerCase() === target),
         );
       }
 
-      function applyScannedBarcodeToProductForm(cleanCode, targetSlot) {
+      function applyScannedBarcodeToProductForm(cleanCode, rowIdx) {
         playBeep();
-        const inputId =
-          targetSlot === "product_secondary" ? "prodBarcode2" : "prodBarcode";
-        const inp = document.getElementById(inputId);
-        if (inp) {
-          inp.value = cleanCode;
+        const inputs = document.querySelectorAll(
+          "#prodBarcodesList input.prod-barcode-item-input",
+        );
+        let targetInput = inputs[rowIdx];
+        if (!targetInput) {
+          addProductBarcodeRow(cleanCode);
+          const updated = document.querySelectorAll(
+            "#prodBarcodesList input.prod-barcode-item-input",
+          );
+          targetInput = updated[updated.length - 1];
+        } else {
+          targetInput.value = cleanCode;
         }
         const duplicateProd = checkProductBarcodeDuplicate();
         if (duplicateProd) {
@@ -3322,9 +3511,7 @@
             `⚠️ Barcode "${cleanCode}" sudah dipakai: ${duplicateProd.name}`,
           );
         } else {
-          showToast(
-            `✅ Barcode ${targetSlot === "product_secondary" ? "2 (Dus)" : "1"} terisi: ${cleanCode}`,
-          );
+          showToast(`✅ Barcode terisi: ${cleanCode}`);
         }
       }
 
@@ -3332,16 +3519,14 @@
         const cleanCode = (code || "").trim();
         if (!cleanCode) return null;
 
-        // MODE 2: SCAN UNTUK PENAMBAHAN / EDIT PRODUK
-        if (
-          targetMode === "product_primary" ||
-          targetMode === "product_secondary"
-        ) {
-          applyScannedBarcodeToProductForm(cleanCode, targetMode);
+        // MODE 2: SCAN UNTUK PENAMBAHAN / EDIT PRODUK (MENDUKUNG BANYAK BARCODE)
+        if (targetMode && targetMode.startsWith("product_row:")) {
+          const rowIdx = parseInt(targetMode.split(":")[1], 10) || 0;
+          applyScannedBarcodeToProductForm(cleanCode, rowIdx);
           return null;
         }
 
-        // MODE 1: SCAN UNTUK TRANSAKSI (Hanya baca produk yang sudah terdaftar, tanpa popup penghambat)
+        // MODE 1: SCAN UNTUK TRANSAKSI
         const found = findProductByBarcode(cleanCode);
 
         if (found) {
@@ -3397,9 +3582,20 @@
             .getElementById("productFormModal")
             .classList.contains("open");
           if (productModalOpen) {
-            const b1 = document.getElementById("prodBarcode").value.trim();
-            const slot = !b1 ? "product_primary" : "product_secondary";
-            processScannedBarcode(usbBuffer, slot);
+            const inputs = Array.from(
+              document.querySelectorAll(
+                "#prodBarcodesList input.prod-barcode-item-input",
+              ),
+            );
+            const emptyIdx = inputs.findIndex((inp) => !inp.value.trim());
+            if (emptyIdx !== -1) {
+              processScannedBarcode(usbBuffer, `product_row:${emptyIdx}`);
+            } else {
+              addProductBarcodeRow(usbBuffer);
+              playBeep();
+              checkProductBarcodeDuplicate();
+              showToast(`✅ Barcode baru ditambahkan: ${usbBuffer}`);
+            }
           } else {
             processScannedBarcode(usbBuffer, "pos");
           }
@@ -3412,7 +3608,10 @@
       // Camera Scanner (Mendukung mode Transaksi maupun mode Tambah Produk)
       async function openCameraScanner(targetMode = "pos") {
         currentScanTarget = targetMode;
-        const isProductMode = targetMode.startsWith("product_");
+        const isProductMode = targetMode.startsWith("product_row:");
+        const rowNum = isProductMode
+          ? (parseInt(targetMode.split(":")[1], 10) || 0) + 1
+          : 1;
         const modal = document.getElementById("cameraModal");
         const video = document.getElementById("cameraVideo");
         const status = document.getElementById("cameraStatusText");
@@ -3420,7 +3619,7 @@
         const doneBtn = document.getElementById("cameraDoneBtn");
 
         titleEl.textContent = isProductMode
-          ? `📷 Scan Barcode Produk (${targetMode === "product_secondary" ? "Barcode 2 / Dus" : "Barcode 1"})`
+          ? `📷 Scan Barcode Produk (Barcode #${rowNum})`
           : "📷 Scan Barcode Transaksi via Kamera";
         doneBtn.textContent = isProductMode
           ? "✅ Selesai & Kembali ke Form Barang"
@@ -3555,14 +3754,17 @@
         statusEl.textContent = "Siap mensimulasikan scan...";
 
         const rowsHtml = appState.products
-          .map(
-            (p) => `
-        <button type="button" class="btn btn-outline" style="justify-content:space-between;" onclick="runSimScanItem('${escapeHtml(p.barcode || p.barcode2 || p.id)}')">
+          .map((p) => {
+            const codes = getProductAllBarcodes(p);
+            const primaryCode = codes[0] || p.id;
+            const labelCodes = codes.length ? codes.join(" / ") : "TANPA-KODE";
+            return `
+        <button type="button" class="btn btn-outline" style="justify-content:space-between;" onclick="runSimScanItem('${escapeHtml(primaryCode)}')">
           <span><strong>${escapeHtml(p.name)}</strong></span>
-          <span style="font-family:monospace;color:#7c3aed;font-weight:800;">${escapeHtml(p.barcode || p.barcode2 || "TANPA-KODE")}</span>
+          <span style="font-family:monospace;color:#7c3aed;font-weight:800;">${escapeHtml(labelCodes)}</span>
         </button>
-      `,
-          )
+      `;
+          })
           .join("");
 
         list.innerHTML = rowsHtml;
@@ -3585,7 +3787,7 @@
       }
 
       /* =====================================================================
-5. CART MANAGEMENT (DYNAMIC UNITS, GRAM FRACTIONS, TIERED PRICING, EDITABLE PRICE)
+5. CART MANAGEMENT (DYNAMIC UNITS, GRAM FRACTIONS, TIERED PRICING, DISCOUNTS)
     ===================================================================== */
       function addProductToCart(productId) {
         const prod = appState.products.find((p) => p.id === productId);
@@ -3627,7 +3829,9 @@
             isWeight: Boolean(unitObj.isWeight),
             qty: 1,
             unitPrice: basePrice,
+            discount: 0,
             isCustomPrice: false,
+            isCustomDiscount: false,
             tierApplied: false,
           };
           recalcCartItemPrice(newItem);
@@ -3637,28 +3841,44 @@
         renderCart();
       }
 
+      function getCartItemNetSubtotal(item) {
+        const gross = Math.round(item.qty * item.unitPrice);
+        const disc = Math.max(0, Math.round(Number(item.discount) || 0));
+        return Math.max(0, gross - disc);
+      }
+
       function recalcCartItemPrice(item) {
-        if (item.isCustomPrice) {
-          item.tierApplied = false;
-          return;
-        }
         const prod = appState.products.find((p) => p.id === item.productId);
         if (!prod) return;
 
         const basePrice = Number(
           (prod.unitPrices && prod.unitPrices[item.unit]) || 0,
         );
+
+        if (!item.isCustomPrice) {
+          item.unitPrice = basePrice;
+        }
+
         if (
+          !item.isCustomPrice &&
           prod.tier &&
           prod.tier.unit === item.unit &&
           Number(prod.tier.minQty) > 0 &&
           item.qty >= Number(prod.tier.minQty)
         ) {
-          item.unitPrice = Number(prod.tier.price);
           item.tierApplied = true;
+          if (!item.isCustomDiscount) {
+            const perUnitDiff = Math.max(
+              0,
+              basePrice - Number(prod.tier.price),
+            );
+            item.discount = Math.round(perUnitDiff * item.qty);
+          }
         } else {
-          item.unitPrice = basePrice;
           item.tierApplied = false;
+          if (!item.isCustomDiscount) {
+            item.discount = 0;
+          }
         }
       }
 
@@ -3675,6 +3895,7 @@
         item.unit = newUnit;
         item.isWeight = Boolean(unitMeta.isWeight);
         item.isCustomPrice = false;
+        item.isCustomDiscount = false;
         recalcCartItemPrice(item);
         renderCart();
       }
@@ -3726,6 +3947,15 @@
         renderCart(true);
       }
 
+      function overrideCartItemDiscount(uid, newDiscVal) {
+        const item = cart.find((c) => c.uid === uid);
+        if (!item) return;
+        const parsed = parseFloat(newDiscVal);
+        item.discount = isNaN(parsed) || parsed < 0 ? 0 : Math.round(parsed);
+        item.isCustomDiscount = true;
+        renderCart(true);
+      }
+
       function removeCartItem(uid) {
         cart = cart.filter((c) => c.uid !== uid);
         renderCart();
@@ -3737,14 +3967,38 @@
         document.getElementById("payCashInput").value = 0;
         document.getElementById("payQrisInput").value = 0;
         document.getElementById("buyerNameInput").value = "";
+        const extraDiscEl = document.getElementById("cartExtraDiscInput");
+        if (extraDiscEl) extraDiscEl.value = 0;
         renderCart();
       }
 
-      function getCartGrandTotal() {
-        return cart.reduce(
+      function getCartTotalsBreakdown() {
+        const subtotalBeforeDisc = cart.reduce(
           (sum, item) => sum + Math.round(item.qty * item.unitPrice),
           0,
         );
+        const itemDiscounts = cart.reduce(
+          (sum, item) =>
+            sum + Math.max(0, Math.round(Number(item.discount) || 0)),
+          0,
+        );
+        const extraDiscEl = document.getElementById("cartExtraDiscInput");
+        const extraDiscount = extraDiscEl
+          ? Math.max(0, Math.round(parseFloat(extraDiscEl.value) || 0))
+          : 0;
+        const totalDiscount = itemDiscounts + extraDiscount;
+        const grandTotal = Math.max(0, subtotalBeforeDisc - totalDiscount);
+        return {
+          subtotalBeforeDisc,
+          itemDiscounts,
+          extraDiscount,
+          totalDiscount,
+          grandTotal,
+        };
+      }
+
+      function getCartGrandTotal() {
+        return getCartTotalsBreakdown().grandTotal;
       }
 
       function renderCart(skipFocusLoss = false) {
@@ -3782,7 +4036,7 @@
                 )
                 .join("");
 
-              const subtotal = Math.round(item.qty * item.unitPrice);
+              const subtotal = getCartItemNetSubtotal(item);
 
               const gramShortcutsHtml = item.isWeight
                 ? `
@@ -3801,7 +4055,7 @@
               <div class="cart-item-top">
                 <div>
                   <div class="cart-item-title">${escapeHtml(item.name)}</div>
-                  ${item.tierApplied ? `<span class="tier-applied-badge">🎉 Harga Grosir Aktif</span>` : ""}
+                  ${item.tierApplied ? `<span class="tier-applied-badge">🎉 Disc. Grosir Aktif</span>` : ""}
                   ${item.isCustomPrice ? `<span class="tier-applied-badge" style="background:#fce7f3;color:#9d174d;">✏️ Harga Diubah</span>` : ""}
                 </div>
                 <button type="button" class="btn btn-danger btn-sm" onclick="removeCartItem('${item.uid}')" title="Hapus">✕</button>
@@ -3822,9 +4076,15 @@
               ${gramShortcutsHtml}
 
               <div class="cart-item-bottom">
-                <div class="price-edit-wrap">
-                  <span>@ Rp</span>
-                  <input type="number" min="0" value="${item.unitPrice}" oninput="overrideCartItemPrice('${item.uid}', this.value)" title="Ubah harga satuan" />
+                <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+                  <div class="price-edit-wrap">
+                    <span>@ Rp</span>
+                    <input type="number" min="0" value="${item.unitPrice}" oninput="overrideCartItemPrice('${item.uid}', this.value)" title="Ubah harga satuan" />
+                  </div>
+                  <div class="price-edit-wrap" style="color:#be123c;">
+                    <span>Disc Rp</span>
+                    <input type="number" min="0" value="${item.discount || 0}" oninput="overrideCartItemDiscount('${item.uid}', this.value)" title="Potongan diskon item (Rp)" style="width:74px;border-color:#fda4af;color:#be123c;" />
+                  </div>
                 </div>
                 <div class="cart-item-subtotal" id="sub_${item.uid}">${formatRupiah(subtotal)}</div>
               </div>
@@ -3836,9 +4096,7 @@
           cart.forEach((item) => {
             const subEl = document.getElementById("sub_" + item.uid);
             if (subEl)
-              subEl.textContent = formatRupiah(
-                Math.round(item.qty * item.unitPrice),
-              );
+              subEl.textContent = formatRupiah(getCartItemNetSubtotal(item));
           });
         }
 
@@ -3906,11 +4164,23 @@
       }
 
       function updateGrandTotalAndPayment() {
-        const grandTotal = getCartGrandTotal();
+        const totals = getCartTotalsBreakdown();
+        const grandTotal = totals.grandTotal;
         document.getElementById("cartGrandTotal").textContent =
           formatRupiah(grandTotal);
         const floatTotal = document.getElementById("floatingCartTotal");
         if (floatTotal) floatTotal.textContent = formatRupiah(grandTotal);
+
+        const discRow = document.getElementById("cartTotalDiscRow");
+        const discVal = document.getElementById("cartTotalDiscValue");
+        if (discRow && discVal) {
+          if (totals.totalDiscount > 0) {
+            discRow.style.display = "flex";
+            discVal.textContent = "-" + formatRupiah(totals.totalDiscount);
+          } else {
+            discRow.style.display = "none";
+          }
+        }
 
         if (currentPaymentMethod === "QRIS") {
           document.getElementById("payQrisInput").value = grandTotal;
@@ -3952,7 +4222,8 @@
           return;
         }
 
-        const grandTotal = getCartGrandTotal();
+        const totals = getCartTotalsBreakdown();
+        const grandTotal = totals.grandTotal;
         const buyerName = (
           document.getElementById("buyerNameInput").value || ""
         ).trim();
@@ -3977,14 +4248,22 @@
           dateStr,
           timeStr,
           buyerName,
-          items: cart.map((item) => ({
-            productId: item.productId,
-            name: item.name,
-            unit: item.unit,
-            qty: item.qty,
-            unitPrice: item.unitPrice,
-            subtotal: Math.round(item.qty * item.unitPrice),
-          })),
+          items: cart.map((item) => {
+            const grossSub = Math.round(item.qty * item.unitPrice);
+            const disc = Math.max(0, Math.round(Number(item.discount) || 0));
+            return {
+              productId: item.productId,
+              name: item.name,
+              unit: item.unit,
+              qty: item.qty,
+              unitPrice: item.unitPrice,
+              discount: disc,
+              subtotal: grossSub,
+            };
+          }),
+          subtotalBeforeDisc: totals.subtotalBeforeDisc,
+          extraDiscount: totals.extraDiscount,
+          totalDiscount: totals.totalDiscount,
           grandTotal,
           paymentMethod: currentPaymentMethod,
           cashPaid,
@@ -4001,6 +4280,8 @@
         document.getElementById("payCashInput").value = 0;
         document.getElementById("payQrisInput").value = 0;
         document.getElementById("buyerNameInput").value = "";
+        const extraDiscEl = document.getElementById("cartExtraDiscInput");
+        if (extraDiscEl) extraDiscEl.value = 0;
         renderCart();
         toggleMobileCart(false);
 
@@ -4008,8 +4289,37 @@
       }
 
       /* =====================================================================
-7. RECEIPT MODAL, DIRECT BLUETOOTH RASTER ESC/POS PRINTING (58MM/80MM + LOGO), PNG & WA
+7. RECEIPT MODAL, TALL CONDENSED FONT, DISC LINES, BLUETOOTH RASTER, PNG & WA
     ===================================================================== */
+      function getTxTotalsNormalized(tx) {
+        const items = tx.items || [];
+        const itemDiscSum = items.reduce(
+          (s, it) => s + Math.max(0, Math.round(Number(it.discount) || 0)),
+          0,
+        );
+        const extraDisc = Math.max(
+          0,
+          Math.round(Number(tx.extraDiscount) || 0),
+        );
+        const totalDiscount =
+          typeof tx.totalDiscount === "number"
+            ? Math.max(0, Math.round(tx.totalDiscount))
+            : itemDiscSum + extraDisc;
+        const subtotalBeforeDisc =
+          typeof tx.subtotalBeforeDisc === "number"
+            ? Math.round(tx.subtotalBeforeDisc)
+            : items.reduce(
+                (s, it) => s + Math.round(Number(it.subtotal) || 0),
+                0,
+              );
+        return {
+          subtotalBeforeDisc,
+          extraDisc,
+          totalDiscount,
+          grandTotal: Math.round(Number(tx.grandTotal) || 0),
+        };
+      }
+
       function updateDynamicPrintPageCss(w) {
         const styleEl = document.getElementById("dynamicPrintPageStyle");
         if (!styleEl) return;
@@ -4019,6 +4329,8 @@
 
       function syncReceiptSizeButtons() {
         const is58 = appState.settings.printerWidth !== "80mm";
+        const maxName = getMaxNameLen();
+        const maxUnit = getMaxUnitLen();
         const btn58 = document.getElementById("btnReceiptSize58");
         const btn80 = document.getElementById("btnReceiptSize80");
         const hint = document.getElementById("receiptSizeHintText");
@@ -4038,8 +4350,8 @@
         }
         if (hint) {
           hint.textContent = is58
-            ? "Aktif: 58mm (Area cetak 48mm • Tulisan otomatis muat & tidak terpotong)"
-            : "Aktif: 80mm (Area cetak 72mm • Printer kasir standar / A4)";
+            ? `Aktif: 58mm • Font tinggi-ramping jelas (Maks Nama: ${maxName}, Satuan: ${maxUnit})`
+            : `Aktif: 80mm • Font tinggi-ramping jelas (Maks Nama: ${maxName}, Satuan: ${maxUnit})`;
         }
         if (settingsSelect) {
           settingsSelect.value = is58 ? "58mm" : "80mm";
@@ -4081,9 +4393,14 @@
           list.innerHTML = tx.items
             .map(
               (it, idx) => `
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:0.82rem;">
-            <span style="flex:1;font-weight:700;">${escapeHtml(it.name)} (${it.qty} ${escapeHtml(it.unit)})</span>
-            <input type="number" id="rcpEditPrice_${idx}" min="0" value="${it.unitPrice}" style="width:95px;padding:4px 6px;border:1.5px solid #cbd5e1;border-radius:7px;font-weight:800;" />
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:0.8rem;flex-wrap:wrap;background:#fff;padding:5px 7px;border-radius:7px;border:1px solid #fde68a;">
+            <span style="flex:1;font-weight:700;min-width:120px;">${escapeHtml(it.name)} (${it.qty} ${escapeHtml(it.unit)})</span>
+            <div style="display:flex;gap:4px;align-items:center;">
+              <span style="font-size:0.72rem;font-weight:700;">Harga:</span>
+              <input type="number" id="rcpEditPrice_${idx}" min="0" value="${it.unitPrice}" style="width:82px;padding:4px 5px;border:1.5px solid #cbd5e1;border-radius:6px;font-weight:800;" />
+              <span style="font-size:0.72rem;font-weight:700;color:#be123c;">Disc:</span>
+              <input type="number" id="rcpEditDisc_${idx}" min="0" value="${it.discount || 0}" style="width:74px;padding:4px 5px;border:1.5px solid #fda4af;border-radius:6px;font-weight:800;color:#be123c;" />
+            </div>
           </div>
         `,
             )
@@ -4103,16 +4420,30 @@
           document.getElementById("rcpEditBuyerName").value || ""
         ).trim();
 
+        let itemDiscSum = 0;
         tx.items.forEach((it, idx) => {
           const input = document.getElementById(`rcpEditPrice_${idx}`);
+          const discInput = document.getElementById(`rcpEditDisc_${idx}`);
           if (input) {
             const val = parseFloat(input.value);
             it.unitPrice = isNaN(val) || val < 0 ? 0 : val;
             it.subtotal = Math.round(it.qty * it.unitPrice);
           }
+          if (discInput) {
+            const dVal = parseFloat(discInput.value);
+            it.discount = isNaN(dVal) || dVal < 0 ? 0 : Math.round(dVal);
+          }
+          itemDiscSum += Math.max(0, Math.round(Number(it.discount) || 0));
         });
 
-        tx.grandTotal = tx.items.reduce((s, i) => s + i.subtotal, 0);
+        const extraDisc = Math.max(
+          0,
+          Math.round(Number(tx.extraDiscount) || 0),
+        );
+        tx.subtotalBeforeDisc = tx.items.reduce((s, i) => s + i.subtotal, 0);
+        tx.totalDiscount = itemDiscSum + extraDisc;
+        tx.grandTotal = Math.max(0, tx.subtotalBeforeDisc - tx.totalDiscount);
+
         const diff = tx.totalPaid - tx.grandTotal;
         tx.changeAmount = diff >= 0 ? diff : 0;
         tx.shortageAmount = diff < 0 ? Math.abs(diff) : 0;
@@ -4124,7 +4455,7 @@
       }
 
       function getReceiptEmblemSvg(is58mm = false) {
-        const size = is58mm ? 54 : 68;
+        const size = is58mm ? 52 : 66;
         return `
         <svg width="${size}" height="${size}" viewBox="0 0 80 80" fill="none" style="margin:0 auto;display:block;">
           <circle cx="40" cy="40" r="36" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
@@ -4152,6 +4483,10 @@
 
         const is58mm = appState.settings.printerWidth !== "80mm";
         const widthClass = is58mm ? "w-58mm" : "w-80mm";
+        const maxName = getMaxNameLen();
+        const maxUnit = getMaxUnitLen();
+        const totals = getTxTotalsNormalized(tx);
+
         paper.className = `receipt-paper ${widthClass}`;
         syncReceiptSizeButtons();
 
@@ -4160,22 +4495,37 @@
         const buyerRowHtml = tx.buyerName
           ? `<div class="receipt-row" style="margin-top:3px;">
               <span class="receipt-meta-label">Pembeli:</span>
-              <span class="receipt-meta-val">${escapeHtml(tx.buyerName)}</span>
+              <span class="receipt-meta-val">${escapeHtml(clampReceiptText(tx.buyerName, maxName))}</span>
             </div>`
           : "";
 
         const itemsHtml = tx.items
-          .map(
-            (it) => `
+          .map((it) => {
+            const safeName = clampReceiptText(it.name, maxName);
+            const safeUnit = clampReceiptText(
+              String(it.unit || "").toUpperCase(),
+              maxUnit,
+            );
+            const itemDisc = Math.max(0, Math.round(Number(it.discount) || 0));
+            const discLineHtml =
+              itemDisc > 0
+                ? `<div class="receipt-row receipt-item-disc-row">
+                    <span>Disc.</span>
+                    <span>-${formatRupiah(itemDisc)}</span>
+                  </div>`
+                : "";
+
+            return `
         <div class="receipt-item-block">
-          <div class="receipt-item-name">${escapeHtml(it.name)}</div>
+          <div class="receipt-item-name">${escapeHtml(safeName)}</div>
           <div class="receipt-row">
-            <span class="receipt-item-calc">${it.qty} ${escapeHtml(String(it.unit).toUpperCase())} x ${formatRupiah(it.unitPrice)}</span>
+            <span class="receipt-item-calc">${it.qty} ${escapeHtml(safeUnit)} x ${formatRupiah(it.unitPrice)}</span>
             <span class="receipt-item-sub">${formatRupiah(it.subtotal)}</span>
           </div>
+          ${discLineHtml}
         </div>
-      `,
-          )
+      `;
+          })
           .join("");
 
         let paymentDetailHtml = "";
@@ -4212,24 +4562,50 @@
             <span>${formatRupiah(tx.changeAmount)}</span>
           </div>`;
 
+        const rawStatusText =
+          tx.shortageAmount > 0
+            ? `STATUS: KURANG BAYAR (${formatRupiah(tx.shortageAmount)})`
+            : tx.changeAmount > 0
+              ? `STATUS: LUNAS (Kembali ${formatRupiah(tx.changeAmount)})`
+              : "STATUS: LUNAS";
+
         const statusBoxHtml =
           tx.shortageAmount > 0
-            ? `<div class="receipt-status-box shortage">STATUS: KURANG BAYAR (Kurang ${formatRupiah(tx.shortageAmount)})</div>`
-            : `<div class="receipt-status-box paid">${tx.changeAmount > 0 ? `STATUS: LUNAS (Kembali ${formatRupiah(tx.changeAmount)})` : "STATUS: LUNAS"}</div>`;
+            ? `<div class="receipt-status-box shortage">${escapeHtml(rawStatusText)}</div>`
+            : `<div class="receipt-status-box paid">${escapeHtml(rawStatusText)}</div>`;
 
         const storeTitle = escapeHtml(
-          appState.settings.storeName || "TOKO NURUL",
+          clampReceiptText(appState.settings.storeName || "TOKO NURUL", 24),
         );
         const storeSub = escapeHtml(
-          appState.settings.storeSub ||
-            "Sembako Lengkap • Harga Grosir & Eceran",
+          clampReceiptText(
+            appState.settings.storeSub ||
+              "Sembako Lengkap • Harga Grosir & Eceran",
+            46,
+          ),
         );
         const storeAddr = appState.settings.storeAddr
-          ? `<div class="receipt-store-sub">${escapeHtml(appState.settings.storeAddr)}</div>`
+          ? `<div class="receipt-store-sub">${escapeHtml(clampReceiptText(appState.settings.storeAddr, 46))}</div>`
           : "";
         const storeFooterName = escapeHtml(
-          toTitleCaseStore(appState.settings.storeName || "Toko Nurul"),
+          clampReceiptText(
+            toTitleCaseStore(appState.settings.storeName || "Toko Nurul"),
+            24,
+          ),
         );
+
+        const subtotalLineHtml =
+          totals.totalDiscount > 0
+            ? `<div class="receipt-row" style="margin-bottom:2px;">
+                <span class="receipt-meta-label">SUBTOTAL</span>
+                <span class="receipt-meta-val">${formatRupiah(totals.subtotalBeforeDisc)}</span>
+              </div>`
+            : "";
+
+        const totalDiscLineHtml = `<div class="receipt-row" style="margin-bottom:4px;color:${totals.totalDiscount > 0 ? "#be123c" : "#000000"};">
+          <span style="font-weight:800;">TOTAL DISC.</span>
+          <span style="font-weight:800;">${totals.totalDiscount > 0 ? "-" + formatRupiah(totals.totalDiscount) : formatRupiah(0)}</span>
+        </div>`;
 
         paper.innerHTML = `
         <div class="receipt-center">
@@ -4241,7 +4617,7 @@
 
         <div class="receipt-divider"></div>
 
-        <div class="receipt-row" style="margin-bottom:3px;">
+        <div class="receipt-row" style="margin-bottom:2px;">
           <span class="receipt-meta-label">No. Struk:</span>
           <span class="receipt-meta-val">${escapeHtml(tx.invoiceNo)}</span>
         </div>
@@ -4257,6 +4633,9 @@
 
         <div class="receipt-divider"></div>
 
+        ${subtotalLineHtml}
+        ${totalDiscLineHtml}
+
         <div class="receipt-row receipt-total-row">
           <span>TOTAL</span>
           <span>${formatRupiah(tx.grandTotal)}</span>
@@ -4268,21 +4647,31 @@
 
         <div class="receipt-divider"></div>
 
-        <div class="receipt-center" style="line-height:1.45;">
-          <div style="font-weight:700;color:#1e293b;">Terima Kasih Telah Berbelanja</div>
-          <div style="color:#475569;">di ${storeFooterName}</div>
+        <div class="receipt-center" style="line-height:1.34;">
+          <div style="font-weight:800;color:#000000;">Terima Kasih Telah Berbelanja</div>
+          <div style="font-weight:700;color:#000000;">di ${storeFooterName}</div>
         </div>
+        <div class="receipt-bottom-space" aria-hidden="true"></div>
       `;
       }
 
-      // KONVERSI CANVAS STRUK (TERMASUK LOGO & LAYOUT UTUH) KE RASTER BITMAP ESC/POS (376PX UNTUK 58MM / 560PX UNTUK 80MM)
+      function bytesToBase64(bytes) {
+        let binary = "";
+        for (let i = 0; i < bytes.length; i++) {
+          binary += String.fromCharCode(bytes[i]);
+        }
+        return btoa(binary);
+      }
+
+      // KONVERSI CANVAS STRUK KE RASTER BITMAP ESC/POS (STRIP KECIL ANTI BUFFER OVERFLOW)
       function buildEscPosRasterFromReceipt(tx) {
         const is80mm = appState.settings.printerWidth === "80mm";
-        // Lebar dot aman kertas thermal (kelipatan 8): 376 dots (58mm/48mm head) dan 560 dots (80mm/72mm head) agar tidak terpotong tepi kanan
-        const targetWidth = is80mm ? 560 : 376;
+        const maxName = getMaxNameLen();
+        const maxUnit = getMaxUnitLen();
+        const totals = getTxTotalsNormalized(tx);
+        const targetWidth = is80mm ? 576 : 384;
 
-        // Render canvas dengan skala crisp untuk printer thermal
-        const srcCanvas = buildReceiptCanvas(tx, 2);
+        const srcCanvas = buildReceiptCanvas(tx, 2, true);
         const targetHeight = Math.max(
           1,
           Math.round((srcCanvas.height / srcCanvas.width) * targetWidth),
@@ -4294,19 +4683,16 @@
         const pCtx = printCanvas.getContext("2d");
         pCtx.fillStyle = "#ffffff";
         pCtx.fillRect(0, 0, targetWidth, targetHeight);
-        pCtx.imageSmoothingEnabled = true;
-        pCtx.imageSmoothingQuality = "high";
+        pCtx.imageSmoothingEnabled = false;
         pCtx.drawImage(srcCanvas, 0, 0, targetWidth, targetHeight);
 
         const imgData = pCtx.getImageData(0, 0, targetWidth, targetHeight).data;
         const bytesPerRow = targetWidth / 8;
 
-        // Kirim dalam beberapa strip (maks 240 baris per blok) agar buffer printer thermal tidak meluap
-        const maxStripRows = 240;
-        const chunks = [];
-
-        // ESC @ (Init) + ESC a 0 (Left align agar raster pas dari tepi kiri tanpa terdorong ke kanan)
-        chunks.push(new Uint8Array([0x1b, 0x40, 0x1b, 0x61, 0x00]));
+        const maxStripRows = 24;
+        const initBytes = new Uint8Array([0x1b, 0x40, 0x1b, 0x61, 0x00]);
+        const feedBytes = new Uint8Array([0x1b, 0x64, 0x08]);
+        const stripsBytes = [];
 
         for (let yStart = 0; yStart < targetHeight; yStart += maxStripRows) {
           const stripRows = Math.min(maxStripRows, targetHeight - yStart);
@@ -4315,18 +4701,8 @@
           const yL = stripRows & 0xff;
           const yH = (stripRows >> 8) & 0xff;
 
-          // GS v 0 m xL xH yL yH (Raster Bit Image)
-          const header = new Uint8Array([
-            0x1d,
-            0x76,
-            0x30,
-            0x00,
-            xL,
-            xH,
-            yL,
-            yH,
-          ]);
-          const raster = new Uint8Array(bytesPerRow * stripRows);
+          const stripPacket = new Uint8Array(8 + bytesPerRow * stripRows);
+          stripPacket.set([0x1d, 0x76, 0x30, 0x00, xL, xH, yL, yH], 0);
 
           for (let row = 0; row < stripRows; row++) {
             const y = yStart + row;
@@ -4340,36 +4716,26 @@
                 const bl = imgData[pIdx + 2];
                 const alpha = imgData[pIdx + 3];
                 const lum = 0.299 * r + 0.587 * g + 0.114 * bl;
-                // Threshold tinggi (215) agar warna pastel (kuning/pink/hijau) & logo tercetak tegas di thermal
-                if (alpha > 128 && lum < 215) {
+                if (alpha > 128 && lum < 175) {
                   b |= 1 << (7 - bit);
                 }
               }
-              raster[row * bytesPerRow + byteIdx] = b;
+              stripPacket[8 + row * bytesPerRow + byteIdx] = b;
             }
           }
 
-          chunks.push(header);
-          chunks.push(raster);
+          stripsBytes.push(stripPacket);
         }
 
-        // Feed kertas 4 baris setelah struk selesai
-        chunks.push(new Uint8Array([0x1b, 0x64, 0x07]));
-
-        const totalLen = chunks.reduce((s, arr) => s + arr.length, 0);
+        const allChunks = [initBytes, ...stripsBytes, feedBytes];
+        const totalLen = allChunks.reduce((s, arr) => s + arr.length, 0);
         const fullBytes = new Uint8Array(totalLen);
         let offset = 0;
-        for (const arr of chunks) {
+        for (const arr of allChunks) {
           fullBytes.set(arr, offset);
           offset += arr.length;
         }
 
-        let binary = "";
-        for (let i = 0; i < fullBytes.length; i++) {
-          binary += String.fromCharCode(fullBytes[i]);
-        }
-
-        // Juga siapkan teks terformat akurat (30 kolom aman untuk 58mm, 42 kolom untuk 80mm) sebagai cadangan
         const cols = is80mm ? 42 : 30;
         const dash = "-".repeat(cols);
         const pad = (l, r) => {
@@ -4381,21 +4747,37 @@
             : left.slice(0, Math.max(1, cols - right.length - 1)) + " " + right;
         };
         const plainLines = [
-          appState.settings.storeName || "TOKO NURUL",
-          appState.settings.storeSub || "",
+          clampReceiptText(appState.settings.storeName || "TOKO NURUL", 24),
+          clampReceiptText(appState.settings.storeSub || "", 46),
           dash,
           pad("No. Struk:", tx.invoiceNo),
           pad("Tanggal:", formatReceiptDateTime(tx.dateStr, tx.timeStr)),
-          ...(tx.buyerName ? [pad("Pembeli:", tx.buyerName)] : []),
+          ...(tx.buyerName
+            ? [pad("Pembeli:", clampReceiptText(tx.buyerName, maxName))]
+            : []),
           dash,
-          ...tx.items.flatMap((it) => [
-            it.name,
-            pad(
-              `${it.qty} ${String(it.unit).toUpperCase()} x ${formatRupiah(it.unitPrice)}`,
-              formatRupiah(it.subtotal),
-            ),
-          ]),
+          ...tx.items.flatMap((it) => {
+            const d = Math.max(0, Math.round(Number(it.discount) || 0));
+            const lines = [
+              clampReceiptText(it.name, maxName),
+              pad(
+                `${it.qty} ${clampReceiptText(String(it.unit).toUpperCase(), maxUnit)} x ${formatRupiah(it.unitPrice)}`,
+                formatRupiah(it.subtotal),
+              ),
+            ];
+            if (d > 0) lines.push(pad("Disc.", "-" + formatRupiah(d)));
+            return lines;
+          }),
           dash,
+          ...(totals.totalDiscount > 0
+            ? [pad("SUBTOTAL", formatRupiah(totals.subtotalBeforeDisc))]
+            : []),
+          pad(
+            "TOTAL DISC.",
+            totals.totalDiscount > 0
+              ? "-" + formatRupiah(totals.totalDiscount)
+              : formatRupiah(0),
+          ),
           pad("TOTAL", formatRupiah(tx.grandTotal)),
           ...(tx.paymentMethod === "Campuran"
             ? [
@@ -4415,13 +4797,23 @@
             : pad("KEMBALIAN", formatRupiah(tx.changeAmount)),
           dash,
           "Terima Kasih Telah Berbelanja",
-          "di " + toTitleCaseStore(appState.settings.storeName || "Toko Nurul"),
-          "\n\n",
+          "di " +
+            clampReceiptText(
+              toTitleCaseStore(appState.settings.storeName || "Toko Nurul"),
+              24,
+            ),
+          "\n\n\n\n\n\n",
         ].join("\n");
 
         return {
+          initBytes,
+          initBase64: bytesToBase64(initBytes),
+          stripsBytes,
+          stripsBase64: stripsBytes.map(bytesToBase64),
+          feedBytes,
+          feedBase64: bytesToBase64(feedBytes),
           bytes: fullBytes,
-          base64: btoa(binary),
+          base64: bytesToBase64(fullBytes),
           text: plainLines,
           pngDataUrl: printCanvas.toDataURL("image/png"),
         };
@@ -4433,19 +4825,29 @@
         );
         if (!tx) return;
 
+        const is80mm = appState.settings.printerWidth === "80mm";
+        const stripDelayMs = is80mm ? 115 : 85;
+        const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
         updateDynamicPrintPageCss(appState.settings.printerWidth);
         const payload = buildEscPosRasterFromReceipt(tx);
 
-        // JALUR 1: Native Android WebView Bridge (mendukung raster ESC/POS berlogo & gambar)
+        // JALUR 1: Native Android WebView Bridge
         try {
           if (
             window.AndroidPrinter &&
             typeof window.AndroidPrinter.printBase64 === "function"
           ) {
-            window.AndroidPrinter.printBase64(payload.base64);
             showToast(
               `🖨️ Mencetak struk (${appState.settings.printerWidth}) via Bluetooth APK...`,
             );
+            window.AndroidPrinter.printBase64(payload.initBase64);
+            await sleep(40);
+            for (const stripB64 of payload.stripsBase64) {
+              window.AndroidPrinter.printBase64(stripB64);
+              await sleep(stripDelayMs);
+            }
+            window.AndroidPrinter.printBase64(payload.feedBase64);
             return;
           }
           if (
@@ -4462,10 +4864,16 @@
             window.Android &&
             typeof window.Android.printThermal === "function"
           ) {
-            window.Android.printThermal(payload.base64);
             showToast(
               `🖨️ Mencetak struk (${appState.settings.printerWidth}) via Bluetooth APK...`,
             );
+            window.Android.printThermal(payload.initBase64);
+            await sleep(40);
+            for (const stripB64 of payload.stripsBase64) {
+              window.Android.printThermal(stripB64);
+              await sleep(stripDelayMs);
+            }
+            window.Android.printThermal(payload.feedBase64);
             return;
           }
           if (
@@ -4482,7 +4890,7 @@
           console.warn("Native AndroidPrinter bridge error:", err);
         }
 
-        // JALUR 2: Web Bluetooth API langsung dari WebView / Browser (mencetak bitmap berlogo & pas lebar kertas)
+        // JALUR 2: Web Bluetooth API langsung dari WebView / Browser
         if (navigator.bluetooth) {
           try {
             let characteristic = cachedBtCharacteristic;
@@ -4530,16 +4938,27 @@
             showToast(
               `🖨️ Mengirim struk ${appState.settings.printerWidth} ke printer...`,
             );
-            const chunkSize = 128;
-            for (let i = 0; i < payload.bytes.length; i += chunkSize) {
-              const chunk = payload.bytes.slice(i, i + chunkSize);
-              if (characteristic.properties.writeWithoutResponse) {
-                await characteristic.writeValueWithoutResponse(chunk);
-              } else {
-                await characteristic.writeValue(chunk);
+            const writePacket = async (packetBytes) => {
+              const chunkSize = 64;
+              for (let i = 0; i < packetBytes.length; i += chunkSize) {
+                const chunk = packetBytes.slice(i, i + chunkSize);
+                if (characteristic.properties.writeWithoutResponse) {
+                  await characteristic.writeValueWithoutResponse(chunk);
+                } else {
+                  await characteristic.writeValue(chunk);
+                }
+                await sleep(18);
               }
-              await new Promise((r) => setTimeout(r, 12));
+            };
+
+            await writePacket(payload.initBytes);
+            await sleep(35);
+            for (const strip of payload.stripsBytes) {
+              await writePacket(strip);
+              await sleep(65);
             }
+            await writePacket(payload.feedBytes);
+
             showToast(
               `✅ Struk ${appState.settings.printerWidth} berhasil dicetak!`,
             );
@@ -4555,38 +4974,67 @@
           }
         }
 
-        // JALUR 3: Fallback cetak sistem standar (Android Print Service / Browser Print)
+        // JALUR 3: Fallback cetak sistem standar
         window.print();
       }
 
-      // GENERATE HIGH-RESOLUTION PNG CANVAS MATCHING THE MODERN RECEIPT DESIGN (58MM & 80MM FIT)
-      function buildReceiptCanvas(tx, customScale = 2.5) {
+      // GENERATE HIGH-RESOLUTION PNG CANVAS DENGAN HURUF TINGGI-RAMPING JELAS + DISKON + SPACE BAWAH
+      // GENERATE HIGH-RESOLUTION PNG CANVAS DENGAN HURUF TINGGI-RAMPING (SEPERTI STRUK MINIMARKET)
+      function buildReceiptCanvas(tx, customScale = 2.5, forThermal = false) {
         const is80mm = appState.settings.printerWidth === "80mm";
+        const maxName = getMaxNameLen();
+        const maxUnit = getMaxUnitLen();
+        const totals = getTxTotalsNormalized(tx);
+
         const logicalW = is80mm ? 440 : 320;
-        const padX = is80mm ? 20 : 10;
+        const padX = is80mm ? 14 : 6;
         const innerW = logicalW - padX * 2;
         const scale = customScale;
 
-        const fsTitle = is80mm ? 21 : 18;
-        const fsSub = is80mm ? 12.5 : 11;
-        const fsMeta = is80mm ? 13 : 11.5;
-        const fsItemName = is80mm ? 13.5 : 11.8;
-        const fsItemSpec = is80mm ? 13 : 11;
-        const fsTotal = is80mm ? 18 : 15.5;
-        const fsPay = is80mm ? 13.5 : 11.5;
-        const fsStatus = is80mm ? 12.5 : 10.5;
-        const fsFooter = is80mm ? 13 : 11.5;
+        // Rasio Tinggi-Ramping: lebar dipersempit (0.64) & tinggi ditarik memanjang (1.42)
+        const CONDENSE_X = 0.64;
+        const STRETCH_Y = 1.42;
+        const CONDENSED_FONT =
+          '"Arial Narrow", "Roboto Condensed", "Bahnschrift Condensed", "sans-serif-condensed", sans-serif';
+
+        // Ukuran dasar font dibuat lebih tinggi dan tegas
+        const fsTitle = is80mm ? 26 : 23;
+        const fsSub = is80mm ? 16 : 14.5;
+        const fsMeta = is80mm ? 18 : 16.5;
+        const fsItemName = is80mm ? 20 : 18.5;
+        const fsItemSpec = is80mm ? 19.5 : 18;
+        const fsTotal = is80mm ? 25 : 22.5;
+        const fsPay = is80mm ? 19 : 17.5;
+        const fsStatus = is80mm ? 16.5 : 15;
+        const fsFooter = is80mm ? 17.5 : 16;
 
         const tempCanvas = document.createElement("canvas");
         const tCtx = tempCanvas.getContext("2d");
 
-        function wrapLines(ctx, text, maxW) {
+        function drawTallCondensedText(
+          ctx,
+          text,
+          x,
+          y,
+          align = "left",
+          stretchY = STRETCH_Y,
+          condenseX = CONDENSE_X,
+        ) {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.scale(condenseX, stretchY);
+          ctx.textAlign = align;
+          ctx.fillText(text, 0, 0);
+          ctx.restore();
+        }
+
+        function wrapLines(ctx, text, maxW, condenseX = CONDENSE_X) {
           const words = String(text || "").split(/\s+/);
           const lines = [];
           let cur = "";
           words.forEach((w) => {
             const test = cur ? cur + " " + w : w;
-            if (ctx.measureText(test).width > maxW && cur) {
+            if (ctx.measureText(test).width * condenseX > maxW && cur) {
               lines.push(cur);
               cur = w;
             } else {
@@ -4684,45 +5132,75 @@
           if (draw) {
             drawGroceryEmblem(ctx, logicalW / 2, y + emblemR, emblemR);
           }
-          y += emblemR * 2 + (is80mm ? 22 : 18);
+          y += emblemR * 2 + (is80mm ? 34 : 30);
 
-          ctx.textAlign = "center";
-          ctx.fillStyle = "#0f172a";
-          ctx.font = `bold ${fsTitle}px Consolas, "Courier New", monospace`;
-          wrapLines(
-            ctx,
+          ctx.fillStyle = "#000000";
+          ctx.font = `bold ${fsTitle}px ${CONDENSED_FONT}`;
+          const storeTitleClamped = clampReceiptText(
             appState.settings.storeName || "TOKO NURUL",
-            innerW,
-          ).forEach((line) => {
-            if (draw) ctx.fillText(line, logicalW / 2, y);
-            y += is80mm ? 24 : 20;
+            24,
+          );
+          wrapLines(ctx, storeTitleClamped, innerW, 0.72).forEach((line) => {
+            if (draw)
+              drawTallCondensedText(
+                ctx,
+                line,
+                logicalW / 2,
+                y,
+                "center",
+                1.32,
+                0.72,
+              );
+            y += is80mm ? 36 : 32;
           });
 
-          ctx.font = `${fsSub}px Consolas, "Courier New", monospace`;
-          ctx.fillStyle = "#475569";
-          const subText =
+          ctx.font = `bold ${fsSub}px ${CONDENSED_FONT}`;
+          ctx.fillStyle = "#000000";
+          const subText = clampReceiptText(
             appState.settings.storeSub ||
-            "Sembako Lengkap • Harga Grosir & Eceran";
-          wrapLines(ctx, subText, innerW).forEach((line) => {
-            if (draw) ctx.fillText(line, logicalW / 2, y);
-            y += is80mm ? 18 : 15;
+              "Sembako Lengkap • Harga Grosir & Eceran",
+            46,
+          );
+          wrapLines(ctx, subText, innerW, 0.72).forEach((line) => {
+            if (draw)
+              drawTallCondensedText(
+                ctx,
+                line,
+                logicalW / 2,
+                y,
+                "center",
+                1.25,
+                0.72,
+              );
+            y += is80mm ? 24 : 22;
           });
 
           if (appState.settings.storeAddr) {
-            wrapLines(ctx, appState.settings.storeAddr, innerW).forEach(
-              (line) => {
-                if (draw) ctx.fillText(line, logicalW / 2, y);
-                y += is80mm ? 18 : 15;
-              },
+            const addrClamped = clampReceiptText(
+              appState.settings.storeAddr,
+              46,
             );
+            wrapLines(ctx, addrClamped, innerW, 0.72).forEach((line) => {
+              if (draw)
+                drawTallCondensedText(
+                  ctx,
+                  line,
+                  logicalW / 2,
+                  y,
+                  "center",
+                  1.25,
+                  0.72,
+                );
+              y += is80mm ? 24 : 22;
+            });
           }
 
           function drawDashed() {
-            y += 5;
+            y += 6;
             if (draw) {
               ctx.save();
-              ctx.strokeStyle = "#94a3b8";
-              ctx.lineWidth = 1.4;
+              ctx.strokeStyle = "#334155";
+              ctx.lineWidth = 1.8;
               ctx.setLineDash([5, 4]);
               ctx.beginPath();
               ctx.moveTo(padX, y);
@@ -4730,7 +5208,7 @@
               ctx.stroke();
               ctx.restore();
             }
-            y += is80mm ? 17 : 15;
+            y += is80mm ? 28 : 26;
           }
 
           drawDashed();
@@ -4740,155 +5218,230 @@
             tx.dateStr,
             tx.timeStr,
           );
-          ctx.font = `${fsMeta}px Consolas, "Courier New", monospace`;
+          ctx.font = `bold ${fsMeta}px ${CONDENSED_FONT}`;
+          ctx.fillStyle = "#000000";
           if (draw) {
-            ctx.textAlign = "left";
-            ctx.fillStyle = "#475569";
-            ctx.fillText("No. Struk:", padX, y);
-            ctx.textAlign = "right";
-            ctx.font = `bold ${fsMeta}px Consolas, "Courier New", monospace`;
-            ctx.fillStyle = "#0f172a";
-            ctx.fillText(tx.invoiceNo, logicalW - padX, y);
+            drawTallCondensedText(ctx, "No. Struk:", padX, y, "left");
+            drawTallCondensedText(
+              ctx,
+              tx.invoiceNo,
+              logicalW - padX,
+              y,
+              "right",
+            );
           }
-          y += is80mm ? 19 : 17;
+          y += is80mm ? 28 : 26;
 
-          ctx.font = `${fsMeta}px Consolas, "Courier New", monospace`;
+          ctx.font = `bold ${fsMeta}px ${CONDENSED_FONT}`;
           if (draw) {
-            ctx.textAlign = "left";
-            ctx.fillStyle = "#475569";
-            ctx.fillText("Tanggal:", padX, y);
-            ctx.textAlign = "right";
-            ctx.font = `bold ${fsMeta}px Consolas, "Courier New", monospace`;
-            ctx.fillStyle = "#0f172a";
-            ctx.fillText(formattedDateTime, logicalW - padX, y);
+            drawTallCondensedText(ctx, "Tanggal:", padX, y, "left");
+            drawTallCondensedText(
+              ctx,
+              formattedDateTime,
+              logicalW - padX,
+              y,
+              "right",
+            );
           }
-          y += tx.buyerName ? (is80mm ? 19 : 17) : 10;
+          y += tx.buyerName ? (is80mm ? 28 : 26) : 14;
 
           if (tx.buyerName) {
-            ctx.font = `${fsMeta}px Consolas, "Courier New", monospace`;
+            ctx.font = `bold ${fsMeta}px ${CONDENSED_FONT}`;
             if (draw) {
-              ctx.textAlign = "left";
-              ctx.fillStyle = "#475569";
-              ctx.fillText("Pembeli:", padX, y);
-              ctx.textAlign = "right";
-              ctx.font = `bold ${fsMeta}px Consolas, "Courier New", monospace`;
-              ctx.fillStyle = "#0f172a";
-              ctx.fillText(tx.buyerName, logicalW - padX, y);
+              drawTallCondensedText(ctx, "Pembeli:", padX, y, "left");
+              drawTallCondensedText(
+                ctx,
+                clampReceiptText(tx.buyerName, maxName),
+                logicalW - padX,
+                y,
+                "right",
+              );
             }
-            y += 10;
+            y += 14;
           }
 
           drawDashed();
 
-          // Items List
+          // Items List (Tinggi & Ramping persis struk minimarket)
           tx.items.forEach((it, idx) => {
-            ctx.font = `bold ${fsItemName}px Consolas, "Courier New", monospace`;
-            ctx.fillStyle = "#0f172a";
-            ctx.textAlign = "left";
-            wrapLines(ctx, it.name, innerW).forEach((line) => {
-              if (draw) ctx.fillText(line, padX, y);
-              y += is80mm ? 18 : 16;
-            });
+            ctx.font = `bold ${fsItemName}px ${CONDENSED_FONT}`;
+            ctx.fillStyle = "#000000";
+            const itemNameClamped = clampReceiptText(it.name, maxName);
+            if (draw)
+              drawTallCondensedText(ctx, itemNameClamped, padX, y, "left");
+            y += is80mm ? 28 : 26;
 
-            const leftSpec = `${it.qty} ${String(it.unit).toUpperCase()} x ${formatRupiah(it.unitPrice)}`;
+            const unitClamped = clampReceiptText(
+              String(it.unit || "").toUpperCase(),
+              maxUnit,
+            );
+            const leftSpec = `${it.qty} ${unitClamped} x ${formatRupiah(it.unitPrice)}`;
             const rightSpec = formatRupiah(it.subtotal);
             if (draw) {
-              ctx.font = `${fsItemSpec}px Consolas, "Courier New", monospace`;
-              ctx.fillStyle = "#475569";
-              ctx.textAlign = "left";
-              ctx.fillText(leftSpec, padX, y);
-
-              ctx.font = `bold ${fsItemSpec}px Consolas, "Courier New", monospace`;
-              ctx.fillStyle = "#0f172a";
-              ctx.textAlign = "right";
-              ctx.fillText(rightSpec, logicalW - padX, y);
+              ctx.font = `bold ${fsItemSpec}px ${CONDENSED_FONT}`;
+              ctx.fillStyle = "#000000";
+              drawTallCondensedText(ctx, leftSpec, padX, y, "left");
+              drawTallCondensedText(
+                ctx,
+                rightSpec,
+                logicalW - padX,
+                y,
+                "right",
+              );
             }
-            y += 10;
+            y += is80mm ? 27 : 25;
+
+            const itemDisc = Math.max(0, Math.round(Number(it.discount) || 0));
+            if (itemDisc > 0) {
+              if (draw) {
+                ctx.font = `bold ${fsItemSpec}px ${CONDENSED_FONT}`;
+                ctx.fillStyle = forThermal ? "#000000" : "#be123c";
+                drawTallCondensedText(ctx, "Disc.", padX, y, "left");
+                drawTallCondensedText(
+                  ctx,
+                  "-" + formatRupiah(itemDisc),
+                  logicalW - padX,
+                  y,
+                  "right",
+                );
+              }
+              y += is80mm ? 26 : 24;
+            }
 
             if (idx < tx.items.length - 1) {
               if (draw) {
-                ctx.strokeStyle = "#e2e8f0";
-                ctx.lineWidth = 1;
+                ctx.strokeStyle = "#cbd5e1";
+                ctx.lineWidth = 1.2;
                 ctx.beginPath();
-                ctx.moveTo(padX, y);
-                ctx.lineTo(logicalW - padX, y);
+                ctx.moveTo(padX, y - 8);
+                ctx.lineTo(logicalW - padX, y - 8);
                 ctx.stroke();
               }
-              y += is80mm ? 13 : 11;
+              y += is80mm ? 15 : 13;
             }
           });
 
           drawDashed();
 
-          // TOTAL Row
-          ctx.font = `bold ${fsTotal}px Consolas, "Courier New", monospace`;
-          ctx.fillStyle = "#0f172a";
-          if (draw) {
-            ctx.textAlign = "left";
-            ctx.fillText("TOTAL", padX, y);
-            ctx.textAlign = "right";
-            ctx.fillText(formatRupiah(tx.grandTotal), logicalW - padX, y);
+          // SUBTOTAL & TOTAL DISC.
+          if (totals.totalDiscount > 0) {
+            ctx.font = `bold ${fsPay}px ${CONDENSED_FONT}`;
+            ctx.fillStyle = "#000000";
+            if (draw) {
+              drawTallCondensedText(ctx, "SUBTOTAL", padX, y, "left");
+              drawTallCondensedText(
+                ctx,
+                formatRupiah(totals.subtotalBeforeDisc),
+                logicalW - padX,
+                y,
+                "right",
+              );
+            }
+            y += is80mm ? 28 : 26;
           }
-          y += is80mm ? 22 : 19;
+
+          ctx.font = `bold ${fsPay}px ${CONDENSED_FONT}`;
+          ctx.fillStyle =
+            totals.totalDiscount > 0 && !forThermal ? "#be123c" : "#000000";
+          if (draw) {
+            drawTallCondensedText(ctx, "TOTAL DISC.", padX, y, "left");
+            drawTallCondensedText(
+              ctx,
+              totals.totalDiscount > 0
+                ? "-" + formatRupiah(totals.totalDiscount)
+                : formatRupiah(0),
+              logicalW - padX,
+              y,
+              "right",
+            );
+          }
+          y += is80mm ? 31 : 28;
+
+          // TOTAL Row
+          ctx.font = `bold ${fsTotal}px ${CONDENSED_FONT}`;
+          ctx.fillStyle = "#000000";
+          if (draw) {
+            drawTallCondensedText(ctx, "TOTAL", padX, y, "left");
+            drawTallCondensedText(
+              ctx,
+              formatRupiah(tx.grandTotal),
+              logicalW - padX,
+              y,
+              "right",
+            );
+          }
+          y += is80mm ? 33 : 30;
 
           // Payment Breakdown
           if (tx.paymentMethod === "Campuran") {
             if (draw) {
-              ctx.font = `${fsPay}px Consolas, "Courier New", monospace`;
-              ctx.fillStyle = "#475569";
-              ctx.textAlign = "left";
-              ctx.fillText("TUNAI / BAYAR", padX, y);
-              ctx.font = `bold ${fsPay}px Consolas, "Courier New", monospace`;
-              ctx.fillStyle = "#0f172a";
-              ctx.textAlign = "right";
-              ctx.fillText(formatRupiah(tx.cashPaid), logicalW - padX, y);
+              ctx.font = `bold ${fsPay}px ${CONDENSED_FONT}`;
+              ctx.fillStyle = "#000000";
+              drawTallCondensedText(ctx, "TUNAI / BAYAR", padX, y, "left");
+              drawTallCondensedText(
+                ctx,
+                formatRupiah(tx.cashPaid),
+                logicalW - padX,
+                y,
+                "right",
+              );
             }
-            y += is80mm ? 19 : 17;
+            y += is80mm ? 28 : 26;
             if (draw) {
-              ctx.font = `${fsPay}px Consolas, "Courier New", monospace`;
-              ctx.fillStyle = "#475569";
-              ctx.textAlign = "left";
-              ctx.fillText("QRIS / BAYAR", padX, y);
-              ctx.font = `bold ${fsPay}px Consolas, "Courier New", monospace`;
-              ctx.fillStyle = "#0f172a";
-              ctx.textAlign = "right";
-              ctx.fillText(formatRupiah(tx.qrisPaid), logicalW - padX, y);
+              ctx.font = `bold ${fsPay}px ${CONDENSED_FONT}`;
+              ctx.fillStyle = "#000000";
+              drawTallCondensedText(ctx, "QRIS / BAYAR", padX, y, "left");
+              drawTallCondensedText(
+                ctx,
+                formatRupiah(tx.qrisPaid),
+                logicalW - padX,
+                y,
+                "right",
+              );
             }
-            y += is80mm ? 19 : 17;
+            y += is80mm ? 28 : 26;
           } else {
             const methodLabel =
               tx.paymentMethod === "QRIS" ? "QRIS / BAYAR" : "TUNAI / BAYAR";
             if (draw) {
-              ctx.font = `${fsPay}px Consolas, "Courier New", monospace`;
-              ctx.fillStyle = "#475569";
-              ctx.textAlign = "left";
-              ctx.fillText(methodLabel, padX, y);
-              ctx.font = `bold ${fsPay}px Consolas, "Courier New", monospace`;
-              ctx.fillStyle = "#0f172a";
-              ctx.textAlign = "right";
-              ctx.fillText(formatRupiah(tx.totalPaid), logicalW - padX, y);
+              ctx.font = `bold ${fsPay}px ${CONDENSED_FONT}`;
+              ctx.fillStyle = "#000000";
+              drawTallCondensedText(ctx, methodLabel, padX, y, "left");
+              drawTallCondensedText(
+                ctx,
+                formatRupiah(tx.totalPaid),
+                logicalW - padX,
+                y,
+                "right",
+              );
             }
-            y += is80mm ? 19 : 17;
+            y += is80mm ? 28 : 26;
           }
 
           // Kurang Bayar / Kembalian Row
           const isShortage = tx.shortageAmount > 0;
-          ctx.font = `bold ${fsPay}px Consolas, "Courier New", monospace`;
-          ctx.fillStyle = isShortage ? "#be123c" : "#047857";
+          ctx.font = `bold ${fsPay}px ${CONDENSED_FONT}`;
+          ctx.fillStyle = isShortage && !forThermal ? "#be123c" : "#000000";
           if (draw) {
-            ctx.textAlign = "left";
-            ctx.fillText(isShortage ? "KURANG BAYAR" : "KEMBALIAN", padX, y);
-            ctx.textAlign = "right";
-            ctx.fillText(
+            drawTallCondensedText(
+              ctx,
+              isShortage ? "KURANG BAYAR" : "KEMBALIAN",
+              padX,
+              y,
+              "left",
+            );
+            drawTallCondensedText(
+              ctx,
               formatRupiah(isShortage ? tx.shortageAmount : tx.changeAmount),
               logicalW - padX,
               y,
+              "right",
             );
           }
-          y += 14;
+          y += 18;
 
-          // Rounded Status Pill Box (auto-scale font so it never overflows width on 58mm)
-          const boxH = is80mm ? 36 : 32;
+          // Rounded Status Pill Box
+          const boxH = is80mm ? 42 : 38;
           if (draw) {
             ctx.save();
             ctx.fillStyle = isShortage ? "#fff1f2" : "#ecfdf5";
@@ -4906,39 +5459,50 @@
                 ? `STATUS: LUNAS (Kembali ${formatRupiah(tx.changeAmount)})`
                 : "STATUS: LUNAS";
 
-            let activeStatusFs = fsStatus;
-            ctx.font = `bold ${activeStatusFs}px Consolas, "Courier New", monospace`;
-            while (
-              ctx.measureText(statusMsg).width > innerW - 12 &&
-              activeStatusFs > 8
-            ) {
-              activeStatusFs -= 0.5;
-              ctx.font = `bold ${activeStatusFs}px Consolas, "Courier New", monospace`;
-            }
-
-            ctx.textAlign = "center";
-            ctx.fillText(statusMsg, logicalW / 2, y + boxH / 2 + 4);
+            ctx.font = `bold ${fsStatus}px ${CONDENSED_FONT}`;
+            drawTallCondensedText(
+              ctx,
+              statusMsg,
+              logicalW / 2,
+              y + boxH / 2 + 7,
+              "center",
+              1.32,
+              0.66,
+            );
             ctx.restore();
           }
-          y += boxH + 8;
+          y += boxH + 10;
 
           drawDashed();
 
-          // Footer
-          const storeFooterName = toTitleCaseStore(
-            appState.settings.storeName || "Toko Nurul",
+          // Footer + Space kosong yang cukup di bawah Terima Kasih
+          const storeFooterName = clampReceiptText(
+            toTitleCaseStore(appState.settings.storeName || "Toko Nurul"),
+            24,
           );
-          ctx.textAlign = "center";
           if (draw) {
-            ctx.font = `bold ${fsFooter}px Consolas, "Courier New", monospace`;
-            ctx.fillStyle = "#1e293b";
-            ctx.fillText("Terima Kasih Telah Berbelanja", logicalW / 2, y);
-
-            ctx.font = `${fsFooter - 0.5}px Consolas, "Courier New", monospace`;
-            ctx.fillStyle = "#475569";
-            ctx.fillText(`di ${storeFooterName}`, logicalW / 2, y + 18);
+            ctx.font = `bold ${fsFooter}px ${CONDENSED_FONT}`;
+            ctx.fillStyle = "#000000";
+            drawTallCondensedText(
+              ctx,
+              "Terima Kasih Telah Berbelanja",
+              logicalW / 2,
+              y,
+              "center",
+              1.32,
+              0.68,
+            );
+            drawTallCondensedText(
+              ctx,
+              `di ${storeFooterName}`,
+              logicalW / 2,
+              y + 27,
+              "center",
+              1.32,
+              0.68,
+            );
           }
-          y += 32;
+          y += 105;
 
           return y;
         }
@@ -4953,9 +5517,11 @@
 
         ctx.fillStyle = "#ffffff";
         ctx.fillRect(0, 0, logicalW, finalH);
-        ctx.strokeStyle = "#e2e8f0";
-        ctx.lineWidth = 2;
-        ctx.strokeRect(1, 1, logicalW - 2, finalH - 2);
+        if (!forThermal) {
+          ctx.strokeStyle = "#e2e8f0";
+          ctx.lineWidth = 2;
+          ctx.strokeRect(1, 1, logicalW - 2, finalH - 2);
+        }
 
         renderPass(ctx, true);
         return canvas;
@@ -4991,6 +5557,10 @@
       }
 
       function buildReceiptWhatsAppText(tx) {
+        const maxName = getMaxNameLen();
+        const maxUnit = getMaxUnitLen();
+        const totals = getTxTotalsNormalized(tx);
+
         const lines = [];
         lines.push(`*${appState.settings.storeName || "TOKO NURUL"}*`);
         lines.push(
@@ -5003,18 +5573,37 @@
           `Tanggal   : ${formatReceiptDateTime(tx.dateStr, tx.timeStr)}`,
         );
         if (tx.buyerName) {
-          lines.push(`Pembeli   : *${tx.buyerName}*`);
+          lines.push(
+            `Pembeli   : *${clampReceiptText(tx.buyerName, maxName)}*`,
+          );
         }
         lines.push("--------------------------------");
 
         tx.items.forEach((it) => {
-          lines.push(`• *${it.name}*`);
-          lines.push(
-            `  ${it.qty} ${String(it.unit).toUpperCase()} x ${formatRupiah(it.unitPrice)} = *${formatRupiah(it.subtotal)}*`,
+          const safeName = clampReceiptText(it.name, maxName);
+          const safeUnit = clampReceiptText(
+            String(it.unit || "").toUpperCase(),
+            maxUnit,
           );
+          const itemDisc = Math.max(0, Math.round(Number(it.discount) || 0));
+          lines.push(`• *${safeName}*`);
+          lines.push(
+            `  ${it.qty} ${safeUnit} x ${formatRupiah(it.unitPrice)} = *${formatRupiah(it.subtotal)}*`,
+          );
+          if (itemDisc > 0) {
+            lines.push(`  Disc. : -${formatRupiah(itemDisc)}`);
+          }
         });
 
         lines.push("--------------------------------");
+        if (totals.totalDiscount > 0) {
+          lines.push(
+            `SUBTOTAL    : ${formatRupiah(totals.subtotalBeforeDisc)}`,
+          );
+        }
+        lines.push(
+          `TOTAL DISC. : ${totals.totalDiscount > 0 ? "-" + formatRupiah(totals.totalDiscount) : formatRupiah(0)}`,
+        );
         lines.push(`*TOTAL : ${formatRupiah(tx.grandTotal)}*`);
 
         if (tx.paymentMethod === "Campuran") {
@@ -5093,8 +5682,115 @@
       }
 
       /* =====================================================================
-8. PRODUCT MANAGEMENT (2 BARCODE PER PRODUK & SCANNER KHUSUS PRODUK)
+8. PRODUCT MANAGEMENT (UNLIMITED MULTI-BARCODE PER PRODUCT + MAX TEXT LENGTH)
     ===================================================================== */
+      function renderProductBarcodeRows(barcodesArray = [""]) {
+        const listEl = document.getElementById("prodBarcodesList");
+        if (!listEl) return;
+
+        const codes =
+          Array.isArray(barcodesArray) && barcodesArray.length
+            ? barcodesArray
+            : [""];
+
+        listEl.innerHTML = codes
+          .map((codeVal, idx) => {
+            const labelText =
+              idx === 0 ? "Barcode 1 (Utama)" : `Barcode ${idx + 1} (Tambahan)`;
+            const removeBtnHtml =
+              codes.length > 1
+                ? `<button type="button" class="btn btn-danger btn-sm" onclick="removeProductBarcodeRow(${idx})" title="Hapus barcode ini">✕</button>`
+                : "";
+
+            return `
+          <div class="prod-barcode-row" style="background:#fff;border:1px solid #ddd6fe;padding:7px 8px;border-radius:8px;">
+            <div style="font-size:0.74rem;font-weight:800;color:#6d28d9;margin-bottom:4px;">${labelText}</div>
+            <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
+              <input
+                type="text"
+                class="prod-barcode-item-input"
+                style="flex:1;min-width:130px;padding:6px 8px;border:1.5px solid #cbd5e1;border-radius:7px;font-size:0.86rem;background:#fff;"
+                value="${escapeHtml(codeVal)}"
+                placeholder="Scan USB / ketik kode barcode..."
+                onkeydown="handleProductBarcodeRowKeydown(event, ${idx})"
+                oninput="checkProductBarcodeDuplicate()"
+              />
+              <button
+                type="button"
+                class="btn btn-accent btn-sm"
+                onclick="openCameraScanner('product_row:${idx}')"
+                title="Scan barcode dengan kamera"
+              >
+                📷 Kamera
+              </button>
+              <label
+                class="btn btn-pink btn-sm"
+                style="margin:0;"
+                title="Scan barcode dari foto"
+              >
+                🖼️ Foto
+                <input
+                  type="file"
+                  accept="image/*"
+                  style="display:none"
+                  onchange="scanBarcodeFromFile(event, 'product_row:${idx}')"
+                />
+              </label>
+              <button
+                type="button"
+                class="btn btn-secondary btn-sm"
+                onclick="generateRandomBarcodeForRow(${idx})"
+              >
+                Acak
+              </button>
+              ${removeBtnHtml}
+            </div>
+          </div>
+        `;
+          })
+          .join("");
+      }
+
+      function getFormBarcodeValues() {
+        return Array.from(
+          document.querySelectorAll(
+            "#prodBarcodesList input.prod-barcode-item-input",
+          ),
+        ).map((inp) => inp.value || "");
+      }
+
+      function addProductBarcodeRow(prefillCode = "") {
+        const current = getFormBarcodeValues();
+        current.push(prefillCode);
+        renderProductBarcodeRows(current);
+        const inputs = document.querySelectorAll(
+          "#prodBarcodesList input.prod-barcode-item-input",
+        );
+        const lastInput = inputs[inputs.length - 1];
+        if (lastInput && !prefillCode) {
+          lastInput.focus();
+        }
+      }
+
+      function removeProductBarcodeRow(idx) {
+        const current = getFormBarcodeValues();
+        if (current.length <= 1) return;
+        current.splice(idx, 1);
+        renderProductBarcodeRows(current);
+        checkProductBarcodeDuplicate();
+      }
+
+      function generateRandomBarcodeForRow(idx) {
+        const rnd = "899" + Math.floor(1000000 + Math.random() * 9000000);
+        const inputs = document.querySelectorAll(
+          "#prodBarcodesList input.prod-barcode-item-input",
+        );
+        if (inputs[idx]) {
+          inputs[idx].value = rnd;
+        }
+        checkProductBarcodeDuplicate();
+      }
+
       function populateProductCategoryDropdown() {
         const select = document.getElementById("prodCategory");
         select.innerHTML = appState.categories
@@ -5138,25 +5834,30 @@
 
       function checkProductBarcodeDuplicate() {
         const editId = document.getElementById("editProductId").value;
-        const b1 = (document.getElementById("prodBarcode").value || "")
-          .trim()
-          .toLowerCase();
-        const b2 = (document.getElementById("prodBarcode2").value || "")
-          .trim()
-          .toLowerCase();
+        const rawCodes = getFormBarcodeValues()
+          .map((c) => c.trim().toLowerCase())
+          .filter(Boolean);
         const warnEl = document.getElementById("prodBarcodeDuplicateWarn");
 
-        const codesToCheck = [b1, b2].filter(Boolean);
-        if (!codesToCheck.length) {
+        if (!rawCodes.length) {
           warnEl.style.display = "none";
+          return null;
+        }
+
+        const uniqueSelf = new Set(rawCodes);
+        if (uniqueSelf.size < rawCodes.length) {
+          warnEl.style.display = "block";
+          warnEl.textContent =
+            "⚠️ Perhatian: Ada kode barcode yang sama diketik dua kali pada barang ini.";
           return null;
         }
 
         const conflict = appState.products.find((p) => {
           if (editId && p.id === editId) return false;
-          const p1 = (p.barcode || "").trim().toLowerCase();
-          const p2 = (p.barcode2 || "").trim().toLowerCase();
-          return codesToCheck.some((c) => c === p1 || c === p2);
+          const existingCodes = getProductAllBarcodes(p).map((c) =>
+            c.toLowerCase(),
+          );
+          return rawCodes.some((c) => existingCodes.includes(c));
         });
 
         if (conflict) {
@@ -5169,25 +5870,24 @@
         }
       }
 
-      function handleProductBarcodeInputKeydown(e, slot) {
+      function handleProductBarcodeRowKeydown(e, rowIdx) {
         if (e.key === "Enter") {
           e.preventDefault();
           const duplicate = checkProductBarcodeDuplicate();
           if (duplicate) {
             showToast(`⚠️ Barcode sudah terdaftar pada: ${duplicate.name}`);
           } else {
-            showToast(
-              `✅ Barcode ${slot === "secondary" ? "2" : "1"} siap disimpan.`,
-            );
+            showToast(`✅ Barcode #${rowIdx + 1} siap disimpan.`);
           }
         }
       }
 
       function openNewProductModal(prefillBarcode = "") {
         resetProductForm();
+        syncMaxLengthAttributes();
         populateProductCategoryDropdown();
+        renderProductBarcodeRows(prefillBarcode ? [prefillBarcode] : [""]);
         if (prefillBarcode) {
-          document.getElementById("prodBarcode").value = prefillBarcode;
           checkProductBarcodeDuplicate();
         }
         document.getElementById("productFormModal").classList.add("open");
@@ -5200,13 +5900,6 @@
       function closeProductModal() {
         resetProductForm();
         closeModal("productFormModal");
-      }
-
-      function generateRandomBarcode(slot = "primary") {
-        const rnd = "899" + Math.floor(1000000 + Math.random() * 9000000);
-        const inputId = slot === "secondary" ? "prodBarcode2" : "prodBarcode";
-        document.getElementById(inputId).value = rnd;
-        checkProductBarcodeDuplicate();
       }
 
       function previewProductVisual() {
@@ -5258,10 +5951,22 @@
 
       function saveProduct(e) {
         e.preventDefault();
+        const maxName = getMaxNameLen();
         const editId = document.getElementById("editProductId").value;
-        const name = document.getElementById("prodName").value.trim();
-        const barcode = document.getElementById("prodBarcode").value.trim();
-        const barcode2 = document.getElementById("prodBarcode2").value.trim();
+        const name = document
+          .getElementById("prodName")
+          .value.trim()
+          .slice(0, maxName)
+          .trim();
+        const barcodes = Array.from(
+          new Set(
+            getFormBarcodeValues()
+              .map((b) => b.trim())
+              .filter(Boolean),
+          ),
+        );
+        const barcode = barcodes[0] || "";
+        const barcode2 = barcodes[1] || "";
         const categoryId = document.getElementById("prodCategory").value;
         const svgType = document.getElementById("prodSvgType").value;
 
@@ -5304,6 +6009,7 @@
               name,
               barcode,
               barcode2,
+              barcodes,
               categoryId,
               svgType,
               customImage: tempUploadedImage,
@@ -5318,6 +6024,7 @@
             name,
             barcode,
             barcode2,
+            barcodes,
             categoryId,
             svgType,
             customImage: tempUploadedImage,
@@ -5337,13 +6044,16 @@
         const p = appState.products.find((x) => x.id === prodId);
         if (!p) return;
 
+        syncMaxLengthAttributes();
         populateProductCategoryDropdown();
         document.getElementById("productFormTitle").textContent =
           "✏️ Edit Barang";
         document.getElementById("editProductId").value = p.id;
         document.getElementById("prodName").value = p.name;
-        document.getElementById("prodBarcode").value = p.barcode || "";
-        document.getElementById("prodBarcode2").value = p.barcode2 || "";
+        const existingBarcodes = getProductAllBarcodes(p);
+        renderProductBarcodeRows(
+          existingBarcodes.length ? existingBarcodes : [""],
+        );
         document.getElementById("prodCategory").value = p.categoryId;
         document.getElementById("prodSvgType").value = p.svgType || "sembako";
         tempUploadedImage = p.customImage || "";
@@ -5378,6 +6088,7 @@
           "➕ Tambah Barang Baru";
         document.getElementById("productForm").reset();
         document.getElementById("editProductId").value = "";
+        renderProductBarcodeRows([""]);
         document.getElementById("prodBarcodeDuplicateWarn").style.display =
           "none";
         tempUploadedImage = "";
@@ -5388,13 +6099,14 @@
         const kw = (document.getElementById("adminProdSearch").value || "")
           .trim()
           .toLowerCase();
-        const filtered = appState.products.filter(
-          (p) =>
+        const filtered = appState.products.filter((p) => {
+          const allCodes = getProductAllBarcodes(p);
+          return (
             !kw ||
             p.name.toLowerCase().includes(kw) ||
-            (p.barcode && p.barcode.toLowerCase().includes(kw)) ||
-            (p.barcode2 && p.barcode2.toLowerCase().includes(kw)),
-        );
+            allCodes.some((c) => c.toLowerCase().includes(kw))
+          );
+        });
 
         tbody.innerHTML = filtered
           .map((p) => {
@@ -5415,15 +6127,20 @@
               ? `≥ ${p.tier.minQty} ${escapeHtml(p.tier.unit)} → ${formatRupiah(p.tier.price)}`
               : "-";
 
-            const barcodeLine1 = escapeHtml(p.barcode || "-");
-            const barcodeLine2 = p.barcode2
-              ? `<br/><small style="color:#7c3aed;font-family:monospace;">Dus: ${escapeHtml(p.barcode2)}</small>`
-              : "";
+            const allCodes = getProductAllBarcodes(p);
+            const barcodesHtml = allCodes.length
+              ? allCodes
+                  .map(
+                    (c, idx) =>
+                      `<div style="color:${idx === 0 ? "var(--muted)" : "#7c3aed"};font-family:monospace;font-size:0.78rem;">${idx === 0 ? "" : `+ `}${escapeHtml(c)}</div>`,
+                  )
+                  .join("")
+              : `<small style="color:var(--muted);font-family:monospace;">-</small>`;
 
             return `
           <tr>
             <td>${visual}</td>
-            <td><strong>${escapeHtml(p.name)}</strong><br/><small style="color:var(--muted);font-family:monospace;">${barcodeLine1}</small>${barcodeLine2}</td>
+            <td><strong>${escapeHtml(p.name)}</strong>${barcodesHtml}</td>
             <td><span style="background:${palette.bg};color:${palette.color};padding:3px 9px;border-radius:999px;font-weight:800;font-size:0.76rem;">${escapeHtml(cat.name)}</span></td>
             <td>${pricesStr}</td>
             <td>${tierStr}</td>
@@ -5626,7 +6343,7 @@
       }
 
       /* =====================================================================
-11. SETTINGS, DYNAMIC CATEGORY/UNIT CRUD (EDIT & DELETE) & JSON BACKUP/RESTORE
+11. SETTINGS, DYNAMIC CATEGORY/UNIT CRUD (MAX CHAR LIMITS) & JSON BACKUP
     ===================================================================== */
       function renderSettingsTab() {
         document.getElementById("setStoreName").value =
@@ -5637,6 +6354,10 @@
           appState.settings.storeAddr || "";
         document.getElementById("setPrinterWidth").value =
           appState.settings.printerWidth || "58mm";
+        document.getElementById("setMaxNameLen").value = getMaxNameLen();
+        document.getElementById("setMaxCatLen").value = getMaxCatLen();
+        document.getElementById("setMaxUnitLen").value = getMaxUnitLen();
+        syncMaxLengthAttributes();
         updateHeaderAndBackupStatus();
         renderCategoriesManager();
       }
@@ -5653,10 +6374,36 @@
           .value.trim();
         appState.settings.printerWidth =
           document.getElementById("setPrinterWidth").value;
+
+        const maxNameVal = parseInt(
+          document.getElementById("setMaxNameLen").value,
+          10,
+        );
+        const maxCatVal = parseInt(
+          document.getElementById("setMaxCatLen").value,
+          10,
+        );
+        const maxUnitVal = parseInt(
+          document.getElementById("setMaxUnitLen").value,
+          10,
+        );
+
+        if (!isNaN(maxNameVal) && maxNameVal >= 10 && maxNameVal <= 30) {
+          appState.settings.maxNameLen = maxNameVal;
+        }
+        if (!isNaN(maxCatVal) && maxCatVal >= 8 && maxCatVal <= 25) {
+          appState.settings.maxCatLen = maxCatVal;
+        }
+        if (!isNaN(maxUnitVal) && maxUnitVal >= 3 && maxUnitVal <= 12) {
+          appState.settings.maxUnitLen = maxUnitVal;
+        }
+
         saveState();
+        syncMaxLengthAttributes();
         syncReceiptSizeButtons();
         updateHeaderAndBackupStatus();
-        showToast("✅ Pengaturan toko tersimpan.");
+        renderCategoriesManager();
+        showToast("✅ Pengaturan toko & batas karakter tersimpan.");
       }
 
       function startEditCategory(catId) {
@@ -5672,7 +6419,8 @@
       function saveEditedCategory(catId) {
         const inp = document.getElementById("editCatInput_" + catId);
         if (!inp) return;
-        const newName = inp.value.trim();
+        const maxCat = getMaxCatLen();
+        const newName = inp.value.trim().slice(0, maxCat).trim();
         if (!newName) {
           alert("Nama kategori tidak boleh kosong.");
           return;
@@ -5691,12 +6439,15 @@
 
       function renderCategoriesManager() {
         const wrap = document.getElementById("categoriesManagerList");
+        const maxCat = getMaxCatLen();
+        const maxUnit = getMaxUnitLen();
+
         wrap.innerHTML = appState.categories
           .map((cat) => {
             const isEditing = editingCatId === cat.id;
             const headerRowHtml = isEditing
               ? `<div style="display:flex;gap:6px;align-items:center;margin-bottom:8px;flex-wrap:wrap;">
-                  <input type="text" id="editCatInput_${escapeHtml(cat.id)}" class="input-control" style="flex:1;padding:5px 9px;font-size:0.86rem;font-weight:800;" value="${escapeHtml(cat.name)}" />
+                  <input type="text" id="editCatInput_${escapeHtml(cat.id)}" class="input-control" maxlength="${maxCat}" style="flex:1;padding:5px 9px;font-size:0.86rem;font-weight:800;" value="${escapeHtml(cat.name)}" />
                   <button type="button" class="btn btn-success btn-sm" onclick="saveEditedCategory('${escapeHtml(cat.id)}')">Simpan</button>
                   <button type="button" class="btn btn-outline btn-sm" onclick="cancelEditCategory()">Batal</button>
                 </div>`
@@ -5724,7 +6475,7 @@
             ${headerRowHtml}
             <div style="margin-bottom:8px;">${unitsHtml}</div>
             <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
-              <input type="text" id="newUnitInput_${escapeHtml(cat.id)}" class="input-control" style="padding:5px 8px;font-size:0.8rem;max-width:130px;" placeholder="Satuan baru..." />
+              <input type="text" id="newUnitInput_${escapeHtml(cat.id)}" class="input-control" maxlength="${maxUnit}" style="padding:5px 8px;font-size:0.8rem;max-width:140px;" placeholder="Satuan (maks ${maxUnit})..." />
               <label style="font-size:0.75rem;font-weight:700;display:flex;align-items:center;gap:4px;cursor:pointer;">
                 <input type="checkbox" id="newUnitWeight_${escapeHtml(cat.id)}" /> Pecahan gram
               </label>
@@ -5734,12 +6485,14 @@
         `;
           })
           .join("");
+        syncMaxLengthAttributes();
       }
 
       function addCategory(e) {
         e.preventDefault();
         const input = document.getElementById("newCatName");
-        const name = input.value.trim();
+        const maxCat = getMaxCatLen();
+        const name = input.value.trim().slice(0, maxCat).trim();
         if (!name) return;
 
         appState.categories.push({
@@ -5774,7 +6527,8 @@
         if (!cat) return;
         const inp = document.getElementById("newUnitInput_" + catId);
         const chk = document.getElementById("newUnitWeight_" + catId);
-        const unitName = (inp.value || "").trim();
+        const maxUnit = getMaxUnitLen();
+        const unitName = (inp.value || "").trim().slice(0, maxUnit).trim();
         if (!unitName) return;
 
         if (
@@ -5856,10 +6610,9 @@
               parsed.settings || {},
             );
             appState.categories = parsed.categories;
-            appState.products = parsed.products.map((p) => ({
-              barcode2: "",
-              ...p,
-            }));
+            appState.products = parsed.products.map((p) =>
+              normalizeProductBarcodes(p),
+            );
             appState.transactions = Array.isArray(parsed.transactions)
               ? parsed.transactions
               : [];
@@ -5868,6 +6621,7 @@
               : [];
 
             saveState();
+            syncMaxLengthAttributes();
             syncReceiptSizeButtons();
             updateHeaderAndBackupStatus();
             renderSettingsTab();
@@ -5891,6 +6645,7 @@
         document.getElementById("expFilterDate").value = today;
         document.getElementById("reportDateInput").value = today;
 
+        syncMaxLengthAttributes();
         syncReceiptSizeButtons();
         updateHeaderAndBackupStatus();
         renderPosCategories();
