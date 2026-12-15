@@ -1206,7 +1206,7 @@
         border-color: #34d399;
       }
 
-      /* MODERN GROCERY RECEIPT STYLING (TALL CONDENSED THERMAL FONT & LARGE LEGIBLE SIZE) */
+      /* MODERN GROCERY RECEIPT STYLING (TALL CONDENSED THERMAL FONT & EXTRA LARGE LEGIBLE SIZE) */
       .receipt-size-bar {
         background: #f5f3ff;
         border: 1.5px solid #ddd6fe;
@@ -1246,56 +1246,56 @@
         font-family:
           "Arial Narrow", "Roboto Condensed", "Bahnschrift Condensed",
           "sans-serif-condensed", sans-serif;
-        font-size: 15px;
+        font-size: 18.5px;
         font-weight: 700;
-        line-height: 1.38;
+        line-height: 1.54;
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-        max-width: 310px;
+        max-width: 330px;
         margin: 0 auto;
-        letter-spacing: -0.2px;
+        letter-spacing: -0.25px;
       }
       .receipt-line-tall {
         display: inline-block;
-        transform: scale(0.72, 1.38);
+        transform: scale(0.7, 1.42);
         transform-origin: left center;
         white-space: nowrap;
       }
       .receipt-line-tall-right {
         display: inline-block;
-        transform: scale(0.72, 1.38);
+        transform: scale(0.7, 1.42);
         transform-origin: right center;
         white-space: nowrap;
       }
 
-      /* Ukuran 58mm: huruf dempet-tinggi besar agar terbaca jelas tanpa turun/mengecil */
+      /* Ukuran 58mm: font lebih besar & jelas */
       .receipt-paper.w-58mm {
-        width: 238px;
+        width: 248px;
         padding: 12px 8px 46px;
-        font-size: 15.5px;
-        line-height: 1.26;
+        font-size: 18.5px;
+        line-height: 1.45;
         border-radius: 10px;
       }
 
       .receipt-paper.w-58mm .receipt-store-title {
-        font-size: 1.38em;
+        font-size: 1.4em;
         letter-spacing: 0.1px;
       }
 
       .receipt-paper.w-58mm .receipt-store-sub {
-        font-size: 0.9em;
+        font-size: 0.92em;
       }
 
       .receipt-paper.w-58mm .receipt-divider {
-        margin: 7px 0;
+        margin: 8px 0;
       }
 
       .receipt-paper.w-58mm .receipt-item-block {
-        padding-bottom: 5px;
-        margin-bottom: 5px;
+        padding-bottom: 8px;
+        margin-bottom: 8px;
       }
 
       .receipt-paper.w-58mm .receipt-total-row {
-        font-size: 1.26em;
+        font-size: 1.28em;
       }
 
       .receipt-paper.w-58mm .receipt-status-box {
@@ -1307,9 +1307,10 @@
 
       /* Ukuran 80mm: area cetak efektif 72mm */
       .receipt-paper.w-80mm {
-        width: 344px;
+        width: 356px;
         padding: 20px 14px 52px;
-        font-size: 17.5px;
+        font-size: 20.5px;
+        line-height: 1.5;
       }
 
       .receipt-center {
@@ -1318,7 +1319,7 @@
 
       .receipt-store-title {
         font-weight: 800;
-        font-size: 1.48em;
+        font-size: 1.5em;
         letter-spacing: 0.3px;
         color: #000000;
         margin-top: 5px;
@@ -1326,15 +1327,15 @@
       }
 
       .receipt-store-sub {
-        font-size: 0.92em;
+        font-size: 0.94em;
         color: #1e293b;
-        margin-top: 2px;
+        margin-top: 3px;
         word-break: break-word;
       }
 
       .receipt-divider {
         border-top: 1.5px dashed #64748b;
-        margin: 9px 0;
+        margin: 10px 0;
       }
 
       .receipt-row {
@@ -1361,8 +1362,8 @@
       }
 
       .receipt-item-block {
-        padding-bottom: 7px;
-        margin-bottom: 7px;
+        padding-bottom: 10px;
+        margin-bottom: 10px;
         border-bottom: 1px solid #cbd5e1;
       }
 
@@ -1375,7 +1376,7 @@
       .receipt-item-name {
         font-weight: 800;
         color: #000000;
-        margin-bottom: 1px;
+        margin-bottom: 4px;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: clip;
@@ -1400,30 +1401,30 @@
       .receipt-item-disc-row {
         color: #be123c;
         font-weight: 800;
-        margin-top: 1px;
+        margin-top: 4px;
       }
 
       .receipt-total-row {
         font-weight: 800;
-        font-size: 1.3em;
+        font-size: 1.32em;
         color: #000000;
-        margin-bottom: 5px;
+        margin-bottom: 6px;
       }
 
       .receipt-shortage-row {
         font-weight: 800;
         color: #be123c;
-        margin-top: 3px;
+        margin-top: 4px;
       }
 
       .receipt-change-row {
         font-weight: 800;
         color: #047857;
-        margin-top: 3px;
+        margin-top: 4px;
       }
 
       .receipt-status-box {
-        margin-top: 10px;
+        margin-top: 11px;
         padding: 7px 8px;
         border-radius: 10px;
         text-align: center;
@@ -1535,15 +1536,15 @@
           width: 48mm !important;
           max-width: 100% !important;
           padding: 2mm 1.5mm 14mm !important;
-          font-size: 11.5pt !important;
-          line-height: 1.26 !important;
+          font-size: 14pt !important;
+          line-height: 1.44 !important;
         }
         #printableReceipt.w-80mm {
           width: 72mm !important;
           max-width: 100% !important;
           padding: 3mm 2.5mm 16mm !important;
-          font-size: 13pt !important;
-          line-height: 1.32 !important;
+          font-size: 15.8pt !important;
+          line-height: 1.48 !important;
         }
       }
     </style>
@@ -2144,7 +2145,7 @@
             <div>
               <div class="s-title">Profil Toko & Printer</div>
               <div class="s-desc">
-                Nama toko, ukuran 58/80mm & batas karakter teks
+                Nama toko, ukuran 58/80mm & batas karakter
               </div>
             </div>
           </button>
@@ -2235,31 +2236,18 @@
               "
             >
               <label style="color: #5b21b6; margin-bottom: 6px"
-                >📏 Maksimal Karakter Teks (Agar Muat 1 Baris di Struk)</label
+                >📏 Maksimal Karakter Kategori & Satuan</label
               >
               <div
                 style="
                   display: grid;
-                  grid-template-columns: repeat(3, 1fr);
+                  grid-template-columns: repeat(2, 1fr);
                   gap: 8px;
                 "
               >
                 <div>
                   <span style="font-size: 0.75rem; font-weight: 800"
-                    >Nama Barang</span
-                  >
-                  <input
-                    type="number"
-                    id="setMaxNameLen"
-                    min="10"
-                    max="30"
-                    value="16"
-                    required
-                  />
-                </div>
-                <div>
-                  <span style="font-size: 0.75rem; font-weight: 800"
-                    >Kategori</span
+                    >Maks. Kategori</span
                   >
                   <input
                     type="number"
@@ -2272,7 +2260,7 @@
                 </div>
                 <div>
                   <span style="font-size: 0.75rem; font-weight: 800"
-                    >Satuan</span
+                    >Maks. Satuan</span
                   >
                   <input
                     type="number"
@@ -2440,11 +2428,10 @@
           <input type="hidden" id="editProductId" />
 
           <div class="form-group">
-            <label id="prodNameLabel">Nama Barang * (Maks 16 karakter)</label>
+            <label id="prodNameLabel">Nama Barang *</label>
             <input
               type="text"
               id="prodName"
-              maxlength="16"
               required
               placeholder="Contoh: Beras Ramos 5kg"
             />
@@ -2684,7 +2671,7 @@
             ✏️ Ubah Harga / Disc / Pembeli
           </button>
           <div id="receiptSizeHintText" class="receipt-size-hint">
-            Aktif: 58mm (Font tinggi-ramping jelas • 1 baris per item)
+            Aktif: 58mm • Font besar tinggi-ramping jelas
           </div>
         </div>
 
@@ -2974,7 +2961,7 @@
           barcode: "8991001002",
           barcode2: "",
           barcodes: ["8991001002"],
-          name: "Beras Pandan Wng",
+          name: "Beras Pandan Wangi",
           categoryId: "cat_sembako",
           svgType: "sembako",
           customImage: "",
@@ -2986,7 +2973,7 @@
           barcode: "8991001003",
           barcode2: "",
           barcodes: ["8991001003"],
-          name: "Minyak Grg Kita",
+          name: "Minyak Goreng Kita",
           categoryId: "cat_sembako",
           svgType: "minyak",
           customImage: "",
@@ -2998,7 +2985,7 @@
           barcode: "8991001004",
           barcode2: "",
           barcodes: ["8991001004"],
-          name: "Telur Ayam Ngr",
+          name: "Telur Ayam Negeri",
           categoryId: "cat_sembako",
           svgType: "telur",
           customImage: "",
@@ -3010,7 +2997,7 @@
           barcode: "8991001005",
           barcode2: "",
           barcodes: ["8991001005"],
-          name: "Mie Instan Grg",
+          name: "Mie Instan Goreng",
           categoryId: "cat_minuman",
           svgType: "minuman",
           customImage: "",
@@ -3022,7 +3009,7 @@
           barcode: "8991001006",
           barcode2: "",
           barcodes: ["8991001006"],
-          name: "Paracetamol 500",
+          name: "Paracetamol 500mg",
           categoryId: "cat_obat",
           svgType: "obat",
           customImage: "",
@@ -3037,7 +3024,6 @@
           storeSub: "Sembako Lengkap • Harga Grosir & Eceran",
           storeAddr: "",
           printerWidth: "58mm",
-          maxNameLen: 16,
           maxCatLen: 15,
           maxUnitLen: 6,
           lastBackup: null,
@@ -3152,11 +3138,6 @@
         return "Rp " + n.toLocaleString("id-ID");
       }
 
-      function getMaxNameLen() {
-        const v = parseInt(appState.settings.maxNameLen, 10);
-        return !isNaN(v) && v >= 10 && v <= 30 ? v : 16;
-      }
-
       function getMaxCatLen() {
         const v = parseInt(appState.settings.maxCatLen, 10);
         return !isNaN(v) && v >= 8 && v <= 25 ? v : 15;
@@ -3168,16 +3149,8 @@
       }
 
       function syncMaxLengthAttributes() {
-        const maxName = getMaxNameLen();
         const maxCat = getMaxCatLen();
         const maxUnit = getMaxUnitLen();
-
-        const prodNameInp = document.getElementById("prodName");
-        const prodNameLbl = document.getElementById("prodNameLabel");
-        if (prodNameInp) prodNameInp.maxLength = maxName;
-        if (prodNameLbl) {
-          prodNameLbl.textContent = `Nama Barang * (Maks ${maxName} karakter)`;
-        }
 
         const newCatInp = document.getElementById("newCatName");
         if (newCatInp) {
@@ -3201,9 +3174,9 @@
 
       function clampReceiptText(str, customMax = null) {
         const text = String(str || "");
-        const maxLen = customMax || getMaxNameLen();
-        if (text.length <= maxLen) return text;
-        return text.slice(0, maxLen).trim();
+        if (!customMax) return text;
+        if (text.length <= customMax) return text;
+        return text.slice(0, customMax).trim();
       }
 
       function getTodayDateStr() {
@@ -4289,7 +4262,7 @@
       }
 
       /* =====================================================================
-7. RECEIPT MODAL, TALL CONDENSED FONT, DISC LINES, BLUETOOTH RASTER, PNG & WA
+7. RECEIPT MODAL, LARGE TALL CONDENSED FONT, DISC LINES, BLUETOOTH RASTER, PNG & WA
     ===================================================================== */
       function getTxTotalsNormalized(tx) {
         const items = tx.items || [];
@@ -4329,7 +4302,6 @@
 
       function syncReceiptSizeButtons() {
         const is58 = appState.settings.printerWidth !== "80mm";
-        const maxName = getMaxNameLen();
         const maxUnit = getMaxUnitLen();
         const btn58 = document.getElementById("btnReceiptSize58");
         const btn80 = document.getElementById("btnReceiptSize80");
@@ -4350,8 +4322,8 @@
         }
         if (hint) {
           hint.textContent = is58
-            ? `Aktif: 58mm • Font tinggi-ramping jelas (Maks Nama: ${maxName}, Satuan: ${maxUnit})`
-            : `Aktif: 80mm • Font tinggi-ramping jelas (Maks Nama: ${maxName}, Satuan: ${maxUnit})`;
+            ? `Aktif: 58mm • Font ekstra besar & tinggi-ramping jelas (Maks Satuan: ${maxUnit})`
+            : `Aktif: 80mm • Font ekstra besar & tinggi-ramping jelas (Maks Satuan: ${maxUnit})`;
         }
         if (settingsSelect) {
           settingsSelect.value = is58 ? "58mm" : "80mm";
@@ -4455,7 +4427,7 @@
       }
 
       function getReceiptEmblemSvg(is58mm = false) {
-        const size = is58mm ? 52 : 66;
+        const size = is58mm ? 54 : 68;
         return `
         <svg width="${size}" height="${size}" viewBox="0 0 80 80" fill="none" style="margin:0 auto;display:block;">
           <circle cx="40" cy="40" r="36" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
@@ -4483,7 +4455,6 @@
 
         const is58mm = appState.settings.printerWidth !== "80mm";
         const widthClass = is58mm ? "w-58mm" : "w-80mm";
-        const maxName = getMaxNameLen();
         const maxUnit = getMaxUnitLen();
         const totals = getTxTotalsNormalized(tx);
 
@@ -4493,15 +4464,14 @@
         const formattedDateTime = formatReceiptDateTime(tx.dateStr, tx.timeStr);
 
         const buyerRowHtml = tx.buyerName
-          ? `<div class="receipt-row" style="margin-top:3px;">
+          ? `<div class="receipt-row" style="margin-top:4px;">
               <span class="receipt-meta-label">Pembeli:</span>
-              <span class="receipt-meta-val">${escapeHtml(clampReceiptText(tx.buyerName, maxName))}</span>
+              <span class="receipt-meta-val">${escapeHtml(tx.buyerName)}</span>
             </div>`
           : "";
 
         const itemsHtml = tx.items
           .map((it) => {
-            const safeName = clampReceiptText(it.name, maxName);
             const safeUnit = clampReceiptText(
               String(it.unit || "").toUpperCase(),
               maxUnit,
@@ -4517,7 +4487,7 @@
 
             return `
         <div class="receipt-item-block">
-          <div class="receipt-item-name">${escapeHtml(safeName)}</div>
+          <div class="receipt-item-name">${escapeHtml(it.name)}</div>
           <div class="receipt-row">
             <span class="receipt-item-calc">${it.qty} ${escapeHtml(safeUnit)} x ${formatRupiah(it.unitPrice)}</span>
             <span class="receipt-item-sub">${formatRupiah(it.subtotal)}</span>
@@ -4531,11 +4501,11 @@
         let paymentDetailHtml = "";
         if (tx.paymentMethod === "Campuran") {
           paymentDetailHtml = `
-          <div class="receipt-row">
+          <div class="receipt-row" style="margin-bottom:3px;">
             <span class="receipt-meta-label">TUNAI / BAYAR</span>
             <span class="receipt-meta-val">${formatRupiah(tx.cashPaid)}</span>
           </div>
-          <div class="receipt-row">
+          <div class="receipt-row" style="margin-bottom:3px;">
             <span class="receipt-meta-label">QRIS / BAYAR</span>
             <span class="receipt-meta-val">${formatRupiah(tx.qrisPaid)}</span>
           </div>
@@ -4544,7 +4514,7 @@
           const methodLabel =
             tx.paymentMethod === "QRIS" ? "QRIS / BAYAR" : "TUNAI / BAYAR";
           paymentDetailHtml = `
-          <div class="receipt-row">
+          <div class="receipt-row" style="margin-bottom:3px;">
             <span class="receipt-meta-label">${methodLabel}</span>
             <span class="receipt-meta-val">${formatRupiah(tx.totalPaid)}</span>
           </div>
@@ -4575,34 +4545,28 @@
             : `<div class="receipt-status-box paid">${escapeHtml(rawStatusText)}</div>`;
 
         const storeTitle = escapeHtml(
-          clampReceiptText(appState.settings.storeName || "TOKO NURUL", 24),
+          appState.settings.storeName || "TOKO NURUL",
         );
         const storeSub = escapeHtml(
-          clampReceiptText(
-            appState.settings.storeSub ||
-              "Sembako Lengkap • Harga Grosir & Eceran",
-            46,
-          ),
+          appState.settings.storeSub ||
+            "Sembako Lengkap • Harga Grosir & Eceran",
         );
         const storeAddr = appState.settings.storeAddr
-          ? `<div class="receipt-store-sub">${escapeHtml(clampReceiptText(appState.settings.storeAddr, 46))}</div>`
+          ? `<div class="receipt-store-sub">${escapeHtml(appState.settings.storeAddr)}</div>`
           : "";
         const storeFooterName = escapeHtml(
-          clampReceiptText(
-            toTitleCaseStore(appState.settings.storeName || "Toko Nurul"),
-            24,
-          ),
+          toTitleCaseStore(appState.settings.storeName || "Toko Nurul"),
         );
 
         const subtotalLineHtml =
           totals.totalDiscount > 0
-            ? `<div class="receipt-row" style="margin-bottom:2px;">
+            ? `<div class="receipt-row" style="margin-bottom:4px;">
                 <span class="receipt-meta-label">SUBTOTAL</span>
                 <span class="receipt-meta-val">${formatRupiah(totals.subtotalBeforeDisc)}</span>
               </div>`
             : "";
 
-        const totalDiscLineHtml = `<div class="receipt-row" style="margin-bottom:4px;color:${totals.totalDiscount > 0 ? "#be123c" : "#000000"};">
+        const totalDiscLineHtml = `<div class="receipt-row" style="margin-bottom:6px;color:${totals.totalDiscount > 0 ? "#be123c" : "#000000"};">
           <span style="font-weight:800;">TOTAL DISC.</span>
           <span style="font-weight:800;">${totals.totalDiscount > 0 ? "-" + formatRupiah(totals.totalDiscount) : formatRupiah(0)}</span>
         </div>`;
@@ -4617,7 +4581,7 @@
 
         <div class="receipt-divider"></div>
 
-        <div class="receipt-row" style="margin-bottom:2px;">
+        <div class="receipt-row" style="margin-bottom:4px;">
           <span class="receipt-meta-label">No. Struk:</span>
           <span class="receipt-meta-val">${escapeHtml(tx.invoiceNo)}</span>
         </div>
@@ -4647,8 +4611,8 @@
 
         <div class="receipt-divider"></div>
 
-        <div class="receipt-center" style="line-height:1.34;">
-          <div style="font-weight:800;color:#000000;">Terima Kasih Telah Berbelanja</div>
+        <div class="receipt-center" style="line-height:1.45;">
+          <div style="font-weight:800;color:#000000;margin-bottom:2px;">Terima Kasih Telah Berbelanja</div>
           <div style="font-weight:700;color:#000000;">di ${storeFooterName}</div>
         </div>
         <div class="receipt-bottom-space" aria-hidden="true"></div>
@@ -4666,7 +4630,6 @@
       // KONVERSI CANVAS STRUK KE RASTER BITMAP ESC/POS (STRIP KECIL ANTI BUFFER OVERFLOW)
       function buildEscPosRasterFromReceipt(tx) {
         const is80mm = appState.settings.printerWidth === "80mm";
-        const maxName = getMaxNameLen();
         const maxUnit = getMaxUnitLen();
         const totals = getTxTotalsNormalized(tx);
         const targetWidth = is80mm ? 576 : 384;
@@ -4747,19 +4710,17 @@
             : left.slice(0, Math.max(1, cols - right.length - 1)) + " " + right;
         };
         const plainLines = [
-          clampReceiptText(appState.settings.storeName || "TOKO NURUL", 24),
-          clampReceiptText(appState.settings.storeSub || "", 46),
+          appState.settings.storeName || "TOKO NURUL",
+          appState.settings.storeSub || "",
           dash,
           pad("No. Struk:", tx.invoiceNo),
           pad("Tanggal:", formatReceiptDateTime(tx.dateStr, tx.timeStr)),
-          ...(tx.buyerName
-            ? [pad("Pembeli:", clampReceiptText(tx.buyerName, maxName))]
-            : []),
+          ...(tx.buyerName ? [pad("Pembeli:", tx.buyerName)] : []),
           dash,
           ...tx.items.flatMap((it) => {
             const d = Math.max(0, Math.round(Number(it.discount) || 0));
             const lines = [
-              clampReceiptText(it.name, maxName),
+              it.name,
               pad(
                 `${it.qty} ${clampReceiptText(String(it.unit).toUpperCase(), maxUnit)} x ${formatRupiah(it.unitPrice)}`,
                 formatRupiah(it.subtotal),
@@ -4797,11 +4758,7 @@
             : pad("KEMBALIAN", formatRupiah(tx.changeAmount)),
           dash,
           "Terima Kasih Telah Berbelanja",
-          "di " +
-            clampReceiptText(
-              toTitleCaseStore(appState.settings.storeName || "Toko Nurul"),
-              24,
-            ),
+          "di " + toTitleCaseStore(appState.settings.storeName || "Toko Nurul"),
           "\n\n\n\n\n\n",
         ].join("\n");
 
@@ -4978,35 +4935,33 @@
         window.print();
       }
 
-      // GENERATE HIGH-RESOLUTION PNG CANVAS DENGAN HURUF TINGGI-RAMPING JELAS + DISKON + SPACE BAWAH
-      // GENERATE HIGH-RESOLUTION PNG CANVAS DENGAN HURUF TINGGI-RAMPING (SEPERTI STRUK MINIMARKET)
+      // GENERATE HIGH-RESOLUTION PNG CANVAS DENGAN HURUF EKSTRA BESAR & TINGGI-RAMPING
       function buildReceiptCanvas(tx, customScale = 2.5, forThermal = false) {
         const is80mm = appState.settings.printerWidth === "80mm";
-        const maxName = getMaxNameLen();
         const maxUnit = getMaxUnitLen();
         const totals = getTxTotalsNormalized(tx);
 
-        const logicalW = is80mm ? 440 : 320;
-        const padX = is80mm ? 14 : 6;
+        const logicalW = is80mm ? 450 : 330;
+        const padX = is80mm ? 12 : 6;
         const innerW = logicalW - padX * 2;
         const scale = customScale;
 
-        // Rasio Tinggi-Ramping: lebar dipersempit (0.64) & tinggi ditarik memanjang (1.42)
-        const CONDENSE_X = 0.64;
-        const STRETCH_Y = 1.42;
+        // Rasio Tinggi-Ramping: lebar dipersempit (0.62) & tinggi ditarik memanjang (1.46)
+        const CONDENSE_X = 0.62;
+        const STRETCH_Y = 1.46;
         const CONDENSED_FONT =
           '"Arial Narrow", "Roboto Condensed", "Bahnschrift Condensed", "sans-serif-condensed", sans-serif';
 
-        // Ukuran dasar font dibuat lebih tinggi dan tegas
-        const fsTitle = is80mm ? 26 : 23;
-        const fsSub = is80mm ? 16 : 14.5;
-        const fsMeta = is80mm ? 18 : 16.5;
-        const fsItemName = is80mm ? 20 : 18.5;
-        const fsItemSpec = is80mm ? 19.5 : 18;
-        const fsTotal = is80mm ? 25 : 22.5;
-        const fsPay = is80mm ? 19 : 17.5;
-        const fsStatus = is80mm ? 16.5 : 15;
-        const fsFooter = is80mm ? 17.5 : 16;
+        // Ukuran dasar font diperbesar lagi agar sangat tajam dan terbaca jelas di struk
+        const fsTitle = is80mm ? 31 : 28;
+        const fsSub = is80mm ? 19.5 : 17.5;
+        const fsMeta = is80mm ? 22 : 20;
+        const fsItemName = is80mm ? 25 : 23;
+        const fsItemSpec = is80mm ? 23.5 : 21.5;
+        const fsTotal = is80mm ? 30 : 27;
+        const fsPay = is80mm ? 23 : 21;
+        const fsStatus = is80mm ? 19.5 : 17.5;
+        const fsFooter = is80mm ? 21 : 19;
 
         const tempCanvas = document.createElement("canvas");
         const tCtx = tempCanvas.getContext("2d");
@@ -5126,21 +5081,18 @@
         }
 
         function renderPass(ctx, draw) {
-          let y = is80mm ? 24 : 18;
+          let y = is80mm ? 26 : 20;
 
-          const emblemR = is80mm ? 34 : 28;
+          const emblemR = is80mm ? 35 : 29;
           if (draw) {
             drawGroceryEmblem(ctx, logicalW / 2, y + emblemR, emblemR);
           }
-          y += emblemR * 2 + (is80mm ? 34 : 30);
+          y += emblemR * 2 + (is80mm ? 40 : 35);
 
           ctx.fillStyle = "#000000";
           ctx.font = `bold ${fsTitle}px ${CONDENSED_FONT}`;
-          const storeTitleClamped = clampReceiptText(
-            appState.settings.storeName || "TOKO NURUL",
-            24,
-          );
-          wrapLines(ctx, storeTitleClamped, innerW, 0.72).forEach((line) => {
+          const storeTitleFull = appState.settings.storeName || "TOKO NURUL";
+          wrapLines(ctx, storeTitleFull, innerW, 0.7).forEach((line) => {
             if (draw)
               drawTallCondensedText(
                 ctx,
@@ -5148,20 +5100,18 @@
                 logicalW / 2,
                 y,
                 "center",
-                1.32,
-                0.72,
+                1.35,
+                0.7,
               );
-            y += is80mm ? 36 : 32;
+            y += is80mm ? 44 : 40;
           });
 
           ctx.font = `bold ${fsSub}px ${CONDENSED_FONT}`;
           ctx.fillStyle = "#000000";
-          const subText = clampReceiptText(
+          const subText =
             appState.settings.storeSub ||
-              "Sembako Lengkap • Harga Grosir & Eceran",
-            46,
-          );
-          wrapLines(ctx, subText, innerW, 0.72).forEach((line) => {
+            "Sembako Lengkap • Harga Grosir & Eceran";
+          wrapLines(ctx, subText, innerW, 0.7).forEach((line) => {
             if (draw)
               drawTallCondensedText(
                 ctx,
@@ -5169,34 +5119,32 @@
                 logicalW / 2,
                 y,
                 "center",
-                1.25,
-                0.72,
+                1.28,
+                0.7,
               );
-            y += is80mm ? 24 : 22;
+            y += is80mm ? 31 : 28;
           });
 
           if (appState.settings.storeAddr) {
-            const addrClamped = clampReceiptText(
-              appState.settings.storeAddr,
-              46,
+            wrapLines(ctx, appState.settings.storeAddr, innerW, 0.7).forEach(
+              (line) => {
+                if (draw)
+                  drawTallCondensedText(
+                    ctx,
+                    line,
+                    logicalW / 2,
+                    y,
+                    "center",
+                    1.28,
+                    0.7,
+                  );
+                y += is80mm ? 31 : 28;
+              },
             );
-            wrapLines(ctx, addrClamped, innerW, 0.72).forEach((line) => {
-              if (draw)
-                drawTallCondensedText(
-                  ctx,
-                  line,
-                  logicalW / 2,
-                  y,
-                  "center",
-                  1.25,
-                  0.72,
-                );
-              y += is80mm ? 24 : 22;
-            });
           }
 
           function drawDashed() {
-            y += 6;
+            y += 8;
             if (draw) {
               ctx.save();
               ctx.strokeStyle = "#334155";
@@ -5208,7 +5156,7 @@
               ctx.stroke();
               ctx.restore();
             }
-            y += is80mm ? 28 : 26;
+            y += is80mm ? 35 : 32;
           }
 
           drawDashed();
@@ -5230,7 +5178,7 @@
               "right",
             );
           }
-          y += is80mm ? 28 : 26;
+          y += is80mm ? 38 : 34;
 
           ctx.font = `bold ${fsMeta}px ${CONDENSED_FONT}`;
           if (draw) {
@@ -5243,7 +5191,7 @@
               "right",
             );
           }
-          y += tx.buyerName ? (is80mm ? 28 : 26) : 14;
+          y += tx.buyerName ? (is80mm ? 38 : 34) : 18;
 
           if (tx.buyerName) {
             ctx.font = `bold ${fsMeta}px ${CONDENSED_FONT}`;
@@ -5251,25 +5199,26 @@
               drawTallCondensedText(ctx, "Pembeli:", padX, y, "left");
               drawTallCondensedText(
                 ctx,
-                clampReceiptText(tx.buyerName, maxName),
+                tx.buyerName,
                 logicalW - padX,
                 y,
                 "right",
               );
             }
-            y += 14;
+            y += 18;
           }
 
           drawDashed();
 
-          // Items List (Tinggi & Ramping persis struk minimarket)
+          // Items List (Nama produk tanpa batasan panjang, otomatis wrap jika panjang)
           tx.items.forEach((it, idx) => {
             ctx.font = `bold ${fsItemName}px ${CONDENSED_FONT}`;
             ctx.fillStyle = "#000000";
-            const itemNameClamped = clampReceiptText(it.name, maxName);
-            if (draw)
-              drawTallCondensedText(ctx, itemNameClamped, padX, y, "left");
-            y += is80mm ? 28 : 26;
+            const nameLines = wrapLines(ctx, it.name, innerW, CONDENSE_X);
+            nameLines.forEach((nLine) => {
+              if (draw) drawTallCondensedText(ctx, nLine, padX, y, "left");
+              y += is80mm ? 38 : 34;
+            });
 
             const unitClamped = clampReceiptText(
               String(it.unit || "").toUpperCase(),
@@ -5289,7 +5238,7 @@
                 "right",
               );
             }
-            y += is80mm ? 27 : 25;
+            y += is80mm ? 37 : 33;
 
             const itemDisc = Math.max(0, Math.round(Number(it.discount) || 0));
             if (itemDisc > 0) {
@@ -5305,7 +5254,7 @@
                   "right",
                 );
               }
-              y += is80mm ? 26 : 24;
+              y += is80mm ? 36 : 32;
             }
 
             if (idx < tx.items.length - 1) {
@@ -5313,11 +5262,11 @@
                 ctx.strokeStyle = "#cbd5e1";
                 ctx.lineWidth = 1.2;
                 ctx.beginPath();
-                ctx.moveTo(padX, y - 8);
-                ctx.lineTo(logicalW - padX, y - 8);
+                ctx.moveTo(padX, y - 10);
+                ctx.lineTo(logicalW - padX, y - 10);
                 ctx.stroke();
               }
-              y += is80mm ? 15 : 13;
+              y += is80mm ? 20 : 18;
             }
           });
 
@@ -5337,7 +5286,7 @@
                 "right",
               );
             }
-            y += is80mm ? 28 : 26;
+            y += is80mm ? 38 : 34;
           }
 
           ctx.font = `bold ${fsPay}px ${CONDENSED_FONT}`;
@@ -5355,7 +5304,7 @@
               "right",
             );
           }
-          y += is80mm ? 31 : 28;
+          y += is80mm ? 40 : 36;
 
           // TOTAL Row
           ctx.font = `bold ${fsTotal}px ${CONDENSED_FONT}`;
@@ -5370,7 +5319,7 @@
               "right",
             );
           }
-          y += is80mm ? 33 : 30;
+          y += is80mm ? 42 : 38;
 
           // Payment Breakdown
           if (tx.paymentMethod === "Campuran") {
@@ -5386,7 +5335,7 @@
                 "right",
               );
             }
-            y += is80mm ? 28 : 26;
+            y += is80mm ? 38 : 34;
             if (draw) {
               ctx.font = `bold ${fsPay}px ${CONDENSED_FONT}`;
               ctx.fillStyle = "#000000";
@@ -5399,7 +5348,7 @@
                 "right",
               );
             }
-            y += is80mm ? 28 : 26;
+            y += is80mm ? 38 : 34;
           } else {
             const methodLabel =
               tx.paymentMethod === "QRIS" ? "QRIS / BAYAR" : "TUNAI / BAYAR";
@@ -5415,7 +5364,7 @@
                 "right",
               );
             }
-            y += is80mm ? 28 : 26;
+            y += is80mm ? 38 : 34;
           }
 
           // Kurang Bayar / Kembalian Row
@@ -5438,10 +5387,10 @@
               "right",
             );
           }
-          y += 18;
+          y += 22;
 
           // Rounded Status Pill Box
-          const boxH = is80mm ? 42 : 38;
+          const boxH = is80mm ? 46 : 42;
           if (draw) {
             ctx.save();
             ctx.fillStyle = isShortage ? "#fff1f2" : "#ecfdf5";
@@ -5464,21 +5413,20 @@
               ctx,
               statusMsg,
               logicalW / 2,
-              y + boxH / 2 + 7,
+              y + boxH / 2 + 8,
               "center",
-              1.32,
-              0.66,
+              1.35,
+              0.64,
             );
             ctx.restore();
           }
-          y += boxH + 10;
+          y += boxH + 14;
 
           drawDashed();
 
           // Footer + Space kosong yang cukup di bawah Terima Kasih
-          const storeFooterName = clampReceiptText(
-            toTitleCaseStore(appState.settings.storeName || "Toko Nurul"),
-            24,
+          const storeFooterName = toTitleCaseStore(
+            appState.settings.storeName || "Toko Nurul",
           );
           if (draw) {
             ctx.font = `bold ${fsFooter}px ${CONDENSED_FONT}`;
@@ -5489,20 +5437,20 @@
               logicalW / 2,
               y,
               "center",
-              1.32,
-              0.68,
+              1.35,
+              0.66,
             );
             drawTallCondensedText(
               ctx,
               `di ${storeFooterName}`,
               logicalW / 2,
-              y + 27,
+              y + 35,
               "center",
-              1.32,
-              0.68,
+              1.35,
+              0.66,
             );
           }
-          y += 105;
+          y += 115;
 
           return y;
         }
@@ -5557,7 +5505,6 @@
       }
 
       function buildReceiptWhatsAppText(tx) {
-        const maxName = getMaxNameLen();
         const maxUnit = getMaxUnitLen();
         const totals = getTxTotalsNormalized(tx);
 
@@ -5573,20 +5520,17 @@
           `Tanggal   : ${formatReceiptDateTime(tx.dateStr, tx.timeStr)}`,
         );
         if (tx.buyerName) {
-          lines.push(
-            `Pembeli   : *${clampReceiptText(tx.buyerName, maxName)}*`,
-          );
+          lines.push(`Pembeli   : *${tx.buyerName}*`);
         }
         lines.push("--------------------------------");
 
         tx.items.forEach((it) => {
-          const safeName = clampReceiptText(it.name, maxName);
           const safeUnit = clampReceiptText(
             String(it.unit || "").toUpperCase(),
             maxUnit,
           );
           const itemDisc = Math.max(0, Math.round(Number(it.discount) || 0));
-          lines.push(`• *${safeName}*`);
+          lines.push(`• *${it.name}*`);
           lines.push(
             `  ${it.qty} ${safeUnit} x ${formatRupiah(it.unitPrice)} = *${formatRupiah(it.subtotal)}*`,
           );
@@ -5682,7 +5626,7 @@
       }
 
       /* =====================================================================
-8. PRODUCT MANAGEMENT (UNLIMITED MULTI-BARCODE PER PRODUCT + MAX TEXT LENGTH)
+8. PRODUCT MANAGEMENT (UNLIMITED MULTI-BARCODE PER PRODUCT, NO NAME MAX LIMIT)
     ===================================================================== */
       function renderProductBarcodeRows(barcodesArray = [""]) {
         const listEl = document.getElementById("prodBarcodesList");
@@ -5951,13 +5895,8 @@
 
       function saveProduct(e) {
         e.preventDefault();
-        const maxName = getMaxNameLen();
         const editId = document.getElementById("editProductId").value;
-        const name = document
-          .getElementById("prodName")
-          .value.trim()
-          .slice(0, maxName)
-          .trim();
+        const name = document.getElementById("prodName").value.trim();
         const barcodes = Array.from(
           new Set(
             getFormBarcodeValues()
@@ -6343,7 +6282,7 @@
       }
 
       /* =====================================================================
-11. SETTINGS, DYNAMIC CATEGORY/UNIT CRUD (MAX CHAR LIMITS) & JSON BACKUP
+11. SETTINGS, DYNAMIC CATEGORY/UNIT CRUD (MAX CHAR ONLY FOR CAT & UNIT) & JSON BACKUP
     ===================================================================== */
       function renderSettingsTab() {
         document.getElementById("setStoreName").value =
@@ -6354,7 +6293,6 @@
           appState.settings.storeAddr || "";
         document.getElementById("setPrinterWidth").value =
           appState.settings.printerWidth || "58mm";
-        document.getElementById("setMaxNameLen").value = getMaxNameLen();
         document.getElementById("setMaxCatLen").value = getMaxCatLen();
         document.getElementById("setMaxUnitLen").value = getMaxUnitLen();
         syncMaxLengthAttributes();
@@ -6375,10 +6313,6 @@
         appState.settings.printerWidth =
           document.getElementById("setPrinterWidth").value;
 
-        const maxNameVal = parseInt(
-          document.getElementById("setMaxNameLen").value,
-          10,
-        );
         const maxCatVal = parseInt(
           document.getElementById("setMaxCatLen").value,
           10,
@@ -6388,9 +6322,6 @@
           10,
         );
 
-        if (!isNaN(maxNameVal) && maxNameVal >= 10 && maxNameVal <= 30) {
-          appState.settings.maxNameLen = maxNameVal;
-        }
         if (!isNaN(maxCatVal) && maxCatVal >= 8 && maxCatVal <= 25) {
           appState.settings.maxCatLen = maxCatVal;
         }
