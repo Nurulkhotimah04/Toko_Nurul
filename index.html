@@ -491,6 +491,62 @@
         font-weight: 700;
       }
 
+      /* SHOPEE-STYLE UNIT VARIANT SELECTOR MODAL */
+      .unit-variant-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+        gap: 8px;
+        margin-top: 6px;
+      }
+
+      .unit-variant-btn {
+        border: 2px solid #cbd5e1;
+        background: #fff;
+        border-radius: 11px;
+        padding: 10px 10px;
+        text-align: left;
+        cursor: pointer;
+        transition: all 0.14s ease;
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+      }
+
+      .unit-variant-btn:hover {
+        border-color: #8b5cf6;
+        background: #faf5ff;
+      }
+
+      .unit-variant-btn.active {
+        border-color: #7c3aed;
+        background: linear-gradient(135deg, #f3e8ff, #fce7f3);
+        box-shadow: 0 3px 10px rgba(124, 58, 237, 0.18);
+      }
+
+      .unit-variant-name {
+        font-weight: 800;
+        font-size: 0.92rem;
+        color: var(--text);
+        text-transform: uppercase;
+      }
+
+      .unit-variant-price {
+        font-weight: 800;
+        font-size: 0.84rem;
+        color: #059669;
+      }
+
+      .unit-variant-tier {
+        font-size: 0.68rem;
+        font-weight: 700;
+        color: #b45309;
+        background: #fef3c7;
+        padding: 1px 5px;
+        border-radius: 5px;
+        display: inline-block;
+        margin-top: 2px;
+      }
+
       /* CART PANEL - GUARANTEED NO OVERFLOW / CLIPPING + MOBILE DRAWER */
       .cart-panel {
         position: sticky;
@@ -1206,7 +1262,7 @@
         border-color: #34d399;
       }
 
-      /* MODERN GROCERY RECEIPT STYLING (TALL CONDENSED THERMAL FONT & EXTRA LARGE LEGIBLE SIZE) */
+      /* MODERN GROCERY RECEIPT STYLING (COMPACT LINE SPACING & LARGE LEGIBLE FONT) */
       .receipt-size-bar {
         background: #f5f3ff;
         border: 1.5px solid #ddd6fe;
@@ -1242,13 +1298,13 @@
         color: #000000;
         border: 1px solid #cbd5e1;
         border-radius: 10px;
-        padding: 12px 10px 44px;
+        padding: 10px 10px 42px;
         font-family:
           "Arial Narrow", "Roboto Condensed", "Bahnschrift Condensed",
           "sans-serif-condensed", sans-serif;
         font-size: 18.5px;
         font-weight: 700;
-        line-height: 1.54;
+        line-height: 1.24;
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
         max-width: 330px;
         margin: 0 auto;
@@ -1267,12 +1323,12 @@
         white-space: nowrap;
       }
 
-      /* Ukuran 58mm: font lebih besar & jelas */
+      /* Ukuran 58mm: font lebih besar & jelas dengan jarak baris rapat */
       .receipt-paper.w-58mm {
         width: 248px;
-        padding: 12px 8px 46px;
+        padding: 10px 8px 44px;
         font-size: 18.5px;
-        line-height: 1.45;
+        line-height: 1.22;
         border-radius: 10px;
       }
 
@@ -1286,12 +1342,12 @@
       }
 
       .receipt-paper.w-58mm .receipt-divider {
-        margin: 8px 0;
+        margin: 5px 0;
       }
 
       .receipt-paper.w-58mm .receipt-item-block {
-        padding-bottom: 8px;
-        margin-bottom: 8px;
+        padding-bottom: 5px;
+        margin-bottom: 5px;
       }
 
       .receipt-paper.w-58mm .receipt-total-row {
@@ -1299,8 +1355,8 @@
       }
 
       .receipt-paper.w-58mm .receipt-status-box {
-        margin-top: 8px;
-        padding: 6px 5px;
+        margin-top: 6px;
+        padding: 5px 5px;
         border-radius: 9px;
         font-size: 0.92em;
       }
@@ -1308,9 +1364,9 @@
       /* Ukuran 80mm: area cetak efektif 72mm */
       .receipt-paper.w-80mm {
         width: 356px;
-        padding: 20px 14px 52px;
+        padding: 16px 14px 48px;
         font-size: 20.5px;
-        line-height: 1.5;
+        line-height: 1.26;
       }
 
       .receipt-center {
@@ -1322,20 +1378,20 @@
         font-size: 1.5em;
         letter-spacing: 0.3px;
         color: #000000;
-        margin-top: 5px;
+        margin-top: 3px;
         word-break: break-word;
       }
 
       .receipt-store-sub {
         font-size: 0.94em;
         color: #1e293b;
-        margin-top: 3px;
+        margin-top: 2px;
         word-break: break-word;
       }
 
       .receipt-divider {
         border-top: 1.5px dashed #64748b;
-        margin: 10px 0;
+        margin: 6px 0;
       }
 
       .receipt-row {
@@ -1362,21 +1418,21 @@
       }
 
       .receipt-item-block {
-        padding-bottom: 10px;
-        margin-bottom: 10px;
+        padding-bottom: 6px;
+        margin-bottom: 6px;
         border-bottom: 1px solid #cbd5e1;
       }
 
       .receipt-item-block:last-child {
         border-bottom: none;
         margin-bottom: 0;
-        padding-bottom: 2px;
+        padding-bottom: 1px;
       }
 
       .receipt-item-name {
         font-weight: 800;
         color: #000000;
-        margin-bottom: 4px;
+        margin-bottom: 2px;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: clip;
@@ -1401,31 +1457,31 @@
       .receipt-item-disc-row {
         color: #be123c;
         font-weight: 800;
-        margin-top: 4px;
+        margin-top: 2px;
       }
 
       .receipt-total-row {
         font-weight: 800;
         font-size: 1.32em;
         color: #000000;
-        margin-bottom: 6px;
+        margin-bottom: 3px;
       }
 
       .receipt-shortage-row {
         font-weight: 800;
         color: #be123c;
-        margin-top: 4px;
+        margin-top: 2px;
       }
 
       .receipt-change-row {
         font-weight: 800;
         color: #047857;
-        margin-top: 4px;
+        margin-top: 2px;
       }
 
       .receipt-status-box {
-        margin-top: 11px;
-        padding: 7px 8px;
+        margin-top: 7px;
+        padding: 5px 8px;
         border-radius: 10px;
         text-align: center;
         font-weight: 800;
@@ -1537,14 +1593,14 @@
           max-width: 100% !important;
           padding: 2mm 1.5mm 14mm !important;
           font-size: 14pt !important;
-          line-height: 1.44 !important;
+          line-height: 1.22 !important;
         }
         #printableReceipt.w-80mm {
           width: 72mm !important;
           max-width: 100% !important;
           padding: 3mm 2.5mm 16mm !important;
           font-size: 15.8pt !important;
-          line-height: 1.48 !important;
+          line-height: 1.26 !important;
         }
       }
     </style>
@@ -1837,6 +1893,7 @@
                 id="buyerNameInput"
                 class="buyer-name-input"
                 placeholder="👤 Nama Pembeli (opsional, tercetak di struk)..."
+                oninput="saveCartState()"
               />
 
               <div class="payment-methods">
@@ -2408,6 +2465,144 @@
       </section>
     </main>
 
+    <!-- ================= MODAL: PILIH SATUAN ALA SHOPEE SEBELUM MASUK KERANJANG ================= -->
+    <div id="unitSelectorModal" class="modal-backdrop" style="z-index: 115">
+      <div class="modal-box" style="max-width: 440px">
+        <div class="modal-header">
+          <h3 style="font-size: 1.02rem; color: #6d28d9">
+            🛍️ Pilih Satuan Barang
+          </h3>
+          <button
+            type="button"
+            class="btn btn-outline btn-sm"
+            onclick="closeModal('unitSelectorModal')"
+          >
+            ✕ Tutup
+          </button>
+        </div>
+
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #faf5ff;
+            border: 1.5px solid #e9d5ff;
+            padding: 10px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+          "
+        >
+          <div
+            id="unitSelVisual"
+            style="
+              width: 58px;
+              height: 58px;
+              border-radius: 10px;
+              background: #fff;
+              border: 1px solid #ddd6fe;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              overflow: hidden;
+              flex-shrink: 0;
+            "
+          ></div>
+          <div style="min-width: 0; flex: 1">
+            <div
+              id="unitSelProdName"
+              style="
+                font-weight: 800;
+                font-size: 0.98rem;
+                color: var(--text);
+                line-height: 1.25;
+              "
+            ></div>
+            <div
+              id="unitSelSelectedPrice"
+              style="
+                font-weight: 800;
+                font-size: 0.95rem;
+                color: #059669;
+                margin-top: 3px;
+              "
+            ></div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label style="color: #5b21b6">Pilih Model / Satuan Kemasan:</label>
+          <div id="unitSelOptionsGrid" class="unit-variant-grid"></div>
+        </div>
+
+        <div class="form-group">
+          <label>Jumlah Beli:</label>
+          <div style="display: flex; align-items: center; gap: 10px">
+            <div class="qty-box">
+              <button type="button" onclick="adjustUnitSelectorQty(-1)">
+                −
+              </button>
+              <input
+                type="number"
+                id="unitSelQtyInput"
+                step="any"
+                min="0.01"
+                value="1"
+              />
+              <button type="button" onclick="adjustUnitSelectorQty(1)">
+                +
+              </button>
+            </div>
+            <div
+              id="unitSelGramShortcuts"
+              class="gram-shortcuts"
+              style="display: none"
+            >
+              <button
+                type="button"
+                class="gram-btn"
+                onclick="setUnitSelectorExactQty(0.25)"
+              >
+                250g
+              </button>
+              <button
+                type="button"
+                class="gram-btn"
+                onclick="setUnitSelectorExactQty(0.5)"
+              >
+                500g
+              </button>
+              <button
+                type="button"
+                class="gram-btn"
+                onclick="setUnitSelectorExactQty(1)"
+              >
+                1kg
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 8px; margin-top: 14px">
+          <button
+            type="button"
+            class="btn btn-primary"
+            style="flex: 1; padding: 10px"
+            onclick="confirmUnitSelection()"
+          >
+            🛒 Masukkan ke Keranjang
+          </button>
+          <button
+            type="button"
+            class="btn btn-outline"
+            onclick="closeModal('unitSelectorModal')"
+          >
+            Batal
+          </button>
+        </div>
+      </div>
+    </div>
+
     <!-- ================= MODAL: TAMBAH / EDIT PRODUK (MULTI BARCODE + TAMBAH BARCODE) ================= -->
     <div id="productFormModal" class="modal-backdrop" style="z-index: 105">
       <div class="modal-box">
@@ -2663,15 +2858,103 @@
               80mm (Besar)
             </button>
           </div>
-          <button
-            type="button"
-            class="btn btn-secondary btn-sm"
-            onclick="toggleReceiptPriceEditor()"
+          <div
+            style="
+              display: flex;
+              align-items: center;
+              gap: 6px;
+              flex-wrap: wrap;
+            "
           >
-            ✏️ Ubah Harga / Disc / Pembeli
-          </button>
+            <button
+              type="button"
+              class="btn btn-primary btn-sm"
+              onclick="toggleReceiptAddProductBox()"
+            >
+              ➕ Tambah Barang ke Struk
+            </button>
+            <button
+              type="button"
+              class="btn btn-secondary btn-sm"
+              onclick="toggleReceiptPriceEditor()"
+            >
+              ✏️ Ubah Harga / Disc / Pembeli
+            </button>
+          </div>
           <div id="receiptSizeHintText" class="receipt-size-hint">
             Aktif: 58mm • Font besar tinggi-ramping jelas
+          </div>
+        </div>
+
+        <!-- PANEL TAMBAH BARANG TERDAFTAR LANGSUNG DI PRATINJAU STRUK -->
+        <div
+          id="receiptAddProductBox"
+          style="
+            display: none;
+            background: #f5f3ff;
+            border: 1.5px solid #c4b5fd;
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 8px;
+          "
+        >
+          <div
+            style="
+              font-size: 0.8rem;
+              font-weight: 800;
+              color: #5b21b6;
+              margin-bottom: 6px;
+            "
+          >
+            ➕ Tambah Barang (Data Tersimpan) ke Struk Ini:
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <input
+              type="text"
+              id="rcpAddProdSearch"
+              class="input-control"
+              style="padding: 6px 9px; font-size: 0.82rem"
+              placeholder="🔍 Ketik nama / barcode barang untuk memfilter..."
+              oninput="populateReceiptAddProductSelect()"
+            />
+            <select
+              id="rcpAddProdSelect"
+              class="input-control"
+              style="padding: 6px 9px; font-size: 0.84rem; font-weight: 700"
+              onchange="onReceiptAddProductChanged()"
+            ></select>
+            <div
+              style="
+                display: grid;
+                grid-template-columns: 1fr 95px auto;
+                gap: 6px;
+                align-items: center;
+              "
+            >
+              <select
+                id="rcpAddUnitSelect"
+                class="input-control"
+                style="padding: 6px 8px; font-size: 0.84rem; font-weight: 700"
+              ></select>
+              <input
+                type="number"
+                id="rcpAddQtyInput"
+                class="input-control"
+                step="any"
+                min="0.01"
+                value="1"
+                style="padding: 6px 8px; font-size: 0.84rem; font-weight: 800"
+                placeholder="Qty"
+              />
+              <button
+                type="button"
+                class="btn btn-success btn-sm"
+                style="padding: 8px 12px"
+                onclick="addRegisteredProductToActiveReceipt()"
+              >
+                + Masukkan
+              </button>
+            </div>
           </div>
         </div>
 
@@ -2873,6 +3156,7 @@
 1. DATA & STATE INITIALIZATION
     ===================================================================== */
       const STORAGE_KEY = "toko_nurul_pos_complete_v1";
+      const CART_STORAGE_KEY = "toko_nurul_active_cart_v1";
 
       const CATEGORY_PALETTES = [
         {
@@ -3046,6 +3330,10 @@
       let lastCameraScannedTime = 0;
       let currentScanTarget = "pos"; // 'pos' | 'product_row:<idx>'
       let cachedBtCharacteristic = null;
+      let unitSelectorContext = {
+        productId: null,
+        selectedUnit: "",
+      };
 
       function normalizeProductBarcodes(p) {
         const rawList = Array.isArray(p.barcodes)
@@ -3118,6 +3406,56 @@
             "Penyimpanan browser penuh! Silakan unduh Backup JSON dan hapus foto produk yang terlalu besar.",
           );
         }
+      }
+
+      function saveCartState() {
+        try {
+          const extraDiscEl = document.getElementById("cartExtraDiscInput");
+          const buyerEl = document.getElementById("buyerNameInput");
+          const cashEl = document.getElementById("payCashInput");
+          const qrisEl = document.getElementById("payQrisInput");
+          const payload = {
+            items: cart,
+            extraDiscount: extraDiscEl ? Number(extraDiscEl.value) || 0 : 0,
+            buyerName: buyerEl ? buyerEl.value || "" : "",
+            paymentMethod: currentPaymentMethod,
+            cashPaid: cashEl ? Number(cashEl.value) || 0 : 0,
+            qrisPaid: qrisEl ? Number(qrisEl.value) || 0 : 0,
+          };
+          localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(payload));
+        } catch (err) {}
+      }
+
+      function loadCartState() {
+        try {
+          const raw = localStorage.getItem(CART_STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== "object") return;
+
+          if (Array.isArray(parsed.items)) {
+            cart = parsed.items;
+          }
+          const extraDiscEl = document.getElementById("cartExtraDiscInput");
+          if (extraDiscEl && typeof parsed.extraDiscount === "number") {
+            extraDiscEl.value = parsed.extraDiscount;
+          }
+          const buyerEl = document.getElementById("buyerNameInput");
+          if (buyerEl && typeof parsed.buyerName === "string") {
+            buyerEl.value = parsed.buyerName;
+          }
+          if (parsed.paymentMethod) {
+            setPaymentMethod(parsed.paymentMethod);
+          }
+          const cashEl = document.getElementById("payCashInput");
+          if (cashEl && typeof parsed.cashPaid === "number") {
+            cashEl.value = parsed.cashPaid;
+          }
+          const qrisEl = document.getElementById("payQrisInput");
+          if (qrisEl && typeof parsed.qrisPaid === "number") {
+            qrisEl.value = parsed.qrisPaid;
+          }
+        } catch (err) {}
       }
 
       /* =====================================================================
@@ -3360,7 +3698,7 @@
       }
 
       /* =====================================================================
-4. POS CATALOG (1 TOMBOL KATEGORI) & MULTI-BARCODE SCANNING
+4. POS CATALOG (1 TOMBOL KATEGORI), SHOPEE-STYLE UNIT PICKER & MULTI-BARCODE SCANNING
     ===================================================================== */
       function renderPosCategories() {
         const btn = document.getElementById("catDropdownBtn");
@@ -3403,6 +3741,35 @@
         renderPosProducts();
       }
 
+      function getProductConfiguredUnits(prod) {
+        if (!prod) return [];
+        const cat = getCategoryById(prod.categoryId);
+        const entries = Object.entries(prod.unitPrices || {}).filter(
+          ([_, pr]) => Number(pr) > 0,
+        );
+        if (entries.length) {
+          return entries.map(([uName, price]) => {
+            const unitMeta = cat.units.find((u) => u.name === uName) || {
+              name: uName,
+              isWeight: uName.toLowerCase() === "kg",
+            };
+            return {
+              name: uName,
+              price: Number(price),
+              isWeight: Boolean(unitMeta.isWeight),
+            };
+          });
+        }
+        const fallbackUnit = cat.units[0] || { name: "pcs", isWeight: false };
+        return [
+          {
+            name: fallbackUnit.name,
+            price: 0,
+            isWeight: Boolean(fallbackUnit.isWeight),
+          },
+        ];
+      }
+
       function renderPosProducts() {
         const grid = document.getElementById("posProductGrid");
         const keyword = (document.getElementById("posSearchInput").value || "")
@@ -3430,13 +3797,16 @@
           .map((p) => {
             const cat = getCategoryById(p.categoryId);
             const palette = getCategoryPalette(p.categoryId);
-            const unitEntries = Object.entries(p.unitPrices || {}).filter(
-              ([_, price]) => Number(price) > 0,
-            );
-            const firstUnit = unitEntries[0] || ["pcs", 0];
+            const unitList = getProductConfiguredUnits(p);
+            const firstUnit = unitList[0] || { name: "pcs", price: 0 };
             const visualHtml = p.customImage
               ? `<img src="${escapeHtml(p.customImage)}" alt="${escapeHtml(p.name)}" />`
               : getProductSvg(p.svgType);
+
+            const multiUnitHint =
+              unitList.length > 1
+                ? `<div style="font-size:0.68rem;font-weight:800;color:#7c3aed;">Pilihan: ${unitList.map((u) => escapeHtml(u.name)).join(" / ")}</div>`
+                : "";
 
             const tierHtml =
               p.tier && p.tier.minQty && p.tier.price
@@ -3444,16 +3814,136 @@
                 : "";
 
             return `
-          <div class="product-card" style="--card-accent:${palette.gradient};" onclick="addProductToCart('${escapeHtml(p.id)}')">
+          <div class="product-card" style="--card-accent:${palette.gradient};" onclick="handlePosProductClick('${escapeHtml(p.id)}')">
             <div class="product-thumb">${visualHtml}</div>
             <span class="product-cat-badge" style="background:${palette.bg};color:${palette.color};">${escapeHtml(cat.name)}</span>
             <div class="product-name">${escapeHtml(p.name)}</div>
-            <div class="product-price-info">${formatRupiah(firstUnit[1])} / ${escapeHtml(firstUnit[0])}</div>
+            ${multiUnitHint}
+            <div class="product-price-info">${formatRupiah(firstUnit.price)} / ${escapeHtml(firstUnit.name)}</div>
             ${tierHtml}
           </div>
         `;
           })
           .join("");
+      }
+
+      /* SHOPEE-STYLE UNIT SELECTION MODAL BEFORE ADDING TO CART */
+      function handlePosProductClick(productId) {
+        const prod = appState.products.find((p) => p.id === productId);
+        if (!prod) return;
+        const unitList = getProductConfiguredUnits(prod);
+        if (unitList.length <= 1) {
+          addProductToCart(prod.id, unitList[0]?.name || "pcs", 1);
+          return;
+        }
+        openUnitSelectorModal(prod.id);
+      }
+
+      function openUnitSelectorModal(productId) {
+        const prod = appState.products.find((p) => p.id === productId);
+        if (!prod) return;
+
+        const unitList = getProductConfiguredUnits(prod);
+        unitSelectorContext.productId = prod.id;
+        unitSelectorContext.selectedUnit = unitList[0] ? unitList[0].name : "";
+
+        const visualBox = document.getElementById("unitSelVisual");
+        visualBox.innerHTML = prod.customImage
+          ? `<img src="${escapeHtml(prod.customImage)}" style="width:100%;height:100%;object-fit:cover;" />`
+          : getProductSvg(prod.svgType);
+
+        document.getElementById("unitSelProdName").textContent = prod.name;
+        document.getElementById("unitSelQtyInput").value = 1;
+
+        renderUnitSelectorOptions();
+        document.getElementById("unitSelectorModal").classList.add("open");
+      }
+
+      function renderUnitSelectorOptions() {
+        const prod = appState.products.find(
+          (p) => p.id === unitSelectorContext.productId,
+        );
+        if (!prod) return;
+
+        const unitList = getProductConfiguredUnits(prod);
+        const grid = document.getElementById("unitSelOptionsGrid");
+        const priceLabel = document.getElementById("unitSelSelectedPrice");
+        const gramRow = document.getElementById("unitSelGramShortcuts");
+
+        grid.innerHTML = unitList
+          .map((u) => {
+            const isActive = u.name === unitSelectorContext.selectedUnit;
+            const hasTier =
+              prod.tier &&
+              prod.tier.unit === u.name &&
+              prod.tier.minQty &&
+              prod.tier.price;
+            const tierBadge = hasTier
+              ? `<span class="unit-variant-tier">Grosir ≥${prod.tier.minQty}: ${formatRupiah(prod.tier.price)}</span>`
+              : "";
+            return `
+              <button type="button" class="unit-variant-btn ${isActive ? "active" : ""}" onclick="selectUnitVariant('${escapeHtml(u.name)}')">
+                <span class="unit-variant-name">${escapeHtml(u.name)}</span>
+                <span class="unit-variant-price">${formatRupiah(u.price)}</span>
+                ${tierBadge}
+              </button>
+            `;
+          })
+          .join("");
+
+        const selectedObj =
+          unitList.find((u) => u.name === unitSelectorContext.selectedUnit) ||
+          unitList[0];
+        if (selectedObj) {
+          priceLabel.textContent = `${formatRupiah(selectedObj.price)} / ${selectedObj.name}`;
+          gramRow.style.display = selectedObj.isWeight ? "flex" : "none";
+        }
+      }
+
+      function selectUnitVariant(unitName) {
+        unitSelectorContext.selectedUnit = unitName;
+        renderUnitSelectorOptions();
+      }
+
+      function adjustUnitSelectorQty(delta) {
+        const prod = appState.products.find(
+          (p) => p.id === unitSelectorContext.productId,
+        );
+        const unitList = prod ? getProductConfiguredUnits(prod) : [];
+        const selectedObj = unitList.find(
+          (u) => u.name === unitSelectorContext.selectedUnit,
+        );
+        const step = selectedObj && selectedObj.isWeight ? 0.25 : 1;
+
+        const inp = document.getElementById("unitSelQtyInput");
+        const cur = parseFloat(inp.value) || 1;
+        const next = Math.max(step, Number((cur + delta * step).toFixed(3)));
+        inp.value = next;
+      }
+
+      function setUnitSelectorExactQty(val) {
+        const inp = document.getElementById("unitSelQtyInput");
+        if (inp) inp.value = val;
+      }
+
+      function confirmUnitSelection() {
+        const prod = appState.products.find(
+          (p) => p.id === unitSelectorContext.productId,
+        );
+        if (!prod) return;
+
+        const qtyVal = parseFloat(
+          document.getElementById("unitSelQtyInput").value,
+        );
+        const validQty =
+          isNaN(qtyVal) || qtyVal <= 0 ? 1 : Number(qtyVal.toFixed(3));
+        const chosenUnit = unitSelectorContext.selectedUnit;
+
+        addProductToCart(prod.id, chosenUnit, validQty);
+        closeModal("unitSelectorModal");
+        showToast(
+          `✅ ${prod.name} (${validQty} ${chosenUnit}) masuk keranjang`,
+        );
       }
 
       function findProductByBarcode(cleanCode) {
@@ -3760,9 +4250,13 @@
       }
 
       /* =====================================================================
-5. CART MANAGEMENT (DYNAMIC UNITS, GRAM FRACTIONS, TIERED PRICING, DISCOUNTS)
+5. CART MANAGEMENT (PERSISTENT STORAGE, DYNAMIC UNITS, GRAM FRACTIONS, TIERED PRICING, DISCOUNTS)
     ===================================================================== */
-      function addProductToCart(productId) {
+      function addProductToCart(
+        productId,
+        preferredUnit = null,
+        initialQty = 1,
+      ) {
         const prod = appState.products.find((p) => p.id === productId);
         if (!prod) return;
 
@@ -3770,18 +4264,21 @@
         const configuredUnits = Object.entries(prod.unitPrices || {}).filter(
           ([_, pr]) => Number(pr) > 0,
         );
-        const defaultUnitName = configuredUnits.length
-          ? configuredUnits[0][0]
-          : cat.units[0]
-            ? cat.units[0].name
-            : "pcs";
+        const defaultUnitName =
+          preferredUnit ||
+          (configuredUnits.length
+            ? configuredUnits[0][0]
+            : cat.units[0]
+              ? cat.units[0].name
+              : "pcs");
         const unitObj = cat.units.find((u) => u.name === defaultUnitName) || {
           name: defaultUnitName,
           isWeight: defaultUnitName.toLowerCase() === "kg",
         };
-        const basePrice = configuredUnits.length
-          ? Number(configuredUnits[0][1])
-          : 0;
+        const basePrice = Number(
+          (prod.unitPrices && prod.unitPrices[defaultUnitName]) ||
+            (configuredUnits.length ? configuredUnits[0][1] : 0),
+        );
 
         const existing = cart.find(
           (item) =>
@@ -3790,7 +4287,7 @@
             !item.isCustomPrice,
         );
         if (existing) {
-          existing.qty = Number((existing.qty + 1).toFixed(3));
+          existing.qty = Number((existing.qty + initialQty).toFixed(3));
           recalcCartItemPrice(existing);
         } else {
           const newItem = {
@@ -3800,7 +4297,7 @@
             name: prod.name,
             unit: defaultUnitName,
             isWeight: Boolean(unitObj.isWeight),
-            qty: 1,
+            qty: Number(initialQty.toFixed(3)),
             unitPrice: basePrice,
             discount: 0,
             isCustomPrice: false,
@@ -3983,6 +4480,7 @@
         if (!cart.length) {
           container.innerHTML = `<div style="text-align:center;padding:28px 12px;color:var(--muted);font-size:0.86rem;">Keranjang masih kosong.<br/>Klik barang di samping atau scan barcode.</div>`;
           updateGrandTotalAndPayment();
+          saveCartState();
           return;
         }
 
@@ -4074,6 +4572,7 @@
         }
 
         updateGrandTotalAndPayment();
+        saveCartState();
       }
 
       /* =====================================================================
@@ -4159,6 +4658,7 @@
           document.getElementById("payQrisInput").value = grandTotal;
         }
         recalcPayment();
+        saveCartState();
       }
 
       function recalcPayment() {
@@ -4184,9 +4684,10 @@
           val.textContent = formatRupiah(diff);
         } else {
           box.className = "balance-box shortage";
-          label.textContent = "Kurang Bayar (Bon)";
+          label.textContent = "Kurang";
           val.textContent = formatRupiah(Math.abs(diff));
         }
+        saveCartState();
       }
 
       function completeCheckout() {
@@ -4262,7 +4763,7 @@
       }
 
       /* =====================================================================
-7. RECEIPT MODAL, LARGE TALL CONDENSED FONT, DISC LINES, BLUETOOTH RASTER, PNG & WA
+7. RECEIPT MODAL, ADD REGISTERED PRODUCT TO RECEIPT, COMPACT SPACING, BLUETOOTH RASTER, PNG & WA
     ===================================================================== */
       function getTxTotalsNormalized(tx) {
         const items = tx.items || [];
@@ -4334,6 +4835,7 @@
       function openReceiptModal(txId) {
         activeReceiptTxId = txId;
         document.getElementById("receiptPriceEditorBox").style.display = "none";
+        document.getElementById("receiptAddProductBox").style.display = "none";
         document.getElementById("waCustomerPhoneInput").value = "";
         syncReceiptSizeButtons();
         renderReceiptPreview();
@@ -4347,6 +4849,175 @@
         renderReceiptPreview();
         showToast(
           `📏 Ukuran struk diubah ke ${appState.settings.printerWidth}`,
+        );
+      }
+
+      /* FITUR TAMBAH BARANG (YANG SUDAH ADA DATANYA) SAAT AKAN CETAK STRUK */
+      function toggleReceiptAddProductBox() {
+        const box = document.getElementById("receiptAddProductBox");
+        if (!box) return;
+        if (box.style.display === "none") {
+          box.style.display = "block";
+          document.getElementById("rcpAddProdSearch").value = "";
+          document.getElementById("rcpAddQtyInput").value = 1;
+          populateReceiptAddProductSelect();
+        } else {
+          box.style.display = "none";
+        }
+      }
+
+      function populateReceiptAddProductSelect() {
+        const sel = document.getElementById("rcpAddProdSelect");
+        if (!sel) return;
+        const kw = (document.getElementById("rcpAddProdSearch").value || "")
+          .trim()
+          .toLowerCase();
+
+        const filtered = appState.products.filter((p) => {
+          const allCodes = getProductAllBarcodes(p);
+          return (
+            !kw ||
+            p.name.toLowerCase().includes(kw) ||
+            allCodes.some((c) => c.toLowerCase().includes(kw))
+          );
+        });
+
+        if (!filtered.length) {
+          sel.innerHTML = `<option value="">-- Tidak ada barang yang cocok --</option>`;
+          document.getElementById("rcpAddUnitSelect").innerHTML = "";
+          return;
+        }
+
+        sel.innerHTML = filtered
+          .map(
+            (p) =>
+              `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)}</option>`,
+          )
+          .join("");
+        onReceiptAddProductChanged();
+      }
+
+      function onReceiptAddProductChanged() {
+        const prodId = document.getElementById("rcpAddProdSelect").value;
+        const unitSel = document.getElementById("rcpAddUnitSelect");
+        if (!unitSel) return;
+        const prod = appState.products.find((p) => p.id === prodId);
+        if (!prod) {
+          unitSel.innerHTML = "";
+          return;
+        }
+
+        const unitList = getProductConfiguredUnits(prod);
+        unitSel.innerHTML = unitList
+          .map(
+            (u) =>
+              `<option value="${escapeHtml(u.name)}">${escapeHtml(u.name)} (${formatRupiah(u.price)})</option>`,
+          )
+          .join("");
+      }
+
+      function recalculateReceiptTransactionTotals(tx) {
+        let itemDiscSum = 0;
+        tx.items.forEach((it) => {
+          it.subtotal = Math.round(Number(it.qty) * Number(it.unitPrice));
+          itemDiscSum += Math.max(0, Math.round(Number(it.discount) || 0));
+        });
+        const extraDisc = Math.max(
+          0,
+          Math.round(Number(tx.extraDiscount) || 0),
+        );
+        tx.subtotalBeforeDisc = tx.items.reduce((s, i) => s + i.subtotal, 0);
+        tx.totalDiscount = itemDiscSum + extraDisc;
+        tx.grandTotal = Math.max(0, tx.subtotalBeforeDisc - tx.totalDiscount);
+
+        const diff = tx.totalPaid - tx.grandTotal;
+        tx.changeAmount = diff >= 0 ? diff : 0;
+        tx.shortageAmount = diff < 0 ? Math.abs(diff) : 0;
+      }
+
+      function addRegisteredProductToActiveReceipt() {
+        const tx = appState.transactions.find(
+          (t) => t.id === activeReceiptTxId,
+        );
+        if (!tx) return;
+
+        const prodId = document.getElementById("rcpAddProdSelect").value;
+        const prod = appState.products.find((p) => p.id === prodId);
+        if (!prod) {
+          showToast("⚠️ Pilih barang terlebih dahulu.");
+          return;
+        }
+
+        const chosenUnit = document.getElementById("rcpAddUnitSelect").value;
+        const qtyRaw = parseFloat(
+          document.getElementById("rcpAddQtyInput").value,
+        );
+        const qty =
+          isNaN(qtyRaw) || qtyRaw <= 0 ? 1 : Number(qtyRaw.toFixed(3));
+        const unitPrice = Number(
+          (prod.unitPrices && prod.unitPrices[chosenUnit]) || 0,
+        );
+
+        const existingLine = tx.items.find(
+          (it) => it.productId === prod.id && it.unit === chosenUnit,
+        );
+        if (existingLine) {
+          existingLine.qty = Number(
+            (Number(existingLine.qty) + qty).toFixed(3),
+          );
+          if (
+            prod.tier &&
+            prod.tier.unit === chosenUnit &&
+            Number(prod.tier.minQty) > 0 &&
+            existingLine.qty >= Number(prod.tier.minQty)
+          ) {
+            const perUnitDiff = Math.max(
+              0,
+              existingLine.unitPrice - Number(prod.tier.price),
+            );
+            existingLine.discount = Math.round(perUnitDiff * existingLine.qty);
+          }
+        } else {
+          let initialDisc = 0;
+          if (
+            prod.tier &&
+            prod.tier.unit === chosenUnit &&
+            Number(prod.tier.minQty) > 0 &&
+            qty >= Number(prod.tier.minQty)
+          ) {
+            const perUnitDiff = Math.max(
+              0,
+              unitPrice - Number(prod.tier.price),
+            );
+            initialDisc = Math.round(perUnitDiff * qty);
+          }
+          tx.items.push({
+            productId: prod.id,
+            name: prod.name,
+            unit: chosenUnit,
+            qty,
+            unitPrice,
+            discount: initialDisc,
+            subtotal: Math.round(qty * unitPrice),
+          });
+        }
+
+        recalculateReceiptTransactionTotals(tx);
+        saveState();
+        renderReceiptPreview();
+        renderDailyReport();
+
+        if (
+          document.getElementById("receiptPriceEditorBox").style.display !==
+          "none"
+        ) {
+          document.getElementById("receiptPriceEditorBox").style.display =
+            "none";
+          toggleReceiptPriceEditor();
+        }
+
+        showToast(
+          `✅ ${prod.name} (${qty} ${chosenUnit}) ditambahkan ke struk!`,
         );
       }
 
@@ -4464,7 +5135,7 @@
         const formattedDateTime = formatReceiptDateTime(tx.dateStr, tx.timeStr);
 
         const buyerRowHtml = tx.buyerName
-          ? `<div class="receipt-row" style="margin-top:4px;">
+          ? `<div class="receipt-row" style="margin-top:2px;">
               <span class="receipt-meta-label">Pembeli:</span>
               <span class="receipt-meta-val">${escapeHtml(tx.buyerName)}</span>
             </div>`
@@ -4501,11 +5172,11 @@
         let paymentDetailHtml = "";
         if (tx.paymentMethod === "Campuran") {
           paymentDetailHtml = `
-          <div class="receipt-row" style="margin-bottom:3px;">
+          <div class="receipt-row" style="margin-bottom:2px;">
             <span class="receipt-meta-label">TUNAI / BAYAR</span>
             <span class="receipt-meta-val">${formatRupiah(tx.cashPaid)}</span>
           </div>
-          <div class="receipt-row" style="margin-bottom:3px;">
+          <div class="receipt-row" style="margin-bottom:2px;">
             <span class="receipt-meta-label">QRIS / BAYAR</span>
             <span class="receipt-meta-val">${formatRupiah(tx.qrisPaid)}</span>
           </div>
@@ -4514,7 +5185,7 @@
           const methodLabel =
             tx.paymentMethod === "QRIS" ? "QRIS / BAYAR" : "TUNAI / BAYAR";
           paymentDetailHtml = `
-          <div class="receipt-row" style="margin-bottom:3px;">
+          <div class="receipt-row" style="margin-bottom:2px;">
             <span class="receipt-meta-label">${methodLabel}</span>
             <span class="receipt-meta-val">${formatRupiah(tx.totalPaid)}</span>
           </div>
@@ -4524,7 +5195,7 @@
         const balanceLineHtml =
           tx.shortageAmount > 0
             ? `<div class="receipt-row receipt-shortage-row">
-            <span>KURANG BAYAR</span>
+            <span>KURANG</span>
             <span>${formatRupiah(tx.shortageAmount)}</span>
           </div>`
             : `<div class="receipt-row receipt-change-row">
@@ -4534,10 +5205,10 @@
 
         const rawStatusText =
           tx.shortageAmount > 0
-            ? `STATUS: KURANG BAYAR (${formatRupiah(tx.shortageAmount)})`
+            ? `KURANG(${formatRupiah(tx.shortageAmount)})`
             : tx.changeAmount > 0
-              ? `STATUS: LUNAS (Kembali ${formatRupiah(tx.changeAmount)})`
-              : "STATUS: LUNAS";
+              ? `LUNAS (Kembali ${formatRupiah(tx.changeAmount)})`
+              : "LUNAS";
 
         const statusBoxHtml =
           tx.shortageAmount > 0
@@ -4560,13 +5231,13 @@
 
         const subtotalLineHtml =
           totals.totalDiscount > 0
-            ? `<div class="receipt-row" style="margin-bottom:4px;">
+            ? `<div class="receipt-row" style="margin-bottom:2px;">
                 <span class="receipt-meta-label">SUBTOTAL</span>
                 <span class="receipt-meta-val">${formatRupiah(totals.subtotalBeforeDisc)}</span>
               </div>`
             : "";
 
-        const totalDiscLineHtml = `<div class="receipt-row" style="margin-bottom:6px;color:${totals.totalDiscount > 0 ? "#be123c" : "#000000"};">
+        const totalDiscLineHtml = `<div class="receipt-row" style="margin-bottom:3px;color:${totals.totalDiscount > 0 ? "#be123c" : "#000000"};">
           <span style="font-weight:800;">TOTAL DISC.</span>
           <span style="font-weight:800;">${totals.totalDiscount > 0 ? "-" + formatRupiah(totals.totalDiscount) : formatRupiah(0)}</span>
         </div>`;
@@ -4581,7 +5252,7 @@
 
         <div class="receipt-divider"></div>
 
-        <div class="receipt-row" style="margin-bottom:4px;">
+        <div class="receipt-row" style="margin-bottom:2px;">
           <span class="receipt-meta-label">No. Struk:</span>
           <span class="receipt-meta-val">${escapeHtml(tx.invoiceNo)}</span>
         </div>
@@ -4611,8 +5282,8 @@
 
         <div class="receipt-divider"></div>
 
-        <div class="receipt-center" style="line-height:1.45;">
-          <div style="font-weight:800;color:#000000;margin-bottom:2px;">Terima Kasih Telah Berbelanja</div>
+        <div class="receipt-center" style="line-height:1.25;">
+          <div style="font-weight:800;color:#000000;margin-bottom:1px;">Terima Kasih Telah Berbelanja</div>
           <div style="font-weight:700;color:#000000;">di ${storeFooterName}</div>
         </div>
         <div class="receipt-bottom-space" aria-hidden="true"></div>
@@ -4754,7 +5425,7 @@
                 ),
               ]),
           tx.shortageAmount > 0
-            ? pad("KURANG BAYAR", formatRupiah(tx.shortageAmount))
+            ? pad("KURANG", formatRupiah(tx.shortageAmount))
             : pad("KEMBALIAN", formatRupiah(tx.changeAmount)),
           dash,
           "Terima Kasih Telah Berbelanja",
@@ -4935,7 +5606,7 @@
         window.print();
       }
 
-      // GENERATE HIGH-RESOLUTION PNG CANVAS DENGAN HURUF EKSTRA BESAR & TINGGI-RAMPING
+      // GENERATE HIGH-RESOLUTION PNG CANVAS DENGAN HURUF EKSTRA BESAR, TINGGI-RAMPING & SPASI BARIS LEBIH RAPAT
       function buildReceiptCanvas(tx, customScale = 2.5, forThermal = false) {
         const is80mm = appState.settings.printerWidth === "80mm";
         const maxUnit = getMaxUnitLen();
@@ -4952,7 +5623,7 @@
         const CONDENSED_FONT =
           '"Arial Narrow", "Roboto Condensed", "Bahnschrift Condensed", "sans-serif-condensed", sans-serif';
 
-        // Ukuran dasar font diperbesar lagi agar sangat tajam dan terbaca jelas di struk
+        // Ukuran dasar font ekstra besar agar sangat tajam dan terbaca jelas di struk
         const fsTitle = is80mm ? 31 : 28;
         const fsSub = is80mm ? 19.5 : 17.5;
         const fsMeta = is80mm ? 22 : 20;
@@ -5081,13 +5752,13 @@
         }
 
         function renderPass(ctx, draw) {
-          let y = is80mm ? 26 : 20;
+          let y = is80mm ? 22 : 16;
 
           const emblemR = is80mm ? 35 : 29;
           if (draw) {
             drawGroceryEmblem(ctx, logicalW / 2, y + emblemR, emblemR);
           }
-          y += emblemR * 2 + (is80mm ? 40 : 35);
+          y += emblemR * 2 + (is80mm ? 33 : 29);
 
           ctx.fillStyle = "#000000";
           ctx.font = `bold ${fsTitle}px ${CONDENSED_FONT}`;
@@ -5103,7 +5774,7 @@
                 1.35,
                 0.7,
               );
-            y += is80mm ? 44 : 40;
+            y += is80mm ? 37 : 33;
           });
 
           ctx.font = `bold ${fsSub}px ${CONDENSED_FONT}`;
@@ -5122,7 +5793,7 @@
                 1.28,
                 0.7,
               );
-            y += is80mm ? 31 : 28;
+            y += is80mm ? 26 : 23;
           });
 
           if (appState.settings.storeAddr) {
@@ -5138,13 +5809,13 @@
                     1.28,
                     0.7,
                   );
-                y += is80mm ? 31 : 28;
+                y += is80mm ? 26 : 23;
               },
             );
           }
 
           function drawDashed() {
-            y += 8;
+            y += 4;
             if (draw) {
               ctx.save();
               ctx.strokeStyle = "#334155";
@@ -5156,12 +5827,12 @@
               ctx.stroke();
               ctx.restore();
             }
-            y += is80mm ? 35 : 32;
+            y += is80mm ? 28 : 26;
           }
 
           drawDashed();
 
-          // Invoice, Date & Buyer Rows
+          // Invoice, Date & Buyer Rows (Spasi baris dirapatkan)
           const formattedDateTime = formatReceiptDateTime(
             tx.dateStr,
             tx.timeStr,
@@ -5178,7 +5849,7 @@
               "right",
             );
           }
-          y += is80mm ? 38 : 34;
+          y += is80mm ? 31 : 28;
 
           ctx.font = `bold ${fsMeta}px ${CONDENSED_FONT}`;
           if (draw) {
@@ -5191,7 +5862,7 @@
               "right",
             );
           }
-          y += tx.buyerName ? (is80mm ? 38 : 34) : 18;
+          y += tx.buyerName ? (is80mm ? 31 : 28) : 12;
 
           if (tx.buyerName) {
             ctx.font = `bold ${fsMeta}px ${CONDENSED_FONT}`;
@@ -5205,19 +5876,19 @@
                 "right",
               );
             }
-            y += 18;
+            y += 12;
           }
 
           drawDashed();
 
-          // Items List (Nama produk tanpa batasan panjang, otomatis wrap jika panjang)
+          // Items List (Spasi antar baris barang lebih rapat)
           tx.items.forEach((it, idx) => {
             ctx.font = `bold ${fsItemName}px ${CONDENSED_FONT}`;
             ctx.fillStyle = "#000000";
             const nameLines = wrapLines(ctx, it.name, innerW, CONDENSE_X);
             nameLines.forEach((nLine) => {
               if (draw) drawTallCondensedText(ctx, nLine, padX, y, "left");
-              y += is80mm ? 38 : 34;
+              y += is80mm ? 31 : 28;
             });
 
             const unitClamped = clampReceiptText(
@@ -5238,7 +5909,7 @@
                 "right",
               );
             }
-            y += is80mm ? 37 : 33;
+            y += is80mm ? 30 : 27;
 
             const itemDisc = Math.max(0, Math.round(Number(it.discount) || 0));
             if (itemDisc > 0) {
@@ -5254,7 +5925,7 @@
                   "right",
                 );
               }
-              y += is80mm ? 36 : 32;
+              y += is80mm ? 29 : 26;
             }
 
             if (idx < tx.items.length - 1) {
@@ -5262,11 +5933,11 @@
                 ctx.strokeStyle = "#cbd5e1";
                 ctx.lineWidth = 1.2;
                 ctx.beginPath();
-                ctx.moveTo(padX, y - 10);
-                ctx.lineTo(logicalW - padX, y - 10);
+                ctx.moveTo(padX, y - 9);
+                ctx.lineTo(logicalW - padX, y - 9);
                 ctx.stroke();
               }
-              y += is80mm ? 20 : 18;
+              y += is80mm ? 14 : 13;
             }
           });
 
@@ -5286,7 +5957,7 @@
                 "right",
               );
             }
-            y += is80mm ? 38 : 34;
+            y += is80mm ? 31 : 28;
           }
 
           ctx.font = `bold ${fsPay}px ${CONDENSED_FONT}`;
@@ -5304,7 +5975,7 @@
               "right",
             );
           }
-          y += is80mm ? 40 : 36;
+          y += is80mm ? 33 : 30;
 
           // TOTAL Row
           ctx.font = `bold ${fsTotal}px ${CONDENSED_FONT}`;
@@ -5319,7 +5990,7 @@
               "right",
             );
           }
-          y += is80mm ? 42 : 38;
+          y += is80mm ? 35 : 31;
 
           // Payment Breakdown
           if (tx.paymentMethod === "Campuran") {
@@ -5335,7 +6006,7 @@
                 "right",
               );
             }
-            y += is80mm ? 38 : 34;
+            y += is80mm ? 31 : 28;
             if (draw) {
               ctx.font = `bold ${fsPay}px ${CONDENSED_FONT}`;
               ctx.fillStyle = "#000000";
@@ -5348,7 +6019,7 @@
                 "right",
               );
             }
-            y += is80mm ? 38 : 34;
+            y += is80mm ? 31 : 28;
           } else {
             const methodLabel =
               tx.paymentMethod === "QRIS" ? "QRIS / BAYAR" : "TUNAI / BAYAR";
@@ -5364,7 +6035,7 @@
                 "right",
               );
             }
-            y += is80mm ? 38 : 34;
+            y += is80mm ? 31 : 28;
           }
 
           // Kurang Bayar / Kembalian Row
@@ -5374,7 +6045,7 @@
           if (draw) {
             drawTallCondensedText(
               ctx,
-              isShortage ? "KURANG BAYAR" : "KEMBALIAN",
+              isShortage ? "KURANG" : "KEMBALIAN",
               padX,
               y,
               "left",
@@ -5387,10 +6058,10 @@
               "right",
             );
           }
-          y += 22;
+          y += 16;
 
           // Rounded Status Pill Box
-          const boxH = is80mm ? 46 : 42;
+          const boxH = is80mm ? 42 : 38;
           if (draw) {
             ctx.save();
             ctx.fillStyle = isShortage ? "#fff1f2" : "#ecfdf5";
@@ -5403,10 +6074,10 @@
 
             ctx.fillStyle = isShortage ? "#be123c" : "#047857";
             const statusMsg = isShortage
-              ? `STATUS: KURANG BAYAR (${formatRupiah(tx.shortageAmount)})`
+              ? `KURANG (${formatRupiah(tx.shortageAmount)})`
               : tx.changeAmount > 0
-                ? `STATUS: LUNAS (Kembali ${formatRupiah(tx.changeAmount)})`
-                : "STATUS: LUNAS";
+                ? `LUNAS (Kembali ${formatRupiah(tx.changeAmount)})`
+                : "LUNAS";
 
             ctx.font = `bold ${fsStatus}px ${CONDENSED_FONT}`;
             drawTallCondensedText(
@@ -5420,7 +6091,7 @@
             );
             ctx.restore();
           }
-          y += boxH + 14;
+          y += boxH + 10;
 
           drawDashed();
 
@@ -5444,13 +6115,13 @@
               ctx,
               `di ${storeFooterName}`,
               logicalW / 2,
-              y + 35,
+              y + 29,
               "center",
               1.35,
               0.66,
             );
           }
-          y += 115;
+          y += 108;
 
           return y;
         }
@@ -5560,13 +6231,11 @@
         }
 
         if (tx.shortageAmount > 0) {
-          lines.push(`*KURANG BAYAR : ${formatRupiah(tx.shortageAmount)}*`);
-          lines.push(
-            `STATUS: *KURANG BAYAR (Kurang ${formatRupiah(tx.shortageAmount)})*`,
-          );
+          lines.push(`*KURANG : ${formatRupiah(tx.shortageAmount)}*`);
+          lines.push(`*KURANG (Kurang ${formatRupiah(tx.shortageAmount)})*`);
         } else {
           lines.push(`*KEMBALIAN : ${formatRupiah(tx.changeAmount)}*`);
-          lines.push(`STATUS: *LUNAS*`);
+          lines.push(`*LUNAS*`);
         }
 
         lines.push("--------------------------------");
@@ -6295,9 +6964,10 @@
           appState.settings.printerWidth || "58mm";
         document.getElementById("setMaxCatLen").value = getMaxCatLen();
         document.getElementById("setMaxUnitLen").value = getMaxUnitLen();
+
         syncMaxLengthAttributes();
-        updateHeaderAndBackupStatus();
         renderCategoriesManager();
+        updateHeaderAndBackupStatus();
       }
 
       function saveStoreSettings(e) {
@@ -6322,19 +6992,75 @@
           10,
         );
 
-        if (!isNaN(maxCatVal) && maxCatVal >= 8 && maxCatVal <= 25) {
-          appState.settings.maxCatLen = maxCatVal;
-        }
-        if (!isNaN(maxUnitVal) && maxUnitVal >= 3 && maxUnitVal <= 12) {
-          appState.settings.maxUnitLen = maxUnitVal;
-        }
+        appState.settings.maxCatLen =
+          !isNaN(maxCatVal) && maxCatVal >= 8 && maxCatVal <= 25
+            ? maxCatVal
+            : 15;
+        appState.settings.maxUnitLen =
+          !isNaN(maxUnitVal) && maxUnitVal >= 3 && maxUnitVal <= 12
+            ? maxUnitVal
+            : 6;
 
         saveState();
         syncMaxLengthAttributes();
-        syncReceiptSizeButtons();
+        updateDynamicPrintPageCss(appState.settings.printerWidth);
         updateHeaderAndBackupStatus();
         renderCategoriesManager();
-        showToast("✅ Pengaturan toko & batas karakter tersimpan.");
+        showToast("✅ Pengaturan toko & batas karakter disimpan!");
+      }
+
+      function renderCategoriesManager() {
+        const container = document.getElementById("categoriesManagerList");
+        const maxCat = getMaxCatLen();
+        const maxUnit = getMaxUnitLen();
+
+        container.innerHTML = appState.categories
+          .map((cat) => {
+            const isEditing = editingCatId === cat.id;
+            const unitsHtml = cat.units
+              .map(
+                (u, idx) => `
+          <span class="unit-chip">
+            ${escapeHtml(u.name)} ${u.isWeight ? "⚖️" : ""}
+            ${cat.units.length > 1 ? `<button type="button" style="border:none;background:none;color:#dc2626;font-weight:800;cursor:pointer;" onclick="removeUnitFromCategory('${escapeHtml(cat.id)}', ${idx})">×</button>` : ""}
+          </span>
+        `,
+              )
+              .join("");
+
+            const headerHtml = isEditing
+              ? `
+            <div style="display:flex;gap:6px;align-items:center;margin-bottom:8px;">
+              <input type="text" id="editCatInput_${escapeHtml(cat.id)}" class="input-control" style="flex:1;padding:5px 9px;" maxlength="${maxCat}" value="${escapeHtml(cat.name)}" />
+              <button type="button" class="btn btn-success btn-sm" onclick="saveCategoryRename('${escapeHtml(cat.id)}')">Simpan</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="cancelEditCategory()">Batal</button>
+            </div>
+          `
+              : `
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:6px;">
+              <strong style="color:#5b21b6;">${escapeHtml(cat.name)}</strong>
+              <div style="display:flex;gap:4px;">
+                <button type="button" class="btn btn-outline btn-sm" onclick="startEditCategory('${escapeHtml(cat.id)}')">✏️ Edit</button>
+                ${appState.categories.length > 1 ? `<button type="button" class="btn btn-danger btn-sm" onclick="deleteCategory('${escapeHtml(cat.id)}')">Hapus</button>` : ""}
+              </div>
+            </div>
+          `;
+
+            return `
+          <div class="cat-card">
+            ${headerHtml}
+            <div style="margin-bottom:8px;">${unitsHtml}</div>
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+              <input type="text" id="newUnitInput_${escapeHtml(cat.id)}" class="input-control" style="flex:1;min-width:120px;padding:5px 9px;font-size:0.82rem;" maxlength="${maxUnit}" placeholder="Satuan (maks ${maxUnit})..." />
+              <label style="font-size:0.75rem;display:flex;align-items:center;gap:4px;cursor:pointer;font-weight:700;">
+                <input type="checkbox" id="newUnitWeight_${escapeHtml(cat.id)}" /> Timbang (g/kg)
+              </label>
+              <button type="button" class="btn btn-primary btn-sm" onclick="addUnitToCategory('${escapeHtml(cat.id)}')">+ Satuan</button>
+            </div>
+          </div>
+        `;
+          })
+          .join("");
       }
 
       function startEditCategory(catId) {
@@ -6347,91 +7073,49 @@
         renderCategoriesManager();
       }
 
-      function saveEditedCategory(catId) {
+      function saveCategoryRename(catId) {
         const inp = document.getElementById("editCatInput_" + catId);
         if (!inp) return;
         const maxCat = getMaxCatLen();
-        const newName = inp.value.trim().slice(0, maxCat).trim();
+        const newName = inp.value.trim();
         if (!newName) {
-          alert("Nama kategori tidak boleh kosong.");
+          alert("Nama kategori tidak boleh kosong!");
+          return;
+        }
+        if (newName.length > maxCat) {
+          alert(`Nama kategori maksimal ${maxCat} karakter!`);
           return;
         }
         const cat = appState.categories.find((c) => c.id === catId);
         if (cat) {
           cat.name = newName;
-          saveState();
           editingCatId = null;
+          saveState();
           renderCategoriesManager();
           renderPosCategories();
           renderPosProducts();
+          renderAdminProductsTable();
           showToast("✅ Nama kategori diperbarui.");
         }
       }
 
-      function renderCategoriesManager() {
-        const wrap = document.getElementById("categoriesManagerList");
-        const maxCat = getMaxCatLen();
-        const maxUnit = getMaxUnitLen();
-
-        wrap.innerHTML = appState.categories
-          .map((cat) => {
-            const isEditing = editingCatId === cat.id;
-            const headerRowHtml = isEditing
-              ? `<div style="display:flex;gap:6px;align-items:center;margin-bottom:8px;flex-wrap:wrap;">
-                  <input type="text" id="editCatInput_${escapeHtml(cat.id)}" class="input-control" maxlength="${maxCat}" style="flex:1;padding:5px 9px;font-size:0.86rem;font-weight:800;" value="${escapeHtml(cat.name)}" />
-                  <button type="button" class="btn btn-success btn-sm" onclick="saveEditedCategory('${escapeHtml(cat.id)}')">Simpan</button>
-                  <button type="button" class="btn btn-outline btn-sm" onclick="cancelEditCategory()">Batal</button>
-                </div>`
-              : `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:6px;">
-                  <strong style="color:#5b21b6;">${escapeHtml(cat.name)}</strong>
-                  <div style="display:flex;gap:4px;">
-                    <button type="button" class="btn btn-outline btn-sm" onclick="startEditCategory('${escapeHtml(cat.id)}')">✏️ Edit</button>
-                    <button type="button" class="btn btn-danger btn-sm" onclick="deleteCategory('${escapeHtml(cat.id)}')">Hapus</button>
-                  </div>
-                </div>`;
-
-            const unitsHtml = cat.units
-              .map(
-                (u, idx) => `
-          <span class="unit-chip">
-            ${escapeHtml(u.name)} ${u.isWeight ? "(kg/gram)" : ""}
-            <button type="button" style="border:none;background:none;color:#ef4444;font-weight:800;cursor:pointer;" onclick="removeUnitFromCategory('${escapeHtml(cat.id)}', ${idx})" title="Hapus satuan">×</button>
-          </span>
-        `,
-              )
-              .join("");
-
-            return `
-          <div class="cat-card">
-            ${headerRowHtml}
-            <div style="margin-bottom:8px;">${unitsHtml}</div>
-            <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
-              <input type="text" id="newUnitInput_${escapeHtml(cat.id)}" class="input-control" maxlength="${maxUnit}" style="padding:5px 8px;font-size:0.8rem;max-width:140px;" placeholder="Satuan (maks ${maxUnit})..." />
-              <label style="font-size:0.75rem;font-weight:700;display:flex;align-items:center;gap:4px;cursor:pointer;">
-                <input type="checkbox" id="newUnitWeight_${escapeHtml(cat.id)}" /> Pecahan gram
-              </label>
-              <button type="button" class="btn btn-primary btn-sm" onclick="addUnitToCategory('${escapeHtml(cat.id)}')">+ Satuan</button>
-            </div>
-          </div>
-        `;
-          })
-          .join("");
-        syncMaxLengthAttributes();
-      }
-
       function addCategory(e) {
         e.preventDefault();
-        const input = document.getElementById("newCatName");
+        const inp = document.getElementById("newCatName");
         const maxCat = getMaxCatLen();
-        const name = input.value.trim().slice(0, maxCat).trim();
+        const name = inp.value.trim();
         if (!name) return;
+        if (name.length > maxCat) {
+          alert(`Nama kategori maksimal ${maxCat} karakter!`);
+          return;
+        }
 
         appState.categories.push({
           id: "cat_" + Date.now(),
           name,
           units: [{ name: "pcs", isWeight: false }],
         });
-        input.value = "";
+        inp.value = "";
         saveState();
         renderCategoriesManager();
         renderPosCategories();
@@ -6439,59 +7123,47 @@
       }
 
       function deleteCategory(catId) {
-        if (appState.categories.length <= 1) {
-          alert("Minimal harus ada 1 kategori.");
-          return;
-        }
         if (!confirm("Hapus kategori ini?")) return;
         appState.categories = appState.categories.filter((c) => c.id !== catId);
-        if (selectedPosCategory === catId) selectedPosCategory = "ALL";
         saveState();
         renderCategoriesManager();
         renderPosCategories();
-        renderPosProducts();
         showToast("🗑️ Kategori dihapus.");
       }
 
       function addUnitToCategory(catId) {
         const cat = appState.categories.find((c) => c.id === catId);
         if (!cat) return;
+        const maxUnit = getMaxUnitLen();
         const inp = document.getElementById("newUnitInput_" + catId);
         const chk = document.getElementById("newUnitWeight_" + catId);
-        const maxUnit = getMaxUnitLen();
-        const unitName = (inp.value || "").trim().slice(0, maxUnit).trim();
+        const unitName = (inp.value || "").trim().toLowerCase();
         if (!unitName) return;
-
-        if (
-          cat.units.some((u) => u.name.toLowerCase() === unitName.toLowerCase())
-        ) {
-          alert("Satuan tersebut sudah ada di kategori ini.");
+        if (unitName.length > maxUnit) {
+          alert(`Nama satuan maksimal ${maxUnit} karakter!`);
           return;
         }
 
-        cat.units.push({ name: unitName, isWeight: Boolean(chk.checked) });
-        saveState();
-        renderCategoriesManager();
-        showToast(`✅ Satuan "${unitName}" ditambahkan.`);
+        if (!cat.units.some((u) => u.name.toLowerCase() === unitName)) {
+          cat.units.push({ name: unitName, isWeight: chk.checked });
+          saveState();
+          renderCategoriesManager();
+          showToast(`✅ Satuan "${unitName}" ditambahkan.`);
+        }
       }
 
-      function removeUnitFromCategory(catId, unitIdx) {
+      function removeUnitFromCategory(catId, idx) {
         const cat = appState.categories.find((c) => c.id === catId);
-        if (!cat) return;
-        if (cat.units.length <= 1) {
-          alert("Setiap kategori minimal memiliki 1 satuan.");
-          return;
-        }
-        cat.units.splice(unitIdx, 1);
+        if (!cat || cat.units.length <= 1) return;
+        cat.units.splice(idx, 1);
         saveState();
         renderCategoriesManager();
       }
 
-      // BACKUP & RESTORE JSON
       function downloadBackupJson() {
-        const now = new Date();
-        const stamp = `${getTodayDateStr()} ${now.toTimeString().slice(0, 5)}`;
-        appState.settings.lastBackup = stamp;
+        const nowStr =
+          getTodayDateStr() + " " + new Date().toTimeString().slice(0, 5);
+        appState.settings.lastBackup = nowStr;
         saveState();
         updateHeaderAndBackupStatus();
 
@@ -6500,14 +7172,13 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = `backup-toko-nurul-${getTodayDateStr()}.json`;
+        a.download = `Backup-Toko-Nurul-${getTodayDateStr()}.json`;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
-
         showToast(
-          "✅ File backup JSON berhasil diunduh! Silakan upload ke Google Drive.",
+          "✅ File Backup JSON diunduh! Silakan upload ke Google Drive.",
         );
       }
 
@@ -6520,27 +7191,25 @@
         reader.onload = function (ev) {
           try {
             const parsed = JSON.parse(ev.target.result);
-            if (
-              !parsed ||
-              !Array.isArray(parsed.products) ||
-              !Array.isArray(parsed.categories)
-            ) {
-              alert("Format file backup tidak valid.");
+            if (!parsed || !Array.isArray(parsed.products)) {
+              alert("Format file backup JSON tidak valid!");
               return;
             }
             if (
               !confirm(
-                "Data saat ini akan digantikan dengan data dari file backup. Lanjutkan?",
+                "Pulihkan data dari file ini? Data saat ini akan diganti dengan isi file backup.",
               )
             )
               return;
-
             appState.settings = Object.assign(
               {},
               appState.settings,
               parsed.settings || {},
             );
-            appState.categories = parsed.categories;
+            appState.categories =
+              parsed.categories && parsed.categories.length
+                ? parsed.categories
+                : appState.categories;
             appState.products = parsed.products.map((p) =>
               normalizeProductBarcodes(p),
             );
@@ -6550,39 +7219,39 @@
             appState.expenses = Array.isArray(parsed.expenses)
               ? parsed.expenses
               : [];
-
             saveState();
-            syncMaxLengthAttributes();
-            syncReceiptSizeButtons();
-            updateHeaderAndBackupStatus();
+            updateDynamicPrintPageCss(appState.settings.printerWidth);
             renderSettingsTab();
             renderPosCategories();
             renderPosProducts();
-            showToast("✅ Data berhasil dipulihkan dari file backup!");
+            showToast("✅ Data Toko Nurul berhasil dipulihkan!");
           } catch (err) {
-            alert("Gagal membaca file JSON: file rusak atau tidak valid.");
+            alert("Gagal membaca file JSON: " + err.message);
           }
         };
         reader.readAsText(file);
       }
 
       /* =====================================================================
-12. BOOTSTRAP ON LOAD
+12. INITIAL BOOTSTRAP
     ===================================================================== */
-      window.addEventListener("DOMContentLoaded", () => {
+      function initApp() {
         loadState();
+        loadCartState();
         const today = getTodayDateStr();
+        document.getElementById("reportDateInput").value = today;
         document.getElementById("expDate").value = today;
         document.getElementById("expFilterDate").value = today;
-        document.getElementById("reportDateInput").value = today;
 
         syncMaxLengthAttributes();
-        syncReceiptSizeButtons();
+        updateDynamicPrintPageCss(appState.settings.printerWidth);
         updateHeaderAndBackupStatus();
         renderPosCategories();
         renderPosProducts();
         renderCart();
-      });
+      }
+
+      window.addEventListener("DOMContentLoaded", initApp);
     </script>
   </body>
 </html>
